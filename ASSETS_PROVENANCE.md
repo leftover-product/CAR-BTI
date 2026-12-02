@@ -10,8 +10,8 @@
   - `classic_*`（5点）：2026-11-26 生成。70s-80s調オリジナル2ドアハードトップ（実在エンブレム・ナンバー文字・透かしなし）。
 - **生成ツール・確認**：Antigravity `image-generator` によりプロンプトベースで生成し、全点目視にて実在ロゴ・透かし混入がないことを確認済み。
 
-## 2. OGPシェアカード画像（`ogp.jpg` + `ogp/*.jpg` 計241点）
-- **生成方法**：`scripts/build_ogp.py` および macOS 標準 CoreGraphics / AppKit レンダラー `scripts/render_ogp.swift` により上記65点のオリジナルイラストと静的テキストを合成して毎回生成。
+## 2. OGPシェアカード画像（`ogp.jpg` + `ogp/*.jpg` 計265点）
+- **生成方法**：`scripts/build_ogp.py` および macOS 標準 CoreGraphics / AppKit レンダラー `scripts/render_ogp.swift` により上記65点のオリジナルイラストと静的テキストを合成して毎回生成。内訳：`ogp.jpg`(1) + `types`(16) + `type_car`(208) + `vs_`(16) + `mate_`(16) + `group_1..8`(8) = 計265点。
 - **使用フォント**：macOS システム搭載ヒラギノ角ゴシック（OGP静止画像書き出し用途）、および Web 表示用 Google Fonts（`Noto Sans JP`, `Rajdhani`：SIL Open Font License）。
 
 ## 3. 商標・名称配慮ポリシー

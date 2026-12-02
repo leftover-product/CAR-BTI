@@ -10,9 +10,9 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="CAR-BTI｜車好き16タイプ診断" />
 <meta property="og:url" content="https://car-bti.epcj.info/" />
-<meta property="og:image" content="https://car-bti.epcj.info/ogp.jpg?v=5" />
+<meta property="og:image" content="https://car-bti.epcj.info/ogp.jpg?v=6" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://car-bti.epcj.info/ogp.jpg?v=5" />
+<meta name="twitter:image" content="https://car-bti.epcj.info/ogp.jpg?v=6" />
 <meta name="theme-color" content="#070b14" />
 <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
@@ -535,6 +535,54 @@ footer {
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+/* Result FV Compressed 2x2 + 4-chip Actions & Sub-navigation */
+.res-actions-stack { display: flex; flex-direction: column; gap: 7px; }
+.res-primary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.res-primary-grid .btn { width: 100%; padding: 10px 10px; font-size: 12.5px; }
+.res-util-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.btn-util {
+  background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: #cbd5e1;
+  border-radius: 10px; height: 34px; padding: 0 6px; font-size: 11.5px; font-weight: 700;
+  cursor: pointer; font-family: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  transition: background 0.15s, color 0.15s;
+}
+.btn-util:hover { background: rgba(255,255,255,0.13); color: var(--text); }
+.sub-seg-tabs {
+  display: inline-flex; gap: 6px; padding: 5px; border-radius: 14px;
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border); margin-bottom: 14px;
+}
+.sub-seg-btn {
+  border: none; background: transparent; color: var(--muted);
+  padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 800;
+  cursor: pointer; font-family: inherit; transition: all 0.15s;
+}
+.sub-seg-btn.active { background: var(--cyan); color: #050811; }
+
+/* Group Diagnosis */
+.group-wrap { max-width: 900px; margin: 0 auto; display: grid; gap: 14px; }
+.group-member-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.group-member-card {
+  position: relative; border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--border); border-left: 4px solid var(--gm-accent, var(--cyan));
+  background: rgba(15, 23, 42, 0.92); padding: 12px 13px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.group-remove-btn {
+  position: absolute; top: 8px; right: 8px;
+  background: rgba(255,255,255,0.08); border: none; color: var(--muted);
+  width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-size: 12px;
+}
+.group-remove-btn:hover { background: rgba(244,63,94,0.28); color: #fda4af; }
+.group-bar { height: 10px; border-radius: 999px; overflow: hidden; display: flex; background: rgba(255,255,255,0.08); }
+.mate-tone-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.mate-tone-tab {
+  background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--muted);
+  padding: 6px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.mate-tone-tab.active { background: var(--cyan); color: #050811; border-color: var(--cyan); }
+.privacy-warn { font-size: 11.5px; color: #fde68a; margin-top: 6px; line-height: 1.5; }
+
 @media (max-width: 860px) {
   .brand-sub { display: none; }
   .cluster-grid { grid-template-columns: repeat(2, 1fr); }
@@ -573,6 +621,9 @@ footer {
   .social-pill { font-size: 10.5px; padding: 3px 8px; }
   .social-banner-text { font-size: 11.5px; line-height: 1.5; }
   .action-bar .btn { flex: 1 1 calc(50% - 6px); padding: 10px 8px; font-size: 12px; }
+  .res-primary-grid .btn { padding: 9px 6px; font-size: 11.5px; }
+  .btn-util { font-size: 10.5px; height: 34px; padding: 0 3px; }
+  .group-member-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -591,7 +642,7 @@ footer {
       <button class="nav-btn active" data-view="top" onclick="switchView('top')">TOP</button>
       <button class="nav-btn" data-view="quiz" onclick="startNewQuiz()">診断する</button>
       <button class="nav-btn" data-view="dex" onclick="switchView('dex')">16タイプ図鑑</button>
-      <button class="nav-btn" data-view="matrix" onclick="switchView('matrix')">相性・相関図</button>
+      <button class="nav-btn" data-view="matrix" onclick="switchView('matrix')">相性・グループ</button>
     </nav>
   </div>
 </header>
@@ -618,6 +669,7 @@ footer {
           <div class="hero-actions">
             <button class="btn btn-primary" onclick="startNewQuiz()">診断をスタート（全28問・サクッと直感）</button>
             <button class="btn btn-secondary" onclick="switchView('dex')">16タイプ図鑑を見る</button>
+            <button class="btn btn-invite btn-sm" style="padding:10px 14px;" onclick="openGroupHub()">🚗 グループ診断（2〜8人）</button>
           </div>
         </div>
       </div>
@@ -644,6 +696,7 @@ footer {
   <!-- QUIZ -->
   <section id="view-quiz" class="view">
     <div class="quiz-wrap">
+      <div id="quiz-group-banner" style="display:none; margin-bottom:12px; padding:10px 14px; border-radius:12px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.4); font-size:12.5px;"></div>
       <div class="progress-meta">
         <span id="quiz-counter" class="mono">Q 01 / 28</span>
         <span id="quiz-percent">0%</span>
@@ -665,6 +718,7 @@ footer {
   <section id="view-result" class="view">
     <div class="result-wrap">
       <div id="shared-viewer-banner" class="card" style="display:none; padding:14px 16px; border-color:rgba(167,139,250,0.55); background:linear-gradient(135deg, rgba(24,18,48,0.95), rgba(14,28,48,0.95));"></div>
+      <div id="group-return-banner" class="card" style="display:none; padding:14px 16px; border-color:rgba(52,211,153,0.55); background:linear-gradient(135deg, rgba(14,34,42,0.95), rgba(14,28,48,0.95));"></div>
       <div id="compat-vs-card" class="card" style="display:none; border-color:rgba(56,189,248,0.55); background:linear-gradient(135deg, rgba(14,28,48,0.94), rgba(24,18,48,0.94));"></div>
 
       <div id="license-card" class="license-frame">
@@ -699,13 +753,19 @@ footer {
         </div>
       </div>
 
-      <div id="res-primary-actions" class="action-bar">
-        <button class="btn btn-primary btn-sm" onclick="shareOnX()">Xで結果をシェア</button>
-        <button class="btn btn-invite btn-sm" onclick="copyCompatInviteUrl()">🤝 友達と相性診断</button>
-        <button class="btn btn-secondary btn-sm" onclick="exportLicenseCard()">カードを画像保存</button>
-        <button class="btn btn-secondary btn-sm" onclick="copyProfileOneLiner()">📋 プロフ1行コピー</button>
-        <button class="btn btn-secondary btn-sm" onclick="shareOnLine()">LINEで送る</button>
-        <button class="btn btn-secondary btn-sm" onclick="copyShareUrl()">URLコピー</button>
+      <div id="res-primary-actions" class="res-actions-stack">
+        <div class="res-primary-grid">
+          <button class="btn btn-primary btn-sm" onclick="shareOnX()">Xで結果をシェア</button>
+          <button class="btn btn-invite btn-sm" onclick="openMateCardModal()">🎯 相棒＆真逆カード</button>
+          <button class="btn btn-secondary btn-sm" onclick="startGroupFromResult()">🚗 グループ診断(2〜8人)</button>
+          <button class="btn btn-secondary btn-sm" onclick="exportLicenseCard()">🪪 ライセンス画像保存</button>
+        </div>
+        <div class="res-util-row">
+          <button class="btn-util" onclick="copyCompatInviteUrl()">🤝 1対1相性</button>
+          <button class="btn-util" onclick="shareOnLine()">LINE</button>
+          <button class="btn-util" onclick="copyProfileOneLiner()">プロフ1行</button>
+          <button class="btn-util" onclick="copyShareUrl()">URLコピー</button>
+        </div>
       </div>
 
       <!-- Post-Quiz Optional Customizer -->
@@ -810,6 +870,7 @@ footer {
       <div class="card">
         <h3 style="margin:0 0 12px; font-size:17px; font-weight:900;">他タイプとの相性（タップで詳細）</h3>
         <div id="res-compat" class="compat-mini-grid"></div>
+        <div id="res-mate-cta-strip" style="display:none; margin-top:14px; padding:12px 14px; border-radius:14px; background:linear-gradient(135deg, rgba(56,189,248,0.12), rgba(167,139,250,0.12)); border:1px solid rgba(56,189,248,0.38); align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;"></div>
       </div>
 
       <!-- Retention: 16タイプ制覇コレクション -->
@@ -821,8 +882,9 @@ footer {
       <!-- Bottom Share CTA -->
       <div id="res-bottom-actions" class="action-bar" style="justify-content:center; padding-top:4px;">
         <button class="btn btn-primary btn-sm" onclick="shareOnX()">Xで結果をシェア</button>
-        <button class="btn btn-invite btn-sm" onclick="copyCompatInviteUrl()">🤝 友達と相性診断する</button>
-        <button class="btn btn-secondary btn-sm" onclick="inviteCompatOnLine()">LINEで友達を誘う</button>
+        <button class="btn btn-invite btn-sm" onclick="openMateCardModal()">🎯 相棒＆真逆カード</button>
+        <button class="btn btn-secondary btn-sm" onclick="startGroupFromResult()">🚗 グループ診断（2〜8人）</button>
+        <button class="btn btn-secondary btn-sm" onclick="inviteCompatOnLine()">LINEで相性診断に誘う</button>
         <button class="btn btn-secondary btn-sm" onclick="startNewQuiz()">最初から診断し直す</button>
       </div>
     </div>
@@ -842,6 +904,10 @@ footer {
 
   <!-- COMPATIBILITY MATRIX -->
   <section id="view-matrix" class="view">
+    <div class="sub-seg-tabs">
+      <button class="sub-seg-btn active" onclick="switchView('matrix')">📊 16タイプ相性・相関図</button>
+      <button class="sub-seg-btn" onclick="openGroupHub()">🚗 グループ診断（2〜8人）</button>
+    </div>
     <div class="section-head" style="margin-top:0;">
       <div>
         <h2>16タイプ相性・相関図チェッカー</h2>
@@ -859,6 +925,15 @@ footer {
       </div>
       <div id="chk-result" style="margin-top:14px;"></div>
     </div>
+  </section>
+
+  <!-- GROUP DIAGNOSIS (2-8 PEOPLE) -->
+  <section id="view-group" class="view">
+    <div class="sub-seg-tabs">
+      <button class="sub-seg-btn" onclick="switchView('matrix')">📊 16タイプ相性・相関図</button>
+      <button class="sub-seg-btn active" onclick="switchView('group')">🚗 グループ診断（2〜8人）</button>
+    </div>
+    <div id="group-root" class="group-wrap"></div>
   </section>
 </main>
 
@@ -2723,6 +2798,26 @@ function escapeHtml(str) {
 }
 
 const STORAGE_KEY = 'carbti_v5_history';
+const GROUP_STORAGE_KEY = 'carbti_v5_groups';
+const GROUP_ROLES = {
+  FCSR: { role: '先導＆走り隊長', desc: '先頭でテンポを作り、走りの楽しさで空気を引っ張る存在' },
+  FCSL: { role: '整備＆快適化顧問', desc: 'トラブル予防や段取り・快適装備の知恵で全員を支える柱' },
+  FCIR: { role: '深夜ガレージ語り部', desc: '休憩タイムにメカや体験談の熱い沼へ引き込む名解説役' },
+  FCIL: { role: 'ルート＆解析参謀', desc: '道路・停車場所・燃費まで理詰めで支える冷静なブレーン' },
+  FOSR: { role: '絶景＆メシ屋ナビ', desc: 'ロケーションとご当地グルメの当たりルートを外さない隊長' },
+  FOSL: { role: '段取り＆冷静ストッパー', desc: '盛り上がりすぎた場の時間管理と安全バランスを整える名幹事' },
+  FOIR: { role: '癒やしの殿（しんがり）枠', desc: '無理せずマイペースに後ろを見守り、全員を安心させる存在' },
+  FOIL: { role: '車種解説＆豆知識担当', desc: '純正の良さや開発背景をサラッと語れる博識アドバイザー' },
+  ACSR: { role: '映え＆オフ会の華', desc: '並べるだけで画になるセンスと空気感でテンションを上げる主役' },
+  ACSL: { role: '撮影＆整列ディレクター', desc: '駐車配置やベストアングルをサッと仕切る頼れるカメラマン' },
+  ACIR: { role: '唯一無二の話題メーカー', desc: '独自の美意識とこだわりポイントでメンバーを驚かせる個性枠' },
+  ACIL: { role: '音響＆休憩空間プロデューサー', desc: '内装・ディテール・居心地の良さを極める癒やし空間の達人' },
+  AOSR: { role: 'カフェ＆ムードメーカー', desc: '立ち寄り先でも会話が弾み、初対面同士を自然につなぐ潤滑油' },
+  AOSL: { role: '車種当て百科事典', desc: 'グレードや年式の違いを一瞬で見抜く、頼れる名鑑ポジ' },
+  AOIR: { role: '愛車磨き＆美観リーダー', desc: '愛車への愛情と綺麗な佇まいで集合写真の品格を引き上げる存在' },
+  AOIL: { role: '名車見守りご意見番', desc: 'オリジナルへの敬意と落ち着いた視点で全体に深みを添える存在' }
+};
+
 const state = {
   view: 'top', heroCarId: 'coupe', heroBgId: 'highway',
   qIndex: 0, answers: Array(QUESTIONS.length).fill(null), answering: false,
@@ -2734,14 +2829,18 @@ const state = {
   customNickname: '', customCarName: '',
   selectedStances: [], selectedBg: 'touge',
   selectedRegions: [], selectedExtras: [],
-  dexFilter: 'ALL', matrixSelected: 'FCSR', inviteFrom: '', viewingShared: false
+  dexFilter: 'ALL', matrixSelected: 'FCSR', inviteFrom: '', viewingShared: false,
+  entrySrc: '',
+  mateTone: 'check', mateCardDataUrl: '', mateImgSaved: false,
+  currentGroup: null, pendingGroupPayload: '', groupMergeNotice: '', groupJustJoined: false,
+  groupUrlFallbackNotice: false, groupCreateOpen: false
 };
 
 function loadHistory() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : { lastResult: null, vsList: [], intents: [] };
-  } catch (e) { return { lastResult: null, vsList: [], intents: [] }; }
+    return raw ? JSON.parse(raw) : { lastResult: null, vsList: [], intents: [], groupTypes: [] };
+  } catch (e) { return { lastResult: null, vsList: [], intents: [], groupTypes: [] }; }
 }
 function saveHistory(data) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
@@ -2806,7 +2905,7 @@ function switchView(v) {
   const target = document.getElementById('view-' + v);
   if (target) target.classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(b => {
-    const match = b.dataset.view === v || (b.dataset.view === 'quiz' && v === 'result');
+    const match = b.dataset.view === v || (b.dataset.view === 'quiz' && v === 'result') || (b.dataset.view === 'matrix' && v === 'group');
     b.classList.toggle('active', match);
   });
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2814,6 +2913,7 @@ function switchView(v) {
   if (v === 'result') renderResult();
   if (v === 'dex') renderDex();
   if (v === 'matrix') renderMatrix();
+  if (v === 'group') renderGroupView();
 }
 
 function renderTop() {
@@ -2941,10 +3041,10 @@ function startNewQuiz() {
   const h = loadHistory();
   state.customNickname = (h.lastResult && h.lastResult.hn) || '';
   state.customCarName = (h.lastResult && h.lastResult.cn) || '';
-  if (location.hash.startsWith('#result')) {
+  if (location.hash.startsWith('#result') || location.hash.startsWith('#group')) {
     history.replaceState(null, '', location.pathname + location.search);
   }
-  trackEvent('quiz_start', { invite_from: state.inviteFrom || 'none' });
+  trackEvent('quiz_start', { invite_from: state.inviteFrom || 'none', src: state.entrySrc || 'none' });
   switchView('quiz');
   renderQuestion();
 }
@@ -3093,6 +3193,21 @@ function profToggleExtra(idxNum) {
 }
 
 function renderQuestion() {
+  const grpBanner = document.getElementById('quiz-group-banner');
+  if (grpBanner) {
+    const pg = state.pendingGroupPayload ? decodeGroupPayload(state.pendingGroupPayload) : null;
+    if (pg) {
+      grpBanner.style.display = 'flex';
+      grpBanner.style.alignItems = 'center';
+      grpBanner.style.justifyContent = 'space-between';
+      grpBanner.style.gap = '10px';
+      grpBanner.style.flexWrap = 'wrap';
+      grpBanner.innerHTML = `<span>🚗 グループ「<strong>${escapeHtml(pg.name || '愛車グループ')}</strong>（現在${pg.members.length}/8人）」へ合流するための診断中</span><button type="button" class="footer-link" style="font-size:11.5px;" onclick="cancelPendingGroupQuiz()">通常診断へ戻す</button>`;
+    } else {
+      state.pendingGroupPayload = '';
+      grpBanner.style.display = 'none';
+    }
+  }
   const q = QUESTIONS[state.qIndex];
   const num = String(state.qIndex + 1).padStart(2, '0');
   const pct = Math.round((state.qIndex / QUESTIONS.length) * 100);
@@ -3221,6 +3336,7 @@ function computeResult() {
     scope: state.socialScope,
     open: state.socialOpen,
     invite_from: state.inviteFrom || 'none',
+    src: state.entrySrc || 'none',
     balanced: state.isBalancedResult ? 1 : 0
   });
   updateHash();
@@ -3322,6 +3438,7 @@ function renderSharedViewerBanner() {
 
 function renderResult() {
   renderSharedViewerBanner();
+  renderGroupReturnBanner();
   renderCompatVsCard();
   const t = TYPES[state.resultCode] || TYPES.FCSR;
   const cl = CLUSTERS[t.cluster];
@@ -3446,6 +3563,22 @@ function renderResult() {
     </div>
   `).join('');
 
+  const mateStrip = document.getElementById('res-mate-cta-strip');
+  if (mateStrip) {
+    if (state.viewingShared) {
+      mateStrip.style.display = 'none';
+    } else {
+      mateStrip.style.display = 'flex';
+      mateStrip.innerHTML = `
+        <div style="font-size:12.5px; line-height:1.5;">
+          <strong style="color:#e0f2fe;">🎯 相棒【${comp.best}】と真逆【${comp.enemy}】をフォロワーから探す</strong><br>
+          <span style="color:var(--muted); font-size:11.5px;">16:9スペックカード＆リプ・引用が返りやすい3パターンの投稿文を自動作成</span>
+        </div>
+        <button class="btn btn-invite btn-sm" onclick="openMateCardModal()">相棒＆真逆カードを作る</button>
+      `;
+    }
+  }
+
   renderCompatCollection();
   renderCarlifeNextCard(t, cl);
 }
@@ -3455,16 +3588,18 @@ function renderCompatCollection() {
   if (!el) return;
   const h = loadHistory();
   const list = (h.vsList || []).filter(x => hasOwn(TYPES, x.from) && hasOwn(TYPES, x.mine));
+  const grpList = (h.groupTypes || []).filter(tc => hasOwn(TYPES, tc));
   const collected = new Set();
   if (h.lastResult && hasOwn(TYPES, h.lastResult.type)) collected.add(h.lastResult.type);
   list.forEach(x => { collected.add(x.mine); collected.add(x.from); });
+  grpList.forEach(tc => collected.add(tc));
   if (!collected.size) { el.style.display = 'none'; return; }
   const pct = Math.round((collected.size / 16) * 100);
   el.style.display = 'block';
   el.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
       <h3 style="margin:0; font-size:16px; font-weight:900;">🏆 16タイプ制覇コレクション（現在 ${collected.size} / 16 タイプ）</h3>
-      ${list.length ? `<button class="footer-link" style="font-size:11.5px;" onclick="clearCompatHistory()">相性履歴をクリア</button>` : ''}
+      ${(list.length || grpList.length) ? `<button class="footer-link" style="font-size:11.5px;" onclick="clearCompatHistory()">コレクション履歴をクリア</button>` : ''}
     </div>
     <div class="progress-track" style="margin-bottom:10px;"><div class="progress-fill" style="width:${pct}%;"></div></div>
     ${list.length ? `<div style="display:grid; gap:8px;">${list.slice(0, 6).map(x => `
@@ -3472,12 +3607,13 @@ function renderCompatCollection() {
         <div><strong class="mono">${x.mine} × ${x.from}</strong>｜${escapeHtml(TYPES[x.from].name)}</div>
         <span class="pill" style="border-color:rgba(52,211,153,0.45); color:#6ee7b7;">相性 ${x.score}%（${escapeHtml(x.label)}）</span>
       </div>
-    `).join('')}</div>` : `<div style="font-size:12.5px; color:var(--muted);">友達に相性診断リンクを送って、全16タイプの車好き仲間を集めよう！</div>`}
+    `).join('')}</div>` : `<div style="font-size:12.5px; color:var(--muted);">友達と相性診断やグループ診断で遊ぶと、出会った16タイプが自動で埋まっていきます！</div>`}
   `;
 }
 function clearCompatHistory() {
   const h = loadHistory();
   h.vsList = [];
+  h.groupTypes = [];
   saveHistory(h);
   renderCompatCollection();
 }
@@ -3752,17 +3888,20 @@ function renderInviteBanner() {
   if (!el) return;
   const code = state.inviteFrom;
   if (!code || !hasOwn(TYPES, code)) { el.style.display = 'none'; return; }
-  const ft = TYPES[code], fcl = CLUSTERS[ft.cluster];
+  const ft = TYPES[code], fcl = CLUSTERS[ft.cluster], comp = getCompat(code);
   const h = loadHistory();
   const hasMine = Boolean(h.lastResult && hasOwn(TYPES, h.lastResult.type));
   const mineCode = hasMine ? h.lastResult.type : '';
-  trackEvent('invite_view', { from: code, has_saved: hasMine ? 1 : 0 });
+  const isMate = state.entrySrc === 'mate';
+  trackEvent('invite_view', { from: code, has_saved: hasMine ? 1 : 0, src: state.entrySrc || 'none' });
   el.style.display = 'block';
   el.innerHTML = `
     <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
       <div>
-        <div style="font-size:12px; font-weight:700; color:${fcl.color}; margin-bottom:2px;">🤝 友達から相性診断の招待が届いています</div>
-        <div style="font-size:15px; font-weight:900;">相手は <span class="mono" style="color:${fcl.color};">${ft.code}</span>（${escapeHtml(ft.name)}）！2人の相性をチェックしよう</div>
+        <div style="font-size:12px; font-weight:700; color:${fcl.color}; margin-bottom:2px;">${isMate ? '🎯 フォロワー相性チェックから到着！' : '🤝 友達から相性診断の招待が届いています'}</div>
+        <div style="font-size:15px; font-weight:900;">${isMate
+          ? `<span class="mono" style="color:${fcl.color};">${ft.code}</span> さんが相棒【${comp.best}】と真逆【${comp.enemy}】を探索中！あなたの相性は？`
+          : `相手は <span class="mono" style="color:${fcl.color};">${ft.code}</span>（${escapeHtml(ft.name)}）！2人の相性をチェックしよう`}</div>
       </div>
       <div class="action-bar">
         ${hasMine ? `<button class="btn btn-primary btn-sm" onclick="instantCompatWith('${ft.code}')">⚡ 前回の結果（${mineCode}）で即相性を見る</button>` : ''}
@@ -3887,14 +4026,1215 @@ function openLegalModal(kind) {
 function openModal(html) { document.getElementById('modal-content').innerHTML = html; document.getElementById('modal').classList.add('open'); }
 function closeModal() { document.getElementById('modal').classList.remove('open'); }
 
+/* ===== Shared Canvas & File Helpers ===== */
+async function waitForFonts() {
+  try {
+    if (document.fonts && document.fonts.ready) {
+      await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 500))]);
+    }
+  } catch (e) {}
+}
+function loadImageSafe(src) {
+  return new Promise(resolve => {
+    if (typeof Image === 'undefined') { resolve(null); return; }
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+function drawWrappedCanvasText(ctx, text, x, y, maxW, lineH, maxLines, fontFamily, px, weight) {
+  ctx.font = `${weight} ${px}px ${fontFamily}`;
+  const chars = Array.from(String(text || ''));
+  const lines = [];
+  let cur = '';
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    if (ch === '\n') { lines.push(cur); cur = ''; continue; }
+    const next = cur + ch;
+    if (ctx.measureText(next).width > maxW && cur.length > 0) {
+      lines.push(cur);
+      cur = ch;
+    } else {
+      cur = next;
+    }
+  }
+  if (cur) lines.push(cur);
+  const clipped = lines.slice(0, maxLines);
+  if (lines.length > maxLines && clipped.length) {
+    let last = Array.from(clipped[maxLines - 1]);
+    while (last.length > 1 && ctx.measureText(last.join('') + '…').width > maxW) last.pop();
+    clipped[maxLines - 1] = last.join('') + '…';
+  }
+  clipped.forEach((ln, idx) => ctx.fillText(ln, x, y + idx * lineH, maxW));
+  return clipped.length;
+}
+function dataUrlToFile(dataUrl, filename) {
+  try {
+    const parts = dataUrl.split(',');
+    const mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/png';
+    const bin = atob(parts[1]);
+    const u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return new File([u8], filename, { type: mime });
+  } catch (e) { return null; }
+}
+
+/* ===== Feature 2: Mate & Opposite Reality Checker (X Reply/Quote Engine) ===== */
+function getDefaultMateTone(code, comm) {
+  if (comm === 'true_solo' || comm === 'shy_want' || (typeof code === 'string' && code[2] === 'I')) return 'quiet';
+  return 'check';
+}
+function buildMatePostText(code, tone) {
+  const c = hasOwn(TYPES, code) ? code : 'FCSR';
+  const t = TYPES[c];
+  const comp = getCompat(c);
+  if (tone === 'reverse') {
+    return `車好き16タイプ診断は【${c}】だった🚗\n相性98%の相棒→${comp.best}／真逆の異文化→${comp.enemy}\nフォロワーさん、相棒と真逆どっち側？リプか引用で4文字教えて！\n#CARBTI #車好き診断`;
+  }
+  if (tone === 'quiet') {
+    return `車好き16タイプ診断は【${c}：${t.name}】でした\n同じタイプや相棒の【${comp.best}】さん、フォロワーさんにこっそりいますか…？\n#CARBTI #車好き診断`;
+  }
+  return `車好き診断は【${c}：${t.name}】でした！\n最高の相棒【${comp.best}】と真逆の異文化【${comp.enemy}】、フォロワーさんに実在する？\nみんなの4文字タイプ教えて👇\n#CARBTI #車好き診断`;
+}
+async function renderMateCardDataUrl() {
+  await waitForFonts();
+  const t = TYPES[state.resultCode] || TYPES.FCSR;
+  const cl = CLUSTERS[t.cluster];
+  const comp = getCompat(t.code);
+  const bt = TYPES[comp.best], bcl = CLUSTERS[bt.cluster];
+  const et = TYPES[comp.enemy], ecl = CLUSTERS[et.cluster];
+  const isAll = state.selectedCar === 'all';
+  const carObj = CARS.find(c => c.id === state.visualCar) || CARS.find(c => c.id === t.car) || CARS[0];
+  const bgObj = BACKGROUNDS.find(b => b.id === state.selectedBg) || BACKGROUNDS[0];
+  const commObj = SOCIAL_PERSONALITY[state.socialComm] || SOCIAL_PERSONALITY.shy_want;
+
+  const [mineImg, bestImg, enemyImg] = await Promise.all([
+    loadImageSafe(imgPath(carObj.id, bgObj.id)),
+    loadImageSafe(imgPath(bt.car, bt.bg)),
+    loadImageSafe(imgPath(et.car, et.bg))
+  ]);
+
+  const W = 1200, H = 675;
+  const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#070b15'; ctx.fillRect(0, 0, W, H);
+
+  if (mineImg) {
+    const sc = Math.max(W / mineImg.width, H / mineImg.height);
+    const dw = mineImg.width * sc, dh = mineImg.height * sc;
+    ctx.save(); ctx.globalAlpha = 0.48;
+    ctx.drawImage(mineImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    ctx.restore();
+  }
+  const ov = ctx.createLinearGradient(0, 0, W, 0);
+  ov.addColorStop(0, 'rgba(7,11,20,0.96)');
+  ov.addColorStop(0.54, 'rgba(7,11,20,0.88)');
+  ov.addColorStop(1, 'rgba(7,11,20,0.82)');
+  ctx.fillStyle = ov; ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = cl.color; ctx.fillRect(0, 0, W, 6);
+  ctx.fillStyle = cl.color; ctx.fillRect(0, H - 4, W, 4);
+
+  // Left Column: Garage Spec Card
+  ctx.fillStyle = 'rgba(14,28,48,0.92)'; roundRect(ctx, 44, 34, 340, 38, 19); ctx.fill();
+  ctx.strokeStyle = cl.color; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = cl.color; ctx.font = 'bold 16px "Noto Sans JP", sans-serif';
+  ctx.fillText('CAR-BTI  |  GARAGE SPEC CARD', 62, 59);
+
+  if (!state.viewingShared && state.customNickname) {
+    const hnTxt = `@${state.customNickname}`;
+    ctx.font = 'bold 16px "Noto Sans JP", sans-serif';
+    const hnW = Math.min(240, ctx.measureText(hnTxt).width + 26);
+    ctx.fillStyle = 'rgba(255,255,255,0.08)'; roundRect(ctx, 660 - hnW, 34, hnW, 38, 19); ctx.fill();
+    ctx.fillStyle = '#e2e8f0'; fillTextFit(ctx, hnTxt, 673 - hnW, 59, hnW - 26, '"Noto Sans JP", sans-serif', 16, 12, 'bold');
+  }
+
+  ctx.fillStyle = cl.color; ctx.font = '900 94px "Rajdhani", sans-serif';
+  ctx.fillText(t.code, 44, 168);
+
+  ctx.fillStyle = '#ffffff';
+  const nameLines = drawWrappedCanvasText(ctx, t.name, 44, 214, 616, 40, 2, '"Noto Sans JP", sans-serif', 31, '900');
+  const afterNameY = 214 + nameLines * 40 + 4;
+
+  const carTxt = (!state.viewingShared && state.customCarName) ? state.customCarName : (isAll ? 'オールジャンル' : carObj.short);
+  const specTxt = `車種：${carTxt}  ｜  ${commObj.short}`;
+  ctx.font = 'bold 17px "Noto Sans JP", sans-serif';
+  const spW = Math.min(616, ctx.measureText(specTxt).width + 30);
+  ctx.fillStyle = 'rgba(56,189,248,0.16)'; roundRect(ctx, 44, afterNameY, spW, 36, 18); ctx.fill();
+  ctx.fillStyle = '#7dd3fc'; fillTextFit(ctx, specTxt, 59, afterNameY + 24, spW - 30, '"Noto Sans JP", sans-serif', 17, 13, 'bold');
+
+  ctx.fillStyle = '#cbd5e1';
+  drawWrappedCanvasText(ctx, t.catch, 44, afterNameY + 68, 616, 28, 2, '"Noto Sans JP", sans-serif', 18, '500');
+
+  let tx = 44, ty = 524;
+  ctx.font = 'bold 15px "Noto Sans JP", sans-serif';
+  for (const [word] of t.wordcloud.slice(0, 3)) {
+    const lbl = `✦ ${word}`;
+    const pw = Math.min(290, ctx.measureText(lbl).width + 24);
+    if (tx + pw > 664) { tx = 44; ty += 40; }
+    if (ty > 570) break;
+    ctx.fillStyle = 'rgba(255,255,255,0.08)'; roundRect(ctx, tx, ty, pw, 32, 16); ctx.fill();
+    ctx.strokeStyle = cl.color; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#f1f5f9'; fillTextFit(ctx, lbl, tx + 12, ty + 22, pw - 24, '"Noto Sans JP", sans-serif', 15, 11, 'bold');
+    tx += pw + 8;
+  }
+
+  // Right Column: Wanted / Checker Panel (Partner 98% + Opposite 40%)
+  ctx.fillStyle = 'rgba(13, 21, 40, 0.94)'; roundRect(ctx, 696, 32, 464, 560, 20); ctx.fill();
+  ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 2; ctx.stroke();
+
+  ctx.fillStyle = 'rgba(56,189,248,0.16)'; roundRect(ctx, 720, 50, 416, 40, 20); ctx.fill();
+  ctx.fillStyle = '#7dd3fc'; ctx.font = '900 18px "Noto Sans JP", sans-serif';
+  ctx.save(); ctx.textAlign = 'center';
+  ctx.fillText('フォロワーにこの2タイプいる？', 928, 77);
+  ctx.restore();
+
+  const slots = [
+    { y: 108, accent: '#34d399', bg: 'rgba(52,211,153,0.1)', label: '🤝 相性98%・最高の相棒', code: bt.code, name: bt.name, cl: bcl, img: bestImg, note: '補い合える最強バディ' },
+    { y: 322, accent: '#fb7185', bg: 'rgba(244,63,94,0.1)', label: '🌶 相性40%・真逆の異文化ペア', code: et.code, name: et.name, cl: ecl, img: enemyImg, note: '視点が真逆で会話が弾む！' }
+  ];
+  slots.forEach(s => {
+    ctx.fillStyle = 'rgba(255,255,255,0.04)'; roundRect(ctx, 720, s.y, 416, 196, 16); ctx.fill();
+    ctx.strokeStyle = s.accent; ctx.lineWidth = 1.5; ctx.stroke();
+
+    ctx.fillStyle = s.bg; roundRect(ctx, 736, s.y + 14, 240, 28, 14); ctx.fill();
+    ctx.fillStyle = s.accent; ctx.font = 'bold 14px "Noto Sans JP", sans-serif';
+    ctx.fillText(s.label, 748, s.y + 33);
+
+    const tx0 = 736, ty0 = s.y + 54, tw = 136, th = 88;
+    ctx.save(); roundRect(ctx, tx0, ty0, tw, th, 10); ctx.clip();
+    if (s.img) {
+      const sc = Math.max(tw / s.img.width, th / s.img.height);
+      ctx.drawImage(s.img, tx0 + (tw - s.img.width * sc) / 2, ty0 + (th - s.img.height * sc) / 2, s.img.width * sc, s.img.height * sc);
+    } else {
+      ctx.fillStyle = s.cl.color; ctx.globalAlpha = 0.25; ctx.fillRect(tx0, ty0, tw, th); ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+
+    ctx.fillStyle = '#ffffff'; ctx.font = '900 40px "Rajdhani", sans-serif';
+    ctx.fillText(s.code, 886, s.y + 88);
+    ctx.fillStyle = '#e2e8f0';
+    drawWrappedCanvasText(ctx, s.name, 886, s.y + 114, 236, 22, 2, '"Noto Sans JP", sans-serif', 16, '700');
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 13px "Noto Sans JP", sans-serif';
+    ctx.fillText(s.note, 736, s.y + 174);
+  });
+
+  ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 15px "Noto Sans JP", sans-serif';
+  ctx.save(); ctx.textAlign = 'center';
+  ctx.fillText('当てはまる人はリプ・引用で4文字教えて！', 928, 566);
+  ctx.restore();
+
+  // Footer
+  ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 17px "Noto Sans JP", sans-serif';
+  ctx.fillText('CAR-BTI｜車好き16タイプ診断', 44, 642);
+  ctx.save(); ctx.textAlign = 'right';
+  ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 17px "Noto Sans JP", sans-serif';
+  ctx.fillText('「CAR-BTI」で検索 / car-bti.epcj.info', 1156, 642);
+  ctx.restore();
+
+  return canvas.toDataURL('image/png');
+}
+async function openMateCardModal() {
+  const t = TYPES[state.resultCode] || TYPES.FCSR;
+  const defTone = getDefaultMateTone(t.code, state.socialComm);
+  state.mateTone = defTone;
+  state.mateImgSaved = false;
+  state.mateCardDataUrl = '';
+  trackEvent('mate_card_open', { type: t.code, default_tone: defTone });
+
+  openModal(`
+    <span class="pill" style="margin-bottom:8px;">🎯 相棒＆真逆 実在チェッカー</span>
+    <h3 style="margin:0 0 6px; font-size:18px; font-weight:900;">フォロワーさんと答え合わせしよう！</h3>
+    <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">相棒(98%)と真逆(40%)を同時に見せることで、気楽にリプや引用が返りやすい16:9スペックカードです。</p>
+    <div id="mate-preview-box" style="min-height:140px; display:grid; place-items:center; background:rgba(255,255,255,0.04); border-radius:14px; border:1px solid var(--border); margin-bottom:10px; font-size:13px; color:var(--muted);">画像を生成中…</div>
+    <div style="font-size:12px; font-weight:800; color:var(--muted); margin-bottom:6px;">投稿文のトーンを選ぶ（お好みで切替）</div>
+    <div id="mate-tone-tabs" class="mate-tone-tabs">
+      <button type="button" class="mate-tone-tab ${defTone === 'check' ? 'active' : ''}" onclick="setMateTone('check')">標準（存在確認）</button>
+      <button type="button" class="mate-tone-tab ${defTone === 'reverse' ? 'active' : ''}" onclick="setMateTone('reverse')">引用向け（真逆イジり）</button>
+      <button type="button" class="mate-tone-tab ${defTone === 'quiet' ? 'active' : ''}" onclick="setMateTone('quiet')">控えめ（こっそり確認）</button>
+    </div>
+    <textarea id="mate-post-preview" readonly rows="5" class="text-input" style="font-size:12.5px; line-height:1.55; margin-bottom:12px; resize:none;"></textarea>
+
+    <div style="padding:12px; border-radius:14px; background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.32); margin-bottom:10px;">
+      <div style="font-size:12px; font-weight:900; color:#7dd3fc; margin-bottom:8px;">📸 画像で伸ばす派（タイムライン表示に最適・リンクなし本文）</div>
+      <div id="mate-lane-a" class="action-bar">
+        <button id="mate-save-btn" type="button" class="btn btn-primary btn-sm" onclick="saveMateCardImg()">① 16:9画像を保存</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="shareMateOnXImg()">② Xを開いて画像を貼る</button>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+        <button type="button" class="footer-link" style="font-size:11.5px;" onclick="copyMatePostText()">投稿文をコピー</button>
+        <button type="button" class="footer-link" style="font-size:11.5px;" onclick="copyMateReplyUrl()">リプ欄用URLをコピー</button>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding-top:4px;">
+      <span style="font-size:11.5px; color:var(--muted);">画像保存なしでサッと投稿したい方はこちら：</span>
+      <button type="button" class="btn btn-invite btn-sm" onclick="shareMateOnXOgp()">⚡ 画像なしで1タップX投稿（専用カード付）</button>
+    </div>
+  `);
+  updateMateModalText();
+
+  try {
+    const dataUrl = await renderMateCardDataUrl();
+    state.mateCardDataUrl = dataUrl;
+    const pbox = document.getElementById('mate-preview-box');
+    if (pbox) {
+      pbox.innerHTML = `<img src="${dataUrl}" class="preview-export-img" style="margin:0;" alt="CAR-BTI スペックカード" />`;
+    }
+    const f = dataUrlToFile(dataUrl, `CAR-BTI_MATE_${t.code}.png`);
+    const laneA = document.getElementById('mate-lane-a');
+    if (f && laneA && navigator.canShare && navigator.canShare({ files: [f] })) {
+      const wsBtn = document.createElement('button');
+      wsBtn.type = 'button';
+      wsBtn.className = 'btn btn-invite btn-sm';
+      wsBtn.textContent = '📤 画像つきで共有';
+      wsBtn.onclick = shareMateViaFiles;
+      laneA.appendChild(wsBtn);
+    }
+  } catch (e) {
+    const pbox = document.getElementById('mate-preview-box');
+    if (pbox) pbox.textContent = '画像プレビューの作成に失敗しました。下の1タップX投稿はそのまま使えます。';
+  }
+}
+function updateMateModalText() {
+  const ta = document.getElementById('mate-post-preview');
+  if (ta) ta.value = buildMatePostText(state.resultCode, state.mateTone);
+  document.querySelectorAll('#mate-tone-tabs .mate-tone-tab').forEach(btn => {
+    const m = (btn.getAttribute('onclick') || '').match(/'([^']+)'/);
+    btn.classList.toggle('active', Boolean(m && m[1] === state.mateTone));
+  });
+}
+function setMateTone(tone) {
+  if (!['check', 'reverse', 'quiet'].includes(tone)) return;
+  state.mateTone = tone;
+  updateMateModalText();
+}
+function saveMateCardImg() {
+  if (!state.mateCardDataUrl) { showToast('画像の準備中です…'); return; }
+  const t = TYPES[state.resultCode] || TYPES.FCSR;
+  const a = document.createElement('a');
+  a.href = state.mateCardDataUrl;
+  a.download = `CAR-BTI_MATE_${t.code}.png`;
+  a.click();
+  state.mateImgSaved = true;
+  const btn = document.getElementById('mate-save-btn');
+  if (btn) btn.textContent = '✅ 保存済み！②へ';
+  trackEvent('mate_card_export', { type: t.code, mode: 'save_img', tone: state.mateTone });
+  showToast('16:9画像を保存しました（出ない時は上の画像を長押し保存）');
+}
+async function shareMateViaFiles() {
+  const t = TYPES[state.resultCode] || TYPES.FCSR;
+  const f = state.mateCardDataUrl ? dataUrlToFile(state.mateCardDataUrl, `CAR-BTI_MATE_${t.code}.png`) : null;
+  if (!f || !navigator.share) return;
+  const txt = buildMatePostText(t.code, state.mateTone);
+  copyToClipboard(txt, '投稿文をコピーしました！共有先の本文に貼り付けてください');
+  try {
+    await navigator.share({ files: [f], text: txt });
+    trackEvent('mate_card_export', { type: t.code, mode: 'web_share', tone: state.mateTone });
+  } catch (e) {}
+}
+function shareMateOnXImg() {
+  const t = TYPES[state.resultCode] || TYPES.FCSR;
+  const txt = buildMatePostText(t.code, state.mateTone);
+  trackEvent('mate_card_export', { type: t.code, mode: 'share_x_img', tone: state.mateTone });
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(txt)}`, '_blank');
+}
+function shareMateOnXOgp() {
+  const t = TYPES[state.resultCode] || TYPES.FCSR;
+  const txt = buildMatePostText(t.code, state.mateTone);
+  const url = `${SITE_URL}/mate/${t.code}.html`;
+  trackEvent('mate_card_export', { type: t.code, mode: 'share_x_ogp', tone: state.mateTone });
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(txt)}&url=${encodeURIComponent(url)}`, '_blank');
+}
+function copyMatePostText() {
+  const t = TYPES[state.resultCode] || TYPES.FCSR;
+  const txt = buildMatePostText(t.code, state.mateTone);
+  trackEvent('mate_card_export', { type: t.code, mode: 'copy_text', tone: state.mateTone });
+  copyToClipboard(txt, '問いかけ投稿文をコピーしました！');
+}
+function copyMateReplyUrl() {
+  const t = TYPES[state.resultCode] || TYPES.FCSR;
+  const url = `${SITE_URL}/mate/${t.code}.html`;
+  trackEvent('mate_card_export', { type: t.code, mode: 'copy_reply_url', tone: state.mateTone });
+  copyToClipboard(url, 'リプ欄用の招待リンクをコピーしました！');
+}
+
+/* ===== Feature 1: Group Diagnosis (2-8 People URL Relay & Coordinator Merge) ===== */
+function sanitizeGroupText(str, maxChars) {
+  if (typeof str !== 'string') return '';
+  const cleaned = str.replace(/[\x00-\x1F\x7F\u202A-\u202E\u2066-\u2069]/g, '').trim();
+  return Array.from(cleaned).slice(0, maxChars).join('');
+}
+function isValidGid(g) { return typeof g === 'string' && /^[A-Za-z0-9_-]{4,12}$/.test(g); }
+function makeGroupId() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+  let s = '';
+  for (let i = 0; i < 8; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  return s;
+}
+function utf8ToBase64Url(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function base64UrlToUtf8(b64) {
+  if (!/^[A-Za-z0-9_-]+$/.test(b64)) return null;
+  let pad = b64.replace(/-/g, '+').replace(/_/g, '/');
+  while (pad.length % 4) pad += '=';
+  const bin = atob(pad);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+}
+function encodeGroupPayload(group) {
+  if (!group || !isValidGid(group.gid) || !Array.isArray(group.members)) return '';
+  const gname = sanitizeGroupText(group.name || '', 15);
+  const recs = group.members.slice(0, 8).map(m => {
+    const tc = hasOwn(TYPES, m.t) ? m.t : 'FCSR';
+    const cIdx = CARS.findIndex(c => c.id === m.c);
+    const validIdx = cIdx >= 0 ? cIdx : Math.max(0, CARS.findIndex(c => c.id === TYPES[tc].car));
+    const nm = sanitizeGroupText(m.n || '', 8);
+    return `${tc}\x1D${validIdx}\x1D${nm}`;
+  });
+  return 'v1.' + utf8ToBase64Url(['v1', group.gid, gname, recs.join('\x1F')].join('\x1E'));
+}
+function decodeGroupPayload(raw) {
+  if (typeof raw !== 'string' || raw.length === 0 || raw.length > 2048 || !raw.startsWith('v1.')) return null;
+  try {
+    const plain = base64UrlToUtf8(raw.slice(3));
+    if (!plain) return null;
+    const parts = plain.split('\x1E');
+    if (parts.length !== 4 || parts[0] !== 'v1') return null;
+    const gid = parts[1];
+    if (!isValidGid(gid)) return null;
+    const name = sanitizeGroupText(parts[2], 15);
+    const rawMembers = parts[3] ? parts[3].split('\x1F') : [];
+    const members = [];
+    for (let i = 0; i < rawMembers.length && members.length < 8; i++) {
+      const fields = rawMembers[i].split('\x1D');
+      if (fields.length < 2) continue;
+      const tc = String(fields[0] || '').toUpperCase();
+      if (!hasOwn(TYPES, tc)) continue;
+      const cIdx = /^\d+$/.test(fields[1]) ? Number(fields[1]) : -1;
+      const carId = (cIdx >= 0 && cIdx < CARS.length) ? CARS[cIdx].id : TYPES[tc].car;
+      const mName = sanitizeGroupText(fields[2] || '', 8);
+      members.push({ t: tc, c: carId, n: mName });
+    }
+    if (!members.length) return null;
+    return { gid, name, members };
+  } catch (e) {
+    return null;
+  }
+}
+function extractGroupTokenFromUrl(str) {
+  if (typeof str !== 'string') return '';
+  const trimmed = str.trim();
+  if (!trimmed) return '';
+  const direct = trimmed.match(/(?:^|[#?&=])(v1\.[A-Za-z0-9_-]{8,})/);
+  return direct ? direct[1] : '';
+}
+function buildGroupRelayUrl(group) {
+  const token = encodeGroupPayload(group);
+  const cnt = Math.max(1, Math.min(8, group.members.length));
+  return `${SITE_URL}/g/${cnt}.html#${token}`;
+}
+function loadSavedGroups() {
+  try {
+    const raw = localStorage.getItem(GROUP_STORAGE_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(arr)) return [];
+    return arr.filter(g => g && isValidGid(g.gid) && Array.isArray(g.members) && g.members.length > 0).slice(0, 8);
+  } catch (e) { return []; }
+}
+function saveGroupToCache(group) {
+  if (!group || !isValidGid(group.gid) || !group.members.length) return;
+  try {
+    const prev = loadSavedGroups().filter(x => x.gid !== group.gid);
+    const clean = {
+      gid: group.gid,
+      name: sanitizeGroupText(group.name || '', 15),
+      members: group.members.slice(0, 8).map(m => ({
+        t: hasOwn(TYPES, m.t) ? m.t : 'FCSR',
+        c: CARS.some(c => c.id === m.c) ? m.c : TYPES[hasOwn(TYPES, m.t) ? m.t : 'FCSR'].car,
+        n: sanitizeGroupText(m.n || '', 8)
+      })),
+      updatedAt: Date.now()
+    };
+    localStorage.setItem(GROUP_STORAGE_KEY, JSON.stringify([clean, ...prev].slice(0, 8)));
+  } catch (e) {}
+}
+function clearSavedGroups() {
+  try { localStorage.removeItem(GROUP_STORAGE_KEY); } catch (e) {}
+  state.currentGroup = null;
+  state.groupMergeNotice = '';
+  state.groupJustJoined = false;
+  if (location.hash.startsWith('#group')) history.replaceState(null, '', '#group');
+  renderGroupView();
+  showToast('グループ履歴を削除しました');
+}
+function recordGroupTypesToCollection(members) {
+  if (!Array.isArray(members) || !members.length) return;
+  const h = loadHistory();
+  const prev = Array.isArray(h.groupTypes) ? h.groupTypes.filter(x => hasOwn(TYPES, x)) : [];
+  const next = Array.from(new Set([...prev, ...members.map(m => m.t).filter(tc => hasOwn(TYPES, tc))])).slice(0, 16);
+  if (next.length !== prev.length) {
+    h.groupTypes = next;
+    saveHistory(h);
+  }
+}
+function mergeGroupMembers(baseMembers, incomingMembers) {
+  const norm = arr => (Array.isArray(arr) ? arr : []).filter(m => m && hasOwn(TYPES, m.t)).map(m => ({
+    t: m.t,
+    c: CARS.some(c => c.id === m.c) ? m.c : TYPES[m.t].car,
+    n: sanitizeGroupText(m.n || '', 8)
+  }));
+  const a = norm(baseMembers);
+  const b = norm(incomingMembers);
+  const keyOf = m => `${m.t}|${m.c}|${m.n}`;
+  const freqA = {};
+  a.forEach(m => { const k = keyOf(m); freqA[k] = (freqA[k] || 0) + 1; });
+  const merged = [...a];
+  const seenB = {};
+  for (const m of b) {
+    const k = keyOf(m);
+    seenB[k] = (seenB[k] || 0) + 1;
+    if (seenB[k] > (freqA[k] || 0)) merged.push(m);
+  }
+  return merged.slice(0, 8);
+}
+function analyzeGroup(members) {
+  const list = Array.isArray(members) ? members : [];
+  const counts = { FC: 0, FO: 0, AC: 0, AO: 0 };
+  let sCount = 0, iCount = 0;
+  list.forEach(m => {
+    const t = TYPES[m.t];
+    if (t) counts[t.cluster] = (counts[t.cluster] || 0) + 1;
+    if (m.t[2] === 'S') sCount++; else iCount++;
+  });
+  let sum = 0, pairCount = 0, bestPair = null, diffPair = null;
+  for (let i = 0; i < list.length; i++) {
+    for (let j = i + 1; j < list.length; j++) {
+      const sc = compatScore(list[i].t, list[j].t);
+      sum += sc; pairCount++;
+      const p = { i, j, a: list[i], b: list[j], score: sc };
+      if (!bestPair || sc > bestPair.score) bestPair = p;
+      if (!diffPair || sc < diffPair.score) diffPair = p;
+    }
+  }
+  const avgScore = pairCount ? Math.round(sum / pairCount) : 100;
+  const n = list.length;
+  let title = '🚗 あと1人で編成診断が解放！', titlePlain = '愛車グループ編成', comment = 'LINEやURLで仲間をあと1人呼ぶと、チーム称号とベスト相棒ペアが判定されます！';
+  if (n >= 2) {
+    if (counts.FC > 0 && counts.FO > 0 && counts.AC > 0 && counts.AO > 0) {
+      title = '🏆 オールスター夢の愛車軍団'; titlePlain = 'オールスター夢の愛車軍団';
+      comment = '4タイプ全揃いの理想編成！走りも美学も純正愛も全部楽しめる無敵チームです。';
+    } else if (counts.FC > n / 2) {
+      title = '🔧 深夜のガレージ＆走り探求隊'; titlePlain = '深夜のガレージ＆走り探求隊';
+      comment = '足回り・セッティング・パーツ談義が始まると永遠に解散できないメカ熱量グループ！';
+    } else if (counts.FO > n / 2) {
+      title = '🗻 絶景＆道の駅で2時間溶かす旅団'; titlePlain = '絶景＆道の駅で2時間溶かす旅団';
+      comment = '走る楽しさと景色・ご当地グルメを全力で満喫する、平和でタフなドライブ軍団！';
+    } else if (counts.AC > n / 2) {
+      title = '📸 映えアングル＆美学クリエイター集団'; titlePlain = '映えアングル＆美学クリエイター集団';
+      comment = '並べる角度と写真クオリティへのこだわりが異次元！どこに停めても即撮影会に。';
+    } else if (counts.AO > n / 2) {
+      title = '☕ 愛車愛で＆カフェ巡り同盟'; titlePlain = '愛車愛で＆カフェ巡り同盟';
+      comment = '綺麗な純正ボディを並べ、上品にコーヒーと車愛を語り合う大人の鑑賞クラブ！';
+    } else if (sCount === n) {
+      title = '📣 話題が一生尽きないワイワイ隊'; titlePlain = '話題が一生尽きないワイワイ隊';
+      comment = '全員が交流・共有大好き！休憩所の滞在時間が毎回予定より伸びる明るい編成です。';
+    } else if (iCount === n) {
+      title = '🎧 マイペース＆無言でも心地よい職人組'; titlePlain = 'マイペース＆無言でも心地よい職人組';
+      comment = '無理に喋らなくても空気で通じ合う玄人集団！自分のペースを崩さず並走できます。';
+    } else if ((counts.FC + counts.AC) > (counts.FO + counts.AO)) {
+      title = '🛠️ こだわりカスタム＆個性派連合'; titlePlain = 'こだわりカスタム＆個性派連合';
+      comment = 'それぞれの推しポイントが被らず個性爆発！車を並べて「そこ変えたの？」が止まりません。';
+    } else if ((counts.FO + counts.AO) > (counts.FC + counts.AC)) {
+      title = '🌿 純正味わい＆ドライブ満喫隊'; titlePlain = '純正味わい＆ドライブ満喫隊';
+      comment = 'メーカー本来の良さと居心地を大切にする安定編成！初参加の人も安心して混ざれます。';
+    } else if (avgScore >= 85) {
+      title = '🤝 阿吽の呼吸！価値観シンクロ組'; titlePlain = '阿吽の呼吸！価値観シンクロ組';
+      comment = 'ペースもツボもほぼ一致！幹事が細かく決めなくても自然と心地よい流れになります。';
+    } else {
+      title = '🌈 走る・撮る・語る！バランス最強メンツ'; titlePlain = '走る・撮る・語る！バランス最強メンツ';
+      comment = '違う強みを持つ仲間が噛み合う好編成！互いの得意領域を任せると最高に回ります。';
+    }
+  }
+  return { counts, avgScore, pairCount, bestPair, diffPair, title, titlePlain, comment };
+}
+function fillSavedHnTo(inputId) {
+  const h = loadHistory();
+  const savedHn = h.lastResult && typeof h.lastResult.hn === 'string' ? sanitizeGroupText(h.lastResult.hn, 8) : '';
+  const el = document.getElementById(inputId);
+  if (el && savedHn) el.value = savedHn;
+}
+function updateGroupHash() {
+  if (!state.currentGroup || !state.currentGroup.members.length) return;
+  const token = encodeGroupPayload(state.currentGroup);
+  if (token) history.replaceState(null, '', `#group?d=${encodeURIComponent(token)}`);
+}
+function openGroupFromEncoded(rawToken, fromEntry) {
+  const decoded = decodeGroupPayload(rawToken);
+  if (!decoded) return false;
+  let merged = decoded.members;
+  let name = decoded.name;
+  let didMerge = false;
+  const cached = loadSavedGroups().find(x => x.gid === decoded.gid);
+  if (cached) {
+    const nextMembers = mergeGroupMembers(decoded.members, cached.members);
+    if (nextMembers.length > decoded.members.length) {
+      didMerge = true;
+      state.groupMergeNotice = `✨ 端末内の別ルートURLと自動合体しました（${decoded.members.length}人 → ${nextMembers.length}人）！`;
+    } else {
+      state.groupMergeNotice = '';
+    }
+    merged = nextMembers;
+    if (!name && cached.name) name = cached.name;
+  } else {
+    state.groupMergeNotice = '';
+  }
+  state.currentGroup = { gid: decoded.gid, name, members: merged };
+  state.groupUrlFallbackNotice = false;
+  state.groupJustJoined = false;
+  state.groupCreateOpen = false;
+  saveGroupToCache(state.currentGroup);
+  recordGroupTypesToCollection(merged);
+  if (fromEntry) {
+    const h = loadHistory();
+    trackEvent('group_view', {
+      member_count: merged.length,
+      has_saved: (h.lastResult && hasOwn(TYPES, h.lastResult.type)) ? 1 : 0,
+      src: state.entrySrc || 'group'
+    });
+    if (didMerge) trackEvent('group_join', { method: 'merge', member_count: merged.length });
+  }
+  updateGroupHash();
+  switchView('group');
+  return true;
+}
+function startGroupFromResult() {
+  state.groupCreateOpen = true;
+  state.groupJustJoined = false;
+  state.groupMergeNotice = '';
+  switchView('group');
+}
+function openGroupHub() {
+  state.groupCreateOpen = !state.currentGroup;
+  switchView('group');
+}
+function createNewGroupFromInput() {
+  const h = loadHistory();
+  let tc = hasOwn(TYPES, state.resultCode) ? state.resultCode : 'FCSR';
+  let carId = CARS.some(c => c.id === state.visualCar) ? state.visualCar : TYPES[tc].car;
+  if ((state.viewingShared || state.view === 'group') && h.lastResult && hasOwn(TYPES, h.lastResult.type)) {
+    tc = h.lastResult.type;
+    carId = (h.lastResult.vcar && CARS.some(c => c.id === h.lastResult.vcar)) ? h.lastResult.vcar : TYPES[tc].car;
+  } else if (state.viewingShared) {
+    tc = 'FCSR';
+    carId = TYPES.FCSR.car;
+  }
+  const gnameEl = document.getElementById('grp-create-name');
+  const ghnEl = document.getElementById('grp-create-hn');
+  const gname = sanitizeGroupText(gnameEl ? gnameEl.value : '', 15);
+  const ghn = sanitizeGroupText(ghnEl ? ghnEl.value : '', 8);
+  const group = { gid: makeGroupId(), name: gname, members: [{ t: tc, c: carId, n: ghn }] };
+  state.currentGroup = group;
+  state.groupCreateOpen = false;
+  state.groupJustJoined = false;
+  state.groupMergeNotice = '';
+  state.groupUrlFallbackNotice = false;
+  saveGroupToCache(group);
+  recordGroupTypesToCollection(group.members);
+  trackEvent('group_join', { method: 'create', member_count: 1 });
+  updateGroupHash();
+  renderGroupView();
+  showToast('グループを作成しました！下のボタンで仲間に共有できます');
+}
+function openSavedGroup(idx) {
+  const list = loadSavedGroups();
+  const item = list[idx];
+  if (!item) return;
+  state.currentGroup = { gid: item.gid, name: item.name || '', members: item.members.slice(0, 8) };
+  state.groupCreateOpen = false;
+  state.groupJustJoined = false;
+  state.groupMergeNotice = '';
+  state.groupUrlFallbackNotice = false;
+  recordGroupTypesToCollection(state.currentGroup.members);
+  updateGroupHash();
+  renderGroupView();
+}
+function joinGroupCurrentUser() {
+  const g = state.currentGroup;
+  const h = loadHistory();
+  if (!g || !h.lastResult || !hasOwn(TYPES, h.lastResult.type)) return;
+  if (g.members.length >= 8) { showToast('このグループはすでに8人満員です'); return; }
+  const hnEl = document.getElementById('grp-join-hn');
+  const mName = sanitizeGroupText(hnEl ? hnEl.value : '', 8);
+  const tc = h.lastResult.type;
+  const carId = (h.lastResult.vcar && CARS.some(c => c.id === h.lastResult.vcar)) ? h.lastResult.vcar : TYPES[tc].car;
+  g.members.push({ t: tc, c: carId, n: mName });
+  state.groupJustJoined = true;
+  state.groupMergeNotice = '';
+  saveGroupToCache(g);
+  recordGroupTypesToCollection(g.members);
+  trackEvent('group_join', { method: 'instant', member_count: g.members.length });
+  updateGroupHash();
+  renderGroupView();
+}
+function startQuizForGroup() {
+  if (!state.currentGroup) return;
+  state.pendingGroupPayload = encodeGroupPayload(state.currentGroup);
+  startNewQuiz();
+}
+function cancelPendingGroupQuiz() {
+  state.pendingGroupPayload = '';
+  renderQuestion();
+  showToast('通常診断に切り替えました');
+}
+function renderGroupReturnBanner() {
+  const el = document.getElementById('group-return-banner');
+  if (!el) return;
+  if (state.viewingShared || !state.pendingGroupPayload) { el.style.display = 'none'; return; }
+  const pg = decodeGroupPayload(state.pendingGroupPayload);
+  if (!pg || pg.members.length >= 8) { state.pendingGroupPayload = ''; el.style.display = 'none'; return; }
+  const t = TYPES[state.resultCode] || TYPES.FCSR;
+  const h = loadHistory();
+  const hasSavedHn = Boolean(h.lastResult && h.lastResult.hn);
+  el.style.display = 'block';
+  el.innerHTML = `
+    <div style="font-size:12px; font-weight:800; color:#6ee7b7; margin-bottom:4px;">🎉 診断完了！グループ「${escapeHtml(pg.name || '愛車グループ')}」（現在 ${pg.members.length}/8人）に合流できます</div>
+    <div style="font-size:14.5px; font-weight:900; margin-bottom:10px;">あなたの結果 <span class="mono" style="color:#38bdf8;">${t.code}</span>（${escapeHtml(t.name)}）で合流しますか？</div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <input id="grp-return-hn" type="text" maxlength="8" class="text-input" style="flex:1 1 180px;" placeholder="グループ内あだ名（空欄なら匿名）" />
+      ${hasSavedHn ? `<button type="button" class="btn btn-secondary btn-sm" onclick="fillSavedHnTo('grp-return-hn')">保存済みあだ名を入れる</button>` : ''}
+    </div>
+    <div class="privacy-warn">※共有URLに含まれます。本名・ナンバー・連絡先は入力しないでください（空欄のまま匿名OK）</div>
+    <div class="action-bar" style="margin-top:10px;">
+      <button type="button" class="btn btn-primary btn-sm" onclick="joinGroupFromPending()">✅ この結果でグループへ合流する</button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="dismissGroupReturnBanner()">今回は合流しない</button>
+    </div>
+  `;
+}
+function joinGroupFromPending() {
+  const pg = decodeGroupPayload(state.pendingGroupPayload);
+  if (!pg) { state.pendingGroupPayload = ''; renderGroupReturnBanner(); return; }
+  const hnEl = document.getElementById('grp-return-hn');
+  const mName = sanitizeGroupText(hnEl ? hnEl.value : '', 8);
+  const cached = loadSavedGroups().find(x => x.gid === pg.gid);
+  const base = cached ? mergeGroupMembers(pg.members, cached.members) : pg.members;
+  if (base.length >= 8) { showToast('このグループはすでに8人満員です'); state.pendingGroupPayload = ''; switchView('group'); return; }
+  const tc = hasOwn(TYPES, state.resultCode) ? state.resultCode : 'FCSR';
+  const carId = CARS.some(c => c.id === state.visualCar) ? state.visualCar : TYPES[tc].car;
+  const members = [...base, { t: tc, c: carId, n: mName }].slice(0, 8);
+  state.currentGroup = { gid: pg.gid, name: pg.name, members };
+  state.pendingGroupPayload = '';
+  state.groupJustJoined = true;
+  state.groupMergeNotice = '';
+  saveGroupToCache(state.currentGroup);
+  recordGroupTypesToCollection(members);
+  trackEvent('group_join', { method: 'after_quiz', member_count: members.length });
+  updateGroupHash();
+  switchView('group');
+}
+function dismissGroupReturnBanner() {
+  state.pendingGroupPayload = '';
+  renderGroupReturnBanner();
+}
+function addManualGroupMember() {
+  const g = state.currentGroup;
+  if (!g) return;
+  if (g.members.length >= 8) { showToast('最大8人まで追加できます'); return; }
+  const tcEl = document.getElementById('grp-add-type');
+  const carEl = document.getElementById('grp-add-car');
+  const hnEl = document.getElementById('grp-add-hn');
+  const tc = tcEl && hasOwn(TYPES, tcEl.value) ? tcEl.value : 'FCSR';
+  const carId = carEl && CARS.some(c => c.id === carEl.value) ? carEl.value : TYPES[tc].car;
+  const mName = sanitizeGroupText(hnEl ? hnEl.value : '', 8);
+  g.members.push({ t: tc, c: carId, n: mName });
+  state.groupJustJoined = false;
+  saveGroupToCache(g);
+  recordGroupTypesToCollection(g.members);
+  trackEvent('group_join', { method: 'manual', member_count: g.members.length });
+  updateGroupHash();
+  renderGroupView();
+  showToast('メンバーを1人追加しました！');
+}
+function mergeUrlIntoGroup() {
+  const inp = document.getElementById('grp-merge-url');
+  const token = extractGroupTokenFromUrl(inp ? inp.value : '');
+  const inc = decodeGroupPayload(token);
+  if (!inc) { showToast('有効なグループ共有URLが見つかりませんでした'); return; }
+  if (!state.currentGroup || state.currentGroup.gid !== inc.gid) {
+    openGroupFromEncoded(token, false);
+    trackEvent('group_join', { method: 'merge', member_count: state.currentGroup ? state.currentGroup.members.length : 1 });
+    showToast('貼り付けたグループURLを開きました！');
+    return;
+  }
+  const before = state.currentGroup.members.length;
+  state.currentGroup.members = mergeGroupMembers(state.currentGroup.members, inc.members);
+  if (!state.currentGroup.name && inc.name) state.currentGroup.name = inc.name;
+  state.groupMergeNotice = `✨ 貼り付けURLと合体しました（${before}人 → ${state.currentGroup.members.length}人）！`;
+  saveGroupToCache(state.currentGroup);
+  recordGroupTypesToCollection(state.currentGroup.members);
+  trackEvent('group_join', { method: 'merge', member_count: state.currentGroup.members.length });
+  updateGroupHash();
+  renderGroupView();
+}
+function removeGroupMember(idx) {
+  const g = state.currentGroup;
+  if (!g || idx < 0 || idx >= g.members.length) return;
+  g.members.splice(idx, 1);
+  state.groupJustJoined = false;
+  if (!g.members.length) {
+    state.currentGroup = null;
+    history.replaceState(null, '', '#group');
+  } else {
+    saveGroupToCache(g);
+    updateGroupHash();
+  }
+  renderGroupView();
+}
+async function exportGroupCard() {
+  const g = state.currentGroup;
+  if (!g || !g.members.length) return;
+  await waitForFonts();
+  const info = analyzeGroup(g.members);
+  const imgs = await Promise.all(g.members.map(m => {
+    const t = TYPES[m.t] || TYPES.FCSR;
+    const carId = CARS.some(c => c.id === m.c) ? m.c : t.car;
+    return loadImageSafe(imgPath(carId, t.bg));
+  }));
+
+  const W = 1200, H = 675;
+  const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0, '#070b15'); bgGrad.addColorStop(1, '#0f1830');
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+
+  const topGrad = ctx.createLinearGradient(0, 0, W, 0);
+  topGrad.addColorStop(0, '#38bdf8'); topGrad.addColorStop(0.5, '#34d399'); topGrad.addColorStop(1, '#a78bfa');
+  ctx.fillStyle = topGrad; ctx.fillRect(0, 0, W, 6);
+
+  // Header
+  ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 17px "Noto Sans JP", sans-serif';
+  ctx.fillText(g.name || 'CAR-BTI 仲間・家族・愛車グループ診断', 44, 38);
+  ctx.fillStyle = '#ffffff';
+  fillTextFit(ctx, info.title, 44, 82, 740, '"Noto Sans JP", sans-serif', 32, 20, '900');
+
+  const statTxt = info.pairCount ? `${g.members.length}/8人  ｜  平均相性 ${info.avgScore}%` : `${g.members.length}/8人参加中`;
+  ctx.fillStyle = 'rgba(56,189,248,0.16)'; roundRect(ctx, 816, 30, 340, 44, 22); ctx.fill();
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = '#e0f2fe';
+  ctx.save(); ctx.textAlign = 'center';
+  ctx.font = '900 19px "Noto Sans JP", sans-serif';
+  ctx.fillText(statTxt, 986, 59);
+  ctx.restore();
+
+  // 4-color distribution bar
+  let bx = 44; const bw = 1112;
+  ctx.save(); roundRect(ctx, 44, 102, bw, 12, 6); ctx.clip();
+  ['FC', 'FO', 'AC', 'AO'].forEach(ck => {
+    const cnt = info.counts[ck] || 0;
+    if (!cnt) return;
+    const sw = (cnt / g.members.length) * bw;
+    ctx.fillStyle = CLUSTERS[ck].color; ctx.fillRect(bx, 102, sw + 1, 12);
+    bx += sw;
+  });
+  ctx.restore();
+
+  // Member Cards Grid
+  const n = g.members.length;
+  const cols = n <= 4 ? 2 : 4;
+  const rows = Math.ceil(n / cols);
+  const gapX = 14, gapY = 14, startX = 44, startY = 130, totalW = 1112, totalH = 384;
+  const cellW = (totalW - (cols - 1) * gapX) / cols;
+  const cellH = rows === 1 ? 268 : (totalH - gapY) / 2;
+  const yOffset = rows === 1 ? (totalH - cellH) / 2 : 0;
+
+  g.members.forEach((m, idx) => {
+    const t = TYPES[m.t] || TYPES.FCSR;
+    const cl = CLUSTERS[t.cluster];
+    const roleObj = GROUP_ROLES[m.t] || { role: '盛り上げメンバー' };
+    const carObj = CARS.find(c => c.id === m.c) || CARS[0];
+    const r = Math.floor(idx / cols), col = idx % cols;
+    const cx = startX + col * (cellW + gapX);
+    const cy = startY + yOffset + r * (cellH + gapY);
+
+    ctx.save(); roundRect(ctx, cx, cy, cellW, cellH, 14); ctx.clip();
+    ctx.fillStyle = '#0d1528'; ctx.fillRect(cx, cy, cellW, cellH);
+    const mImg = imgs[idx];
+    if (mImg) {
+      const sc = Math.max(cellW / mImg.width, cellH / mImg.height);
+      ctx.globalAlpha = 0.28;
+      ctx.drawImage(mImg, cx + (cellW - mImg.width * sc) / 2, cy + (cellH - mImg.height * sc) / 2, mImg.width * sc, mImg.height * sc);
+      ctx.globalAlpha = 1;
+    } else {
+      ctx.fillStyle = cl.color; ctx.globalAlpha = 0.12; ctx.fillRect(cx, cy, cellW, cellH); ctx.globalAlpha = 1;
+    }
+    ctx.fillStyle = 'rgba(7,11,20,0.68)'; ctx.fillRect(cx, cy, cellW, cellH);
+    ctx.fillStyle = cl.color; ctx.fillRect(cx, cy, 5, cellH);
+    ctx.restore();
+
+    ctx.strokeStyle = 'rgba(148,163,184,0.28)'; roundRect(ctx, cx, cy, cellW, cellH, 14); ctx.lineWidth = 1.2; ctx.stroke();
+
+    ctx.fillStyle = cl.color; ctx.font = `900 ${cols === 2 ? 36 : 30}px "Rajdhani", sans-serif`;
+    ctx.fillText(m.t, cx + 16, cy + (cols === 2 ? 42 : 36));
+    ctx.save(); ctx.textAlign = 'right';
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 12px "Noto Sans JP", sans-serif';
+    ctx.fillText(carObj.short, cx + cellW - 14, cy + 32, cellW * 0.52);
+    ctx.restore();
+
+    const dispName = m.n || `メンバー${idx + 1}`;
+    ctx.fillStyle = '#ffffff';
+    fillTextFit(ctx, dispName, cx + 16, cy + (cols === 2 ? 78 : 68), cellW - 32, '"Noto Sans JP", sans-serif', cols === 2 ? 22 : 18, 13, '900');
+
+    const roleLbl = roleObj.role;
+    ctx.fillStyle = 'rgba(255,255,255,0.1)'; roundRect(ctx, cx + 16, cy + (cols === 2 ? 96 : 84), cellW - 32, 30, 15); ctx.fill();
+    ctx.fillStyle = '#e0f2fe';
+    fillTextFit(ctx, roleLbl, cx + 26, cy + (cols === 2 ? 116 : 104), cellW - 52, '"Noto Sans JP", sans-serif', 14, 11, 'bold');
+
+    if (cols === 2) {
+      ctx.fillStyle = '#cbd5e1';
+      fillTextFit(ctx, t.name, cx + 16, cy + 150, cellW - 32, '"Noto Sans JP", sans-serif', 13.5, 11, '500');
+    }
+  });
+
+  // Bottom Highlights
+  const boxY = 532, boxH = 82;
+  ctx.fillStyle = 'rgba(52,211,153,0.09)'; roundRect(ctx, 44, boxY, 548, boxH, 14); ctx.fill();
+  ctx.strokeStyle = 'rgba(52,211,153,0.45)'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = '#34d399'; ctx.font = 'bold 14px "Noto Sans JP", sans-serif';
+  ctx.fillText('🤝 チーム内ベスト相棒ペア', 60, boxY + 26);
+  ctx.fillStyle = '#f1f5f9';
+  if (info.bestPair) {
+    const bp = info.bestPair;
+    const na = bp.a.n || `メンバー${bp.i + 1}`, nb = bp.b.n || `メンバー${bp.j + 1}`;
+    fillTextFit(ctx, `${na}（${bp.a.t}）× ${nb}（${bp.b.t}）｜相性 ${bp.score}%`, 60, boxY + 58, 516, '"Noto Sans JP", sans-serif', 19, 13, '900');
+  } else {
+    fillTextFit(ctx, 'あと1人合流するとベスト相棒が判定されます', 60, boxY + 58, 516, '"Noto Sans JP", sans-serif', 16, 12, 'bold');
+  }
+
+  ctx.fillStyle = 'rgba(244,63,94,0.08)'; roundRect(ctx, 608, boxY, 548, boxH, 14); ctx.fill();
+  ctx.strokeStyle = 'rgba(251,191,36,0.45)'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 14px "Noto Sans JP", sans-serif';
+  ctx.fillText('🌶 化学反応＆注目コンビ', 624, boxY + 26);
+  ctx.fillStyle = '#f1f5f9';
+  if (info.diffPair) {
+    const dp = info.diffPair;
+    const na = dp.a.n || `メンバー${dp.i + 1}`, nb = dp.b.n || `メンバー${dp.j + 1}`;
+    const dpTxt = dp.score >= 85
+      ? `${na}（${dp.a.t}）× ${nb}（${dp.b.t}）｜全員息ぴったり編成！`
+      : `${na}（${dp.a.t}）× ${nb}（${dp.b.t}）｜真逆の視点で盛り上がる！`;
+    fillTextFit(ctx, dpTxt, 624, boxY + 58, 516, '"Noto Sans JP", sans-serif', 18, 12, '900');
+  } else {
+    fillTextFit(ctx, 'メンバーを追加して編成バランスを見てみよう', 624, boxY + 58, 516, '"Noto Sans JP", sans-serif', 16, 12, 'bold');
+  }
+
+  ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 16px "Noto Sans JP", sans-serif';
+  ctx.fillText('CAR-BTI｜仲間・家族・愛車グループ診断（2〜8人）', 44, 650);
+  ctx.save(); ctx.textAlign = 'right';
+  ctx.fillStyle = '#7dd3fc'; ctx.fillText('car-bti.epcj.info', 1156, 650);
+  ctx.restore();
+
+  try {
+    const dataUrl = canvas.toDataURL('image/png');
+    const a = document.createElement('a'); a.href = dataUrl; a.download = `CAR-BTI_GROUP_${n}P.png`; a.click();
+    trackEvent('group_share', { channel: 'save_card', member_count: n });
+    const f = dataUrlToFile(dataUrl, `CAR-BTI_GROUP_${n}P.png`);
+    const canWs = Boolean(f && navigator.canShare && navigator.canShare({ files: [f] }));
+    openModal(`
+      <h3 style="margin:0 0 8px; font-size:18px; font-weight:900;">グループ編成カード完成（${n}人）！</h3>
+      <p style="margin:0 0 10px; font-size:12.5px; color:var(--muted);">自動で保存されない場合は画像を長押し保存してください。</p>
+      <img src="${dataUrl}" class="preview-export-img" alt="CAR-BTI Group Card" />
+      <div class="action-bar">
+        ${canWs ? `<button type="button" id="grp-ws-btn" class="btn btn-primary btn-sm">📤 画像つきで共有</button>` : ''}
+        <button type="button" class="btn btn-invite btn-sm" onclick="closeModal(); shareGroupOnX();">編成結果をXで投稿</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">閉じる</button>
+      </div>
+    `);
+    if (canWs) {
+      const btn = document.getElementById('grp-ws-btn');
+      if (btn) btn.onclick = async () => {
+        try {
+          await navigator.share({ files: [f], text: `CAR-BTI グループ診断（${n}人）：${info.title} #CARBTI` });
+          trackEvent('group_share', { channel: 'web_share', member_count: n });
+        } catch (e) {}
+      };
+    }
+  } catch (e) {
+    showToast('編成画像の書き出しに失敗しました');
+  }
+}
+function buildGroupLineText(g) {
+  const info = analyzeGroup(g.members);
+  const roster = g.members.map((m, i) => `${m.n || 'メンバー' + (i + 1)}(${m.t})`).join(' / ');
+  const gLabel = g.name ? `【${g.name}】` : '【CAR-BTI グループ診断】';
+  const body = g.members.length >= 2
+    ? `${gLabel}\n現在${g.members.length}/8人：${roster}\n暫定称号「${info.titlePlain}」\nまだの人は開いて合流→最新URLをここに貼って回してね👇`
+    : `${gLabel}\nグループ診断を作りました（現在1/8人：${roster}）\nタップして合流→最新URLをここに返して回してね👇`;
+  return body;
+}
+function shareGroupOnLine() {
+  const g = state.currentGroup;
+  if (!g || !g.members.length) return;
+  const relayUrl = buildGroupRelayUrl(g);
+  const text = buildGroupLineText(g);
+  trackEvent('group_share', { channel: 'line', member_count: g.members.length });
+  window.open(`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(relayUrl)}&text=${encodeURIComponent(text)}`, '_blank');
+}
+function copyGroupRelayTextAndUrl() {
+  const g = state.currentGroup;
+  if (!g || !g.members.length) return;
+  const relayUrl = buildGroupRelayUrl(g);
+  const text = `${buildGroupLineText(g)}\n${relayUrl}`;
+  trackEvent('group_share', { channel: 'copy', member_count: g.members.length });
+  copyToClipboard(text, 'LINE案内文＋最新グループURLをコピーしました！');
+}
+function copyGroupRelayUrl() {
+  const g = state.currentGroup;
+  if (!g || !g.members.length) return;
+  const relayUrl = buildGroupRelayUrl(g);
+  trackEvent('group_share', { channel: 'copy', member_count: g.members.length });
+  copyToClipboard(relayUrl, `最新グループURL（${g.members.length}/8人）をコピーしました！`);
+}
+function shareGroupOnX() {
+  const g = state.currentGroup;
+  if (!g || !g.members.length) return;
+  const info = analyzeGroup(g.members);
+  const codes = g.members.map(m => m.t).slice(0, 8).join('・');
+  const head = g.members.length >= 2
+    ? `【CAR-BTI グループ診断】${g.members.length}人編成の称号は「${info.titlePlain}」（平均相性${info.avgScore}%）！`
+    : `【CAR-BTI グループ診断】${codes}で仲間・愛車グループ診断を作成！`;
+  const text = `${head}\nメンバー：${codes}\n#CARBTI #車好き診断`;
+  trackEvent('group_share', { channel: 'x', member_count: g.members.length });
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(SITE_URL + '/')}`, '_blank');
+}
+function renderGroupView() {
+  const root = document.getElementById('group-root');
+  if (!root) return;
+  const h = loadHistory();
+  const hasMine = Boolean(h.lastResult && hasOwn(TYPES, h.lastResult.type));
+  const mineCode = hasMine ? h.lastResult.type : (hasOwn(TYPES, state.resultCode) ? state.resultCode : 'FCSR');
+  const hasSavedHn = Boolean(h.lastResult && h.lastResult.hn);
+  const savedGroups = loadSavedGroups();
+  const g = state.currentGroup;
+  const showCreateBox = !g || state.groupCreateOpen;
+
+  let html = `
+    <div class="section-head" style="margin-top:0;">
+      <div>
+        <h2>🚗 仲間・家族・愛車グループ診断（2〜8人）</h2>
+        <p>ツーリング仲間・オフ会・家族や夫婦の愛車メンツで相性＆役割分担をチェック！URLを回すだけで最大8人まで合流できます。</p>
+      </div>
+      ${g ? `<button type="button" class="btn btn-secondary btn-sm" onclick="state.groupCreateOpen=!state.groupCreateOpen; renderGroupView();">${showCreateBox ? '新規作成フォームを閉じる ▲' : '＋ 新しいグループを作る'}</button>` : ''}
+    </div>
+  `;
+
+  if (state.groupUrlFallbackNotice) {
+    html += `<div class="card" style="border-color:rgba(251,191,36,0.5); background:rgba(251,191,36,0.08); font-size:13px; color:#fde68a;">⚠ アプリ内ブラウザの仕様でURLの末尾データが省略されました。下の「枝分かれURLを貼って合体」欄にLINE等の元URLを貼り直すか、履歴から開き直してください。</div>`;
+  }
+  if (state.groupMergeNotice) {
+    html += `<div class="card" style="border-color:rgba(52,211,153,0.55); background:rgba(52,211,153,0.1); font-size:13px; color:#6ee7b7; font-weight:700;">${escapeHtml(state.groupMergeNotice)}</div>`;
+  }
+
+  if (showCreateBox) {
+    html += `
+      <div class="card" id="group-create-box" style="border-color:rgba(56,189,248,0.45);">
+        <h3 style="margin:0 0 8px; font-size:16.5px; font-weight:900;">🆕 新しいグループを作成する</h3>
+        <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">参加ベース：${hasMine ? `あなたの結果 <strong class="mono" style="color:#38bdf8;">${mineCode}</strong>（${escapeHtml(TYPES[mineCode].name)}）でスタート` : `未診断の場合は仮で <strong class="mono">FCSR</strong> から作成（あとで自分の28問結果や削除もOK）`}</div>
+        <div class="namecard-inputs" style="margin-bottom:8px;">
+          <input id="grp-create-name" type="text" maxlength="15" class="text-input" placeholder="グループ名（任意：例 日曜ドライブ組）" />
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input id="grp-create-hn" type="text" maxlength="8" class="text-input" placeholder="あなたの表示名（空欄ならメンバー1）" />
+            ${hasSavedHn ? `<button type="button" class="btn btn-secondary btn-sm" style="white-space:nowrap;" onclick="fillSavedHnTo('grp-create-hn')">保存済みあだ名を入れる</button>` : ''}
+          </div>
+        </div>
+        <div class="privacy-warn">※共有URLに含まれます。本名・ナンバー・連絡先は入力しないでください（空欄のまま匿名OK）</div>
+        <div class="action-bar" style="margin-top:12px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="createNewGroupFromInput()">🚗 この内容でグループを作成してURLを発行</button>
+          ${!hasMine ? `<button type="button" class="btn btn-secondary btn-sm" onclick="startNewQuiz()">先に自分で28問診断する</button>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  if (g && g.members.length) {
+    const info = analyzeGroup(g.members);
+    const n = g.members.length;
+    const isFull = n >= 8;
+
+    if (state.groupJustJoined) {
+      html += `
+        <div class="card" style="border-color:rgba(52,211,153,0.65); background:linear-gradient(135deg, rgba(16,42,36,0.95), rgba(14,28,48,0.95));">
+          <div style="font-size:15px; font-weight:900; color:#6ee7b7; margin-bottom:6px;">✅ 合流完了（いま ${n}/8人）！</div>
+          <p style="margin:0 0 10px; font-size:13px; color:#e2e8f0;">${isFull ? '🏆 8人コンプリート！下のボタンで16:9の編成カードを保存してシェアしよう！' : '最新メンバーが入ったURLをLINEに返して、次の人へリレーしよう！（同時参加でズレても自動合体します）'}</p>
+          <div class="action-bar">
+            ${isFull
+              ? `<button type="button" class="btn btn-primary btn-sm" onclick="exportGroupCard()">🏆 8人コンプリート！16:9編成画像を保存</button>`
+              : `<button type="button" class="btn btn-primary btn-sm" onclick="shareGroupOnLine()">💬 最新URLをLINEに返して次へ回す（${n}/8人）</button><button type="button" class="btn btn-secondary btn-sm" onclick="copyGroupRelayTextAndUrl()">📋 案内文＋URLをコピー</button>`}
+          </div>
+        </div>
+      `;
+    }
+
+    html += `
+      <div class="card" style="border-color:rgba(56,189,248,0.45);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+          <span class="pill">${escapeHtml(g.name || '愛車グループ')}｜現在 ${n} / 8人</span>
+          ${info.pairCount ? `<span class="pill" style="border-color:rgba(52,211,153,0.5); color:#6ee7b7;">チーム平均相性 ${info.avgScore}%</span>` : ''}
+        </div>
+        <h3 style="margin:4px 0 6px; font-size:21px; font-weight:900;">${escapeHtml(info.title)}</h3>
+        <p style="margin:0 0 12px; font-size:13px; color:#cbd5e1; line-height:1.6;">${escapeHtml(info.comment)}</p>
+        <div class="group-bar" style="margin-bottom:8px;">
+          ${['FC', 'FO', 'AC', 'AO'].map(ck => info.counts[ck] ? `<div style="width:${(info.counts[ck] / n) * 100}%; background:${CLUSTERS[ck].color};"></div>` : '').join('')}
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; font-size:11.5px; color:var(--muted);">
+          ${['FC', 'FO', 'AC', 'AO'].map(ck => `<span><strong style="color:${CLUSTERS[ck].color}">${ck}</strong> ${info.counts[ck] || 0}人</span>`).join('')}
+        </div>
+      </div>
+
+      ${!isFull ? `
+      <div class="card" style="background:linear-gradient(135deg, rgba(16,28,52,0.95), rgba(14,22,42,0.95)); border-color:rgba(56,189,248,0.48);">
+        <h3 style="margin:0 0 8px; font-size:15.5px; font-weight:900;">🙋 このグループに参加する（あと${8 - n}人まで）</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:6px;">
+          <input id="grp-join-hn" type="text" maxlength="8" class="text-input" style="flex:1 1 180px;" placeholder="あだ名（空欄なら「メンバー${n + 1}」で匿名参加）" />
+          ${hasSavedHn ? `<button type="button" class="btn btn-secondary btn-sm" onclick="fillSavedHnTo('grp-join-hn')">保存済みあだ名を入れる</button>` : ''}
+        </div>
+        <div class="privacy-warn" style="margin-bottom:10px;">※共有URLに含まれます。本名・ナンバー・連絡先は入力しないでください（空欄のまま匿名OK）</div>
+        <div class="action-bar">
+          ${hasMine ? `<button type="button" class="btn btn-primary btn-sm" onclick="joinGroupCurrentUser()">⚡ 前回の結果（${mineCode}）で1タップ合流</button>` : ''}
+          <button type="button" class="btn ${hasMine ? 'btn-secondary' : 'btn-primary'} btn-sm" onclick="startQuizForGroup()">🚗 28問診断して合流する（約2分）</button>
+        </div>
+      </div>` : ''}
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <h3 style="margin:0; font-size:16px; font-weight:900;">👥 メンバー顔ぶれ＆チーム内の役割（${n}人）</h3>
+          <span style="font-size:11px; color:var(--muted);">※表示名は参加者による任意入力です</span>
+        </div>
+        <div class="group-member-grid">
+          ${g.members.map((m, i) => {
+            const t = TYPES[m.t] || TYPES.FCSR;
+            const cl = CLUSTERS[t.cluster];
+            const r = GROUP_ROLES[m.t] || { role: '盛り上げ役', desc: '' };
+            const cObj = CARS.find(c => c.id === m.c) || CARS[0];
+            return `
+              <div class="group-member-card" style="--gm-accent:${cl.color};">
+                <button type="button" class="group-remove-btn" title="このメンバーを外す" onclick="removeGroupMember(${i})">✕</button>
+                <div style="display:flex; align-items:baseline; gap:8px; padding-right:26px;">
+                  <span class="mono" style="font-size:22px; font-weight:900; color:${cl.color};">${m.t}</span>
+                  <strong style="font-size:14.5px; word-break:break-word;">${escapeHtml(m.n || `メンバー${i + 1}`)}</strong>
+                </div>
+                <div style="font-size:11.5px; color:var(--muted);">${escapeHtml(cObj.short)}｜${escapeHtml(t.name)}</div>
+                <div style="margin-top:4px; font-size:12px;"><span class="pill" style="border-color:${cl.color}; color:${cl.color}; font-size:11px;">役割：${escapeHtml(r.role)}</span></div>
+                <div style="font-size:11.5px; color:#cbd5e1; margin-top:2px;">${escapeHtml(r.desc)}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      ${info.bestPair ? `
+      <div class="two-col">
+        <div class="card" style="border-color:rgba(52,211,153,0.45);">
+          <div style="font-size:12px; font-weight:800; color:var(--emerald); margin-bottom:4px;">🤝 ベスト相棒ペア（相性 ${info.bestPair.score}%）</div>
+          <div style="font-size:15.5px; font-weight:900; margin-bottom:4px;">${escapeHtml(info.bestPair.a.n || 'メンバー' + (info.bestPair.i + 1))}（${info.bestPair.a.t}） × ${escapeHtml(info.bestPair.b.n || 'メンバー' + (info.bestPair.j + 1))}（${info.bestPair.b.t}）</div>
+          <p style="margin:0; font-size:12.5px; color:#cbd5e1;">価値観とノリが近く、気づけばずっと車トークで盛り上がれる最強タッグ！</p>
+        </div>
+        <div class="card" style="border-color:rgba(251,191,36,0.45);">
+          <div style="font-size:12px; font-weight:800; color:var(--amber); margin-bottom:4px;">🌶 意外な化学反応コンビ（相性 ${info.diffPair.score}%）</div>
+          <div style="font-size:15.5px; font-weight:900; margin-bottom:4px;">${escapeHtml(info.diffPair.a.n || 'メンバー' + (info.diffPair.i + 1))}（${info.diffPair.a.t}） × ${escapeHtml(info.diffPair.b.n || 'メンバー' + (info.diffPair.j + 1))}（${info.diffPair.b.t}）</div>
+          <p style="margin:0; font-size:12.5px; color:#cbd5e1;">${info.diffPair.score >= 85 ? 'メンバー全員の価値観がかなり近く安定感抜群！別タイプが1人入るとさらに化学反応が起きます。' : '着眼点が違うからこそ「そんな見方が！」と発見が生まれる好スパイスコンビ！'}</p>
+        </div>
+      </div>` : ''}
+
+      <div class="card">
+        <h3 style="margin:0 0 8px; font-size:15.5px; font-weight:900;">📤 仲間に回す・編成カード画像を保存</h3>
+        <div class="action-bar">
+          <button type="button" class="btn btn-primary btn-sm" onclick="exportGroupCard()">🖼️ 16:9編成カードを保存（X・LINE用）</button>
+          <button type="button" class="btn btn-invite btn-sm" onclick="shareGroupOnLine()">💬 LINEに送って次へ回す</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="copyGroupRelayTextAndUrl()">📋 案内文＋URLコピー</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="copyGroupRelayUrl()">🔗 URLだけコピー</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="shareGroupOnX()">編成結果をXで投稿</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 6px; font-size:15.5px; font-weight:900;">🛠️ 幹事まとめ（口頭追加＆同時アクセスURL合体）</h3>
+        <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">「俺FCSRだった！」と教えてくれた人や、LINEで枝分かれした別URLをまとめて1つに合体できます。</p>
+        ${!isFull ? `
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:8px; align-items:center; margin-bottom:8px;" class="checker-cols">
+          <select id="grp-add-type">${Object.values(TYPES).map(t => `<option value="${t.code}">${t.code}：${escapeHtml(t.name)}</option>`).join('')}</select>
+          <select id="grp-add-car">${CARS.map(c => `<option value="${c.id}">${escapeHtml(c.short)}</option>`).join('')}</select>
+          <input id="grp-add-hn" type="text" maxlength="8" class="text-input" placeholder="表示名（空欄OK）" />
+          <button type="button" class="btn btn-secondary btn-sm" onclick="addManualGroupMember()">＋ 1人追加</button>
+        </div>
+        <div class="privacy-warn" style="margin-bottom:12px;">※共有URLに含まれます。本名・ナンバー・連絡先は入力しないでください</div>` : ''}
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input id="grp-merge-url" type="text" class="text-input" style="flex:1 1 240px;" placeholder="別メンバーのグループ共有URL（g/...#v1...）を貼り付け" />
+          <button type="button" class="btn btn-secondary btn-sm" onclick="mergeUrlIntoGroup()">🔗 URLを合体する</button>
+        </div>
+      </div>
+    `;
+  } else {
+    html += `
+      <div class="card">
+        <h3 style="margin:0 0 6px; font-size:15.5px; font-weight:900;">🔗 仲間から届いたグループURLを開く</h3>
+        <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">LINE等で送られた共有URL（g/...#v1...）をそのまま貼り付けて復元・合流することもできます。</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input id="grp-merge-url" type="text" class="text-input" style="flex:1 1 240px;" placeholder="グループ共有URL（g/...#v1...）を貼り付け" />
+          <button type="button" class="btn btn-secondary btn-sm" onclick="mergeUrlIntoGroup()">🔗 URLを開く</button>
+        </div>
+      </div>
+    `;
+  }
+
+  if (savedGroups.length) {
+    html += `
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+          <h3 style="margin:0; font-size:15px; font-weight:900;">🕒 この端末の最近グループ履歴（最大8件）</h3>
+          <button type="button" class="footer-link" style="font-size:11.5px;" onclick="clearSavedGroups()">グループ履歴を削除</button>
+        </div>
+        <div style="display:grid; gap:8px;">
+          ${savedGroups.map((sg, idx) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; background:rgba(255,255,255,0.04); border:1px solid var(--border); flex-wrap:wrap;">
+              <div style="font-size:13px;"><strong>${escapeHtml(sg.name || '愛車グループ')}</strong>（${sg.members.length}/8人：${sg.members.map(m => m.t).join('・')}）</div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openSavedGroup(${idx})">開く</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  root.innerHTML = html;
+}
+
 function applyHash() {
   const sp = new URLSearchParams(location.search);
   const hashQ = location.hash.includes('?') ? new URLSearchParams(location.hash.split('?')[1] || '') : new URLSearchParams();
   const vsParam = (sp.get('vs') || hashQ.get('vs') || '').toUpperCase();
   const fromParam = (sp.get('from') || hashQ.get('from') || '').toLowerCase();
+  const srcParam = (sp.get('src') || hashQ.get('src') || '').toLowerCase();
+  if (srcParam) state.entrySrc = srcParam;
+  else if (vsParam) state.entrySrc = fromParam === 'share' ? 'share' : 'vs';
   if (vsParam && hasOwn(TYPES, vsParam)) {
     state.inviteFrom = vsParam;
     renderInviteBanner();
+  }
+  if (location.hash.startsWith('#group')) {
+    const dToken = hashQ.get('d') || '';
+    const ok = dToken ? openGroupFromEncoded(dToken, true) : false;
+    if (!ok) {
+      if (srcParam === 'group') state.groupUrlFallbackNotice = true;
+      switchView('group');
+    }
+    return;
   }
   if (location.hash.startsWith('#result')) {
     const q = hashQ;

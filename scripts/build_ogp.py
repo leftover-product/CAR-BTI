@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """
-CAR-BTI OGP・シェアページ・相性招待OGP・リッチSEO記事・法務ページ 自動生成スクリプト
+CAR-BTI OGP・シェアページ・相性招待OGP・フォロワー相性OGP・グループ診断OGP・リッチSEO記事・法務ページ 自動生成スクリプト
 index.html 内の <script id="carbti-catalog" type="application/json"> を単一データ源（SSOT）として読み込み、
-1. ogp.jpg + ogp/<TYPE>.jpg + ogp/<TYPE>_<CAR>.jpg + ogp/vs_<TYPE>.jpg（全241枚、日本語入り1200x630）
-2. share/<TYPE>.html / share/<TYPE>_<CAR>.html（全224ページ、noindex、?v=5、&from=share&vs=<TYPE>）
+1. ogp.jpg + ogp/<TYPE>.jpg + ogp/<TYPE>_<CAR>.jpg + ogp/vs_<TYPE>.jpg + ogp/mate_<TYPE>.jpg + ogp/group_<1..8>.jpg（全265枚、日本語入り1200x630）
+2. share/<TYPE>.html / share/<TYPE>_<CAR>.html（全224ページ、noindex、?v={OGP_VER}、&from=share&vs=<TYPE>）
 3. vs/<TYPE>.html（全16ページ、noindex、GA4付き相性招待専用OGP）
-4. types/<TYPE>.html（全16ページ、純粋車両ヒーロー・4文字解説・あるある・地雷・相性・FAQPage/Article JSON-LD）
-5. privacy.html / terms.html / sitemap.xml / robots.txt
-6. index.html の meta URL・GA4・SITE_URL 同期
+4. mate/<TYPE>.html（全16ページ、noindex、GA4付きフォロワー相性チェック専用OGP）
+5. g/<1..8>.html（全8ページ、noindex、GA4非搭載・#フラグメント引継ぎグループリレーOGP）
+6. types/<TYPE>.html（全16ページ、純粋車両ヒーロー・4文字解説・あるある・地雷・相性・FAQPage/Article JSON-LD）
+7. privacy.html / terms.html / sitemap.xml / robots.txt
+8. index.html の meta URL・GA4・SITE_URL 同期
 を一括生成します。
 """
 import html as htmllib
@@ -22,6 +24,7 @@ CONFIG_PATH = os.path.join(ROOT, "site_config.json")
 INDEX_PATH = os.path.join(ROOT, "index.html")
 SWIFT_SRC = os.path.join(ROOT, "scripts", "render_ogp.swift")
 SWIFT_BIN = "/tmp/carbti_render_ogp"
+OGP_VER = "6"
 
 CLUSTER_ACCENTS = {
     "FC": [56, 189, 248],
@@ -131,7 +134,7 @@ def render_all_ogp(jobs):
 
 def build_share_html(code, jp_name, site_url, suffix=""):
     esc_name = htmllib.escape(jp_name)
-    og_img = f"{site_url}/ogp/{code}{suffix}.jpg?v=5"
+    og_img = f"{site_url}/ogp/{code}{suffix}.jpg?v={OGP_VER}"
     share_url = f"{site_url}/share/{code}{suffix}.html"
     return f"""<!DOCTYPE html>
 <html lang="ja">
@@ -169,7 +172,7 @@ def build_share_html(code, jp_name, site_url, suffix=""):
 
 def build_vs_html(code, jp_name, site_url, ga_snippet):
     esc_name = htmllib.escape(jp_name)
-    og_img = f"{site_url}/ogp/vs_{code}.jpg?v=5"
+    og_img = f"{site_url}/ogp/vs_{code}.jpg?v={OGP_VER}"
     vs_url = f"{site_url}/vs/{code}.html"
     return f"""<!DOCTYPE html>
 <html lang="ja">
@@ -202,13 +205,104 @@ def build_vs_html(code, jp_name, site_url, ga_snippet):
 """
 
 
+def build_mate_html(code, t_obj, all_types, site_url, ga_snippet):
+    jp_name = t_obj["name"]
+    esc_name = htmllib.escape(jp_name)
+    comp = get_compat(code)
+    best_code = comp["best"][0]
+    enemy_code = comp["enemy"][0]
+    best_name = htmllib.escape(all_types[best_code]["name"])
+    enemy_name = htmllib.escape(all_types[enemy_code]["name"])
+    og_img = f"{site_url}/ogp/mate_{code}.jpg?v={OGP_VER}"
+    mate_url = f"{site_url}/mate/{code}.html"
+    return f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, follow" />
+<title>フォロワーに【{best_code}】実在する？｜私は{code}（{esc_name}）・真逆は{enemy_code}｜CAR-BTI</title>
+<meta name="description" content="CAR-BTIで【{code}：{esc_name}】でした！相性98%の相棒【{best_code}：{best_name}】と相性40%の真逆ペア【{enemy_code}：{enemy_name}】がフォロワーに実在するかチェック！" />
+<meta property="og:title" content="フォロワーに【{best_code}】実在する？｜私は{code}・真逆は{enemy_code}" />
+<meta property="og:description" content="28問の車好き16タイプ診断で、あなたと{code}（{esc_name}）の相性％をチェックしよう！" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CAR-BTI｜車好き16タイプ診断" />
+<meta property="og:url" content="{mate_url}" />
+<meta property="og:image" content="{og_img}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="フォロワーに【{best_code}】実在する？｜私は{code}・真逆は{enemy_code}" />
+<meta name="twitter:description" content="28問の車好き16タイプ診断で、あなたと{code}の相性％をチェック！" />
+<meta name="twitter:image" content="{og_img}" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+{ga_snippet}
+<script>location.replace('../?vs={code}&src=mate');</script>
+</head>
+<body style="background:#070b14;color:#f1f5f9;font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;">
+  <p>相性チェックページへ移動しています… <a href="../?vs={code}&src=mate" style="color:#38bdf8;">こちらをクリック</a></p>
+</body>
+</html>
+"""
+
+
+def build_group_relay_html(n, site_url):
+    og_img = f"{site_url}/ogp/group_{n}.jpg?v={OGP_VER}"
+    g_url = f"{site_url}/g/{n}.html"
+    if n >= 8:
+        og_title = "🏆 CAR-BTI グループ診断【8人コンプリート！】愛車メンツの編成結果をチェック"
+        og_desc = "8人の役割分担・平均相性％・ベスト相棒ペア・異文化コンビが揃いました！グループ診断の編成結果をチェックしよう。"
+    else:
+        og_title = f"🚗 CAR-BTI グループ診断【現在{n}/8人参加】あと{8 - n}人合流OK！"
+        og_desc = f"仲間・家族・愛車メンツの車好きグループ診断（現在{n}人参加）。タップして今の編成＆チーム称号を確認し、1タップまたは28問診断で合流しよう！"
+    return f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, follow" />
+<title>{og_title}</title>
+<meta name="description" content="{og_desc}" />
+<meta property="og:title" content="{og_title}" />
+<meta property="og:description" content="{og_desc}" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CAR-BTI｜車好き16タイプ診断" />
+<meta property="og:url" content="{g_url}" />
+<meta property="og:image" content="{og_img}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{og_title}" />
+<meta name="twitter:description" content="{og_desc}" />
+<meta name="twitter:image" content="{og_img}" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<script>
+  const raw = location.hash ? location.hash.slice(1) : '';
+  const target = raw ? ('../#group?d=' + encodeURIComponent(raw) + '&src=group') : '../#group?src=group';
+  location.replace(target);
+</script>
+</head>
+<body style="background:#070b14;color:#f1f5f9;font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;">
+  <p>グループ診断ページへ移動しています… <a id="fb-link" href="../#group?src=group" style="color:#38bdf8;">こちらをクリック</a></p>
+  <script>
+    (function(){{
+      var raw = location.hash ? location.hash.slice(1) : '';
+      var target = raw ? ('../#group?d=' + encodeURIComponent(raw) + '&src=group') : '../#group?src=group';
+      document.getElementById('fb-link').href = target;
+    }})();
+  </script>
+</body>
+</html>
+"""
+
+
 def build_type_seo_html(code, t_obj, cl_obj, all_types, accent_rgb, site_url, ga_snippet):
     jp_name = t_obj["name"]
     catch = t_obj["catch"]
     esc_name = htmllib.escape(jp_name)
     esc_catch = htmllib.escape(catch)
     cl_label = f"{cl_obj['code']}｜{cl_obj['name']}"
-    og_img = f"{site_url}/ogp/{code}.jpg?v=5"
+    og_img = f"{site_url}/ogp/{code}.jpg?v={OGP_VER}"
     hero_car_img = f"../images/{t_obj['car']}_{t_obj['bg']}.jpg"
     page_url = f"{site_url}/types/{code}.html"
     accent_hex = hex_from_rgb(accent_rgb)
@@ -367,13 +461,17 @@ def build_legal_page(kind, site_url, ga_snippet):
         body = """
         <h1>プライバシーポリシー</h1>
         <p>CAR-BTI 運営事務局（以下「当事務局」）は、CAR-BTI（車好き16タイプ診断、公開URL：{site_url}/ 以下「当サイト」）における利用者情報の取り扱いについて、以下のとおりプライバシーポリシーを定めます。</p>
-        <h2>1. 個人情報の非収集について</h2>
-        <p>当サイトは氏名・メールアドレス・電話番号・住所・自動車登録番号等の個人を特定できる情報の登録を不要としています。診断結果のカスタム欄で入力されたニックネームおよび愛車名は、ご利用の端末のブラウザ内（localStorage）および端末内での画像書き出しにのみ利用され、共有URLや当事務局サーバーへ送信されることはありません。</p>
+        <h2>1. 個人情報の非収集および入力データの取り扱い</h2>
+        <p>当サイトは氏名・メールアドレス・電話番号・住所・自動車登録番号等の個人を特定できる情報の登録を不要としています。</p>
+        <ul>
+          <li><strong>個人ライセンスカードのカスタム欄（ニックネーム・愛車名）：</strong>ご利用端末のブラウザ内（localStorage）および端末内での画像書き出しにのみ利用され、個人結果の共有URLや当事務局サーバーへ自動送信・収録されることはありません。</li>
+          <li><strong>グループ診断（2〜8人）の任意表示名・グループ名：</strong>利用者がグループ画面で任意に入力した場合に限り、共有用URLの末尾フラグメント（<code>#</code>以降）へ格納され、そのURLを開いた共有相手のブラウザ内でのみ表示されます。URLフラグメント部分はHTTP通信・当事務局サーバー・アクセス解析ツールへ送信されません（空欄のまま匿名表記でも利用できます）。プライバシー保護のため、本名・ナンバープレート番号・連絡先等の個人情報は絶対に入力しないでください。</li>
+        </ul>
         <h2>2. 外部送信およびアクセス解析ツールの利用（電気通信事業法に基づく開示）</h2>
         <p>当サイトではサービス改善および不正アクセス防止・表示最適化のため、以下の第三者サービスへ利用情報を外部送信しています。</p>
         <ul>
           <li><strong>Google アナリティクス（GA4）／提供者：Google LLC</strong><br>
-          送信される情報：閲覧ページURL、診断の開始・完了・シェア・関心企画投票等のイベント種別（匿名化されたタイプコードや車種系統ラベルを含む）、ブラウザ・端末種別、IPアドレス等のアクセス情報（個人特定情報は含みません）。<br>
+          送信される情報：閲覧ページURL（クエリ文字を含まないパス／<code>#</code>フラグメント以降の文字列は非送信）、診断の開始・完了・シェア・グループ診断・カード保存・関心企画投票等の匿名利用イベント種別（匿名化されたタイプコード・車種系統ラベル・参加人数等の非識別値のみ。ニックネーム・愛車名・グループ名等の自由入力文字列は一切送信しません）、ブラウザ・端末種別、IPアドレス等のアクセス情報。<br>
           利用目的：利用状況の分析および診断体験・企画の改善。<br>
           オプトアウト：Google アナリティクス オプトアウト アドオン（https://tools.google.com/dlpage/gaoptout）により無効化できます。</li>
           <li><strong>Google Fonts／提供者：Google LLC</strong><br>
@@ -381,7 +479,7 @@ def build_legal_page(kind, site_url, ga_snippet):
           利用目的：Webフォントの配信および表示品質の維持。</li>
         </ul>
         <h2>3. ブラウザ内保存（localStorage）の利用</h2>
-        <p>当サイトは、再訪時の診断結果表示・友達との相性コレクション・企画投票状態の保持のために、ブラウザの localStorage 機能を使用します。ブラウザ設定または画面上の履歴クリア操作により、いつでも削除できます。</p>
+        <p>当サイトは、再訪時の診断結果表示・友達との相性コレクション・グループ診断の同時参加自動合体用ローカル履歴（最新8件）・企画投票状態の保持のために、ブラウザの localStorage 機能を使用します。ブラウザ設定または画面上の履歴削除ボタンにより、いつでも削除できます。</p>
         <h2>4. 改定およびお問い合わせ窓口</h2>
         <p>当事務局は必要に応じて本ポリシーを改定します。プライバシーに関するお問い合わせは公開リポジトリ（GitHub: leftover-product/CAR-BTI）の Issues 窓口よりご連絡ください。</p>
         <p style="color:#94a3b8;font-size:13px;">制定・最終改定日：2026年11月27日｜運営主体：CAR-BTI 運営事務局（代表：leftover-product）</p>
@@ -392,12 +490,13 @@ def build_legal_page(kind, site_url, ga_snippet):
         <h1>利用規約・免責事項</h1>
         <p>本規約は、CAR-BTI 運営事務局（以下「当事務局」）が提供する「CAR-BTI｜車好き16タイプ診断」（公開URL：{site_url}/ 以下「当サイト」）の利用条件を定めるものです。</p>
         <h2>1. 本サービスの性質・非公式表記</h2>
-        <p>当サイトの診断結果、相性判定、解説文は、車好き同士のコミュニケーションや趣味の自己理解を楽しむための娯楽コンテンツです。心理学・医学的評価や購入・整備等の専門的助言を行うものではありません。また、当サイトは独立した非公式サービスであり、実在の自動車メーカー・部品メーカー・各種団体および第三者の登録商標とは一切関係ありません。</p>
+        <p>当サイトの診断結果、相性判定、グループ診断、解説文は、車好き同士のコミュニケーションや趣味の自己理解を楽しむための娯楽コンテンツです。心理学・医学的評価や購入・整備等の専門的助言を行うものではありません。また、当サイトは独立した非公式サービスであり、実在の自動車メーカー・部品メーカー・各種団体および第三者の登録商標とは一切関係ありません。</p>
         <h2>2. 知的財産権</h2>
-        <p>当サイトに掲載されているオリジナル架空車両イラスト（全65点）、OGP画像、プログラム、テキスト、デザインの著作権および関連権利は当事務局または正当な権利者に帰属します。個人のSNSシェア・プロフィール利用の範囲を超えた無断転載・商用再配布・改変販売を禁止します。</p>
+        <p>当サイトに掲載されているオリジナル架空車両イラスト（全65点）、各種OGP画像（全265点）、プログラム、テキスト、デザインの著作権および関連権利は当事務局または正当な権利者に帰属します。個人のSNSシェア・グループ共有・プロフィール利用の範囲を超えた無断転載・商用再配布・改変販売を禁止します。</p>
         <h2>3. 禁止事項</h2>
         <ul>
-          <li>当サイトへの不正アクセス、過度な負荷をかける行為、URLパラメータ等を用いた悪意あるスクリプト実行の試み</li>
+          <li>当サイトへの不正アクセス、過度な負荷をかける行為、URLパラメータやフラグメント等を用いた悪意あるスクリプト実行の試み</li>
+          <li>グループ診断の共有URL等に本名・ナンバープレート番号・連絡先・位置情報・他者への誹謗中傷を入力または拡散する行為</li>
           <li>当サイトの診断結果や画像を用いた他者への誹謗中傷、迷惑行為、法令または公序良俗に反する行為</li>
         </ul>
         <h2>4. 免責事項・サービス変更</h2>
@@ -453,11 +552,13 @@ def main():
     ogp_dir = os.path.join(ROOT, "ogp")
     share_dir = os.path.join(ROOT, "share")
     vs_dir = os.path.join(ROOT, "vs")
+    mate_dir = os.path.join(ROOT, "mate")
+    g_dir = os.path.join(ROOT, "g")
     types_dir = os.path.join(ROOT, "types")
-    for d in (ogp_dir, share_dir, vs_dir, types_dir):
+    for d in (ogp_dir, share_dir, vs_dir, mate_dir, g_dir, types_dir):
         os.makedirs(d, exist_ok=True)
 
-    # 1. Prepare all 241 OGP rendering jobs
+    # 1. Prepare all 265 OGP rendering jobs (root + 16 type + 16 vs + 16 mate + 208 type_car + 8 group)
     jobs = [{
         "kind": "root",
         "out": os.path.join(ROOT, "ogp.jpg"),
@@ -475,6 +576,9 @@ def main():
         accent = CLUSTER_ACCENTS[cl_code]
         cl_label = f"{cl_code} | {cl_obj['name']}"
         ogp_title = t_obj.get("ogpTitle", t_obj["name"])
+        comp = get_compat(code)
+        best_code = comp["best"][0]
+        enemy_code = comp["enemy"][0]
         jobs.append({
             "kind": "type",
             "out": os.path.join(ogp_dir, f"{code}.jpg"),
@@ -495,6 +599,16 @@ def main():
             "subtitle": "28問に答えて、このタイプとの相性％＆相性コメントをチェックしよう！",
             "accent": accent,
         })
+        jobs.append({
+            "kind": "mate",
+            "out": os.path.join(ogp_dir, f"mate_{code}.jpg"),
+            "src": os.path.join(ROOT, "images", f"{t_obj['car']}_{t_obj['bg']}.jpg"),
+            "code": code,
+            "cluster": cl_label,
+            "title": f"フォロワーに【{best_code}】\n実在しますか？",
+            "subtitle": f"相性98%の相棒：{best_code}（{types[best_code]['name']}）\n真逆の異文化40%：{enemy_code}（{types[enemy_code]['name']}）",
+            "accent": accent,
+        })
         for c in cars:
             cid = c["id"]
             jobs.append({
@@ -508,9 +622,21 @@ def main():
                 "accent": accent,
             })
 
+    for n in range(1, 9):
+        jobs.append({
+            "kind": "group",
+            "out": os.path.join(ogp_dir, f"group_{n}.jpg"),
+            "src": os.path.join(ROOT, "images", "coupe_highway.jpg"),
+            "code": str(n),
+            "cluster": "GROUP",
+            "title": "8人コンプリート！\n愛車メンツの編成結果を見る" if n == 8 else f"現在 {n}人 参加中！\nあと {8 - n}人 合流OK",
+            "subtitle": "8人の役割分担・平均相性％・ベスト相棒ペア＆\n意外な異文化コンビが揃いました！" if n == 8 else "タップして今の顔ぶれ＆チーム称号を確認！\n既診断なら1タップ・初見でも28問で即合流",
+            "accent": [52, 211, 153] if n == 8 else [56, 189, 248],
+        })
+
     render_all_ogp(jobs)
 
-    # 2. Generate share/*.html, vs/*.html, types/*.html
+    # 2. Generate share/*.html, vs/*.html, mate/*.html, g/*.html, types/*.html
     for code, t_obj in types.items():
         cl_obj = clusters[t_obj["cluster"]]
         accent = CLUSTER_ACCENTS[t_obj["cluster"]]
@@ -520,6 +646,8 @@ def main():
             f.write(build_share_html(code, jp_name, site_url))
         with open(os.path.join(vs_dir, f"{code}.html"), "w", encoding="utf-8") as f:
             f.write(build_vs_html(code, jp_name, site_url, ga_snippet))
+        with open(os.path.join(mate_dir, f"{code}.html"), "w", encoding="utf-8") as f:
+            f.write(build_mate_html(code, t_obj, types, site_url, ga_snippet))
         with open(os.path.join(types_dir, f"{code}.html"), "w", encoding="utf-8") as f:
             f.write(build_type_seo_html(code, t_obj, cl_obj, types, accent, site_url, ga_snippet))
 
@@ -527,6 +655,10 @@ def main():
             cid = c["id"]
             with open(os.path.join(share_dir, f"{code}_{cid}.html"), "w", encoding="utf-8") as f:
                 f.write(build_share_html(code, jp_name, site_url, f"_{cid}"))
+
+    for n in range(1, 9):
+        with open(os.path.join(g_dir, f"{n}.html"), "w", encoding="utf-8") as f:
+            f.write(build_group_relay_html(n, site_url))
 
     # 3. Generate standalone legal pages, sitemap.xml & robots.txt
     for kind in ("privacy", "terms"):
@@ -552,15 +684,15 @@ def main():
     )
     index_html = re.sub(r'(<meta property="og:url" content=")[^"]+(")', rf'\g<1>{site_url}/\g<2>', index_html)
     index_html = re.sub(r'(<link rel="canonical" href=")[^"]+(")', rf'\g<1>{site_url}/\g<2>', index_html)
-    index_html = re.sub(r'(<meta property="og:image" content=")[^"]+(")', rf'\g<1>{site_url}/ogp.jpg?v=5\g<2>', index_html)
-    index_html = re.sub(r'(<meta name="twitter:image" content=")[^"]+(")', rf'\g<1>{site_url}/ogp.jpg?v=5\g<2>', index_html)
+    index_html = re.sub(r'(<meta property="og:image" content=")[^"]+(")', rf'\g<1>{site_url}/ogp.jpg?v={OGP_VER}\g<2>', index_html)
+    index_html = re.sub(r'(<meta name="twitter:image" content=")[^"]+(")', rf'\g<1>{site_url}/ogp.jpg?v={OGP_VER}\g<2>', index_html)
     index_html = re.sub(r'const SITE_URL = "[^"]*";', f'const SITE_URL = "{site_url}";', index_html, count=1)
 
     with open(INDEX_PATH, "w", encoding="utf-8") as f:
         f.write(index_html)
 
     n_share = len(types) * (1 + len(cars))
-    print(f"OK: Generated {len(jobs)} OGP images, {n_share} share pages, {len(types)} vs pages, {len(types)} SEO type pages + privacy/terms for {site_url}")
+    print(f"OK: Generated {len(jobs)} OGP images, {n_share} share pages, {len(types)} vs pages, {len(types)} mate pages, 8 group pages, {len(types)} SEO type pages + privacy/terms for {site_url}")
 
 
 if __name__ == "__main__":
