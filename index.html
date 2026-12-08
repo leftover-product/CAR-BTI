@@ -175,7 +175,6 @@ main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 22px 18px 56px; 
 .cluster-card {
   border-radius: 16px; padding: 18px; border: 1px solid var(--border);
   background: var(--panel); position: relative; overflow: hidden;
-  border-top: 4px solid var(--c-accent, var(--cyan));
 }
 .cluster-code { font-size: 24px; font-weight: 800; line-height: 1; }
 .cluster-name { font-size: 15px; font-weight: 900; margin: 6px 0 4px; }
@@ -447,7 +446,6 @@ main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 22px 18px 56px; 
 .dex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
 .dex-card {
   border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
-  border-top: 3px solid var(--c-accent, var(--cyan));
   background: var(--panel); cursor: pointer; transition: transform 0.15s, border-color 0.2s;
 }
 .dex-card:hover { transform: translateY(-2px); border-color: var(--c-accent, var(--cyan)); }
@@ -669,7 +667,7 @@ footer {
           <div class="hero-actions">
             <button class="btn btn-primary" onclick="startNewQuiz()">診断をスタート（全28問・サクッと直感）</button>
             <button class="btn btn-secondary" onclick="switchView('dex')">16タイプ図鑑を見る</button>
-            <button class="btn btn-invite btn-sm" style="padding:10px 14px;" onclick="openGroupHub()">🚗 グループ診断（2〜8人）</button>
+            <button class="btn btn-invite btn-sm" style="padding:10px 14px;" onclick="openGroupHub()">グループ診断（2〜8人）</button>
           </div>
         </div>
       </div>
@@ -756,12 +754,12 @@ footer {
       <div id="res-primary-actions" class="res-actions-stack">
         <div class="res-primary-grid">
           <button class="btn btn-primary btn-sm" onclick="shareOnX()">Xで結果をシェア</button>
-          <button class="btn btn-invite btn-sm" onclick="openMateCardModal()">🎯 相棒＆真逆カード</button>
-          <button class="btn btn-secondary btn-sm" onclick="startGroupFromResult()">🚗 グループ診断(2〜8人)</button>
-          <button class="btn btn-secondary btn-sm" onclick="exportLicenseCard()">🪪 ライセンス画像保存</button>
+          <button class="btn btn-invite btn-sm" onclick="openMateCardModal()">相棒＆真逆カード</button>
+          <button class="btn btn-secondary btn-sm" onclick="startGroupFromResult()">グループ診断(2〜8人)</button>
+          <button class="btn btn-secondary btn-sm" onclick="exportLicenseCard()">ライセンス画像保存</button>
         </div>
         <div class="res-util-row">
-          <button class="btn-util" onclick="copyCompatInviteUrl()">🤝 1対1相性</button>
+          <button class="btn-util" onclick="copyCompatInviteUrl()">1対1相性</button>
           <button class="btn-util" onclick="shareOnLine()">LINE</button>
           <button class="btn-util" onclick="copyProfileOneLiner()">プロフ1行</button>
           <button class="btn-util" onclick="copyShareUrl()">URLコピー</button>
@@ -772,7 +770,7 @@ footer {
       <div id="customizer-wrapper">
         <div id="result-customizer-toggle" class="customizer-toggle-bar" onclick="toggleResultCustomizer()">
           <div>
-            <div style="font-size:13px; font-weight:900; color:#7dd3fc;">🚗 愛車・HN・背景・タグをカスタム（現在：<span id="customizer-car-summary">既定車両</span>）</div>
+            <div style="font-size:13px; font-weight:900; color:#7dd3fc;">愛車・HN・背景・タグをカスタム（現在：<span id="customizer-car-summary">既定車両</span>）</div>
             <div style="font-size:11.5px; color:var(--muted);">タップで車種・背景・ニックネーム・タグを設定してSNS名刺を完成（タイプ判定は変わりません）</div>
           </div>
           <span id="customizer-arrow" class="pill" style="font-size:11px;">開く ▼</span>
@@ -882,8 +880,8 @@ footer {
       <!-- Bottom Share CTA -->
       <div id="res-bottom-actions" class="action-bar" style="justify-content:center; padding-top:4px;">
         <button class="btn btn-primary btn-sm" onclick="shareOnX()">Xで結果をシェア</button>
-        <button class="btn btn-invite btn-sm" onclick="openMateCardModal()">🎯 相棒＆真逆カード</button>
-        <button class="btn btn-secondary btn-sm" onclick="startGroupFromResult()">🚗 グループ診断（2〜8人）</button>
+        <button class="btn btn-invite btn-sm" onclick="openMateCardModal()">相棒＆真逆カード</button>
+        <button class="btn btn-secondary btn-sm" onclick="startGroupFromResult()">グループ診断（2〜8人）</button>
         <button class="btn btn-secondary btn-sm" onclick="inviteCompatOnLine()">LINEで相性診断に誘う</button>
         <button class="btn btn-secondary btn-sm" onclick="startNewQuiz()">最初から診断し直す</button>
       </div>
@@ -905,8 +903,8 @@ footer {
   <!-- COMPATIBILITY MATRIX -->
   <section id="view-matrix" class="view">
     <div class="sub-seg-tabs">
-      <button class="sub-seg-btn active" onclick="switchView('matrix')">📊 16タイプ相性・相関図</button>
-      <button class="sub-seg-btn" onclick="openGroupHub()">🚗 グループ診断（2〜8人）</button>
+      <button class="sub-seg-btn active" onclick="switchView('matrix')">16タイプ相性・相関図</button>
+      <button class="sub-seg-btn" onclick="openGroupHub()">グループ診断（2〜8人）</button>
     </div>
     <div class="section-head" style="margin-top:0;">
       <div>
@@ -930,8 +928,8 @@ footer {
   <!-- GROUP DIAGNOSIS (2-8 PEOPLE) -->
   <section id="view-group" class="view">
     <div class="sub-seg-tabs">
-      <button class="sub-seg-btn" onclick="switchView('matrix')">📊 16タイプ相性・相関図</button>
-      <button class="sub-seg-btn active" onclick="switchView('group')">🚗 グループ診断（2〜8人）</button>
+      <button class="sub-seg-btn" onclick="switchView('matrix')">16タイプ相性・相関図</button>
+      <button class="sub-seg-btn active" onclick="switchView('group')">グループ診断（2〜8人）</button>
     </div>
     <div id="group-root" class="group-wrap"></div>
   </section>
@@ -3202,7 +3200,7 @@ function renderQuestion() {
       grpBanner.style.justifyContent = 'space-between';
       grpBanner.style.gap = '10px';
       grpBanner.style.flexWrap = 'wrap';
-      grpBanner.innerHTML = `<span>🚗 グループ「<strong>${escapeHtml(pg.name || '愛車グループ')}</strong>（現在${pg.members.length}/8人）」へ合流するための診断中</span><button type="button" class="footer-link" style="font-size:11.5px;" onclick="cancelPendingGroupQuiz()">通常診断へ戻す</button>`;
+      grpBanner.innerHTML = `<span>グループ「<strong>${escapeHtml(pg.name || '愛車グループ')}</strong>（現在${pg.members.length}/8人）」へ合流するための診断中</span><button type="button" class="footer-link" style="font-size:11.5px;" onclick="cancelPendingGroupQuiz()">通常診断へ戻す</button>`;
     } else {
       state.pendingGroupPayload = '';
       grpBanner.style.display = 'none';
@@ -3427,11 +3425,11 @@ function renderSharedViewerBanner() {
   const mineCode = hasMine ? h.lastResult.type : '';
   el.style.display = 'block';
   el.innerHTML = `
-    <div style="font-size:12px; font-weight:800; color:${cl.color}; margin-bottom:4px;">📣 誰かの診断結果を見ています（${t.code}：${escapeHtml(t.name)}）</div>
+    <div style="font-size:12px; font-weight:800; color:${cl.color}; margin-bottom:4px;">誰かの診断結果を見ています（${t.code}：${escapeHtml(t.name)}）</div>
     <p style="margin:0 0 10px; font-size:13px; color:#e2e8f0;">${hasMine ? `あなたの前回結果（${mineCode}）と1タップで相性％をチェックできます！` : `28問に答えると、${t.code}との相性％とあなた専用のライセンスカードが作れます。`}</p>
     <div class="action-bar">
-      ${hasMine ? `<button class="btn btn-primary btn-sm" onclick="instantCompatWith('${t.code}')">⚡ 自分の結果（${mineCode}）で即相性を見る</button>` : ''}
-      <button class="btn ${hasMine ? 'btn-secondary' : 'btn-primary'} btn-sm" onclick="state.inviteFrom='${t.code}'; startNewQuiz();">🤝 自分も診断して${t.code}と相性を見る（無料）</button>
+      ${hasMine ? `<button class="btn btn-primary btn-sm" onclick="instantCompatWith('${t.code}')">自分の結果（${mineCode}）で即相性を見る</button>` : ''}
+      <button class="btn ${hasMine ? 'btn-secondary' : 'btn-primary'} btn-sm" onclick="state.inviteFrom='${t.code}'; startNewQuiz();">自分も診断して${t.code}と相性を見る（無料）</button>
     </div>
   `;
 }
@@ -3571,7 +3569,7 @@ function renderResult() {
       mateStrip.style.display = 'flex';
       mateStrip.innerHTML = `
         <div style="font-size:12.5px; line-height:1.5;">
-          <strong style="color:#e0f2fe;">🎯 相棒【${comp.best}】と真逆【${comp.enemy}】をフォロワーから探す</strong><br>
+          <strong style="color:#e0f2fe;">相棒【${comp.best}】と真逆【${comp.enemy}】をフォロワーから探す</strong><br>
           <span style="color:var(--muted); font-size:11.5px;">16:9スペックカード＆リプ・引用が返りやすい3パターンの投稿文を自動作成</span>
         </div>
         <button class="btn btn-invite btn-sm" onclick="openMateCardModal()">相棒＆真逆カードを作る</button>
@@ -3598,7 +3596,7 @@ function renderCompatCollection() {
   el.style.display = 'block';
   el.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
-      <h3 style="margin:0; font-size:16px; font-weight:900;">🏆 16タイプ制覇コレクション（現在 ${collected.size} / 16 タイプ）</h3>
+      <h3 style="margin:0; font-size:16px; font-weight:900;">16タイプ制覇コレクション（現在 ${collected.size} / 16 タイプ）</h3>
       ${(list.length || grpList.length) ? `<button class="footer-link" style="font-size:11.5px;" onclick="clearCompatHistory()">コレクション履歴をクリア</button>` : ''}
     </div>
     <div class="progress-track" style="margin-bottom:10px;"><div class="progress-fill" style="width:${pct}%;"></div></div>
@@ -3648,12 +3646,11 @@ function renderCarlifeNextCard(t, cl) {
   const voted = new Set(h.intents || []);
   const realLabel = state.realityMode === 'aspiring' ? 'これから車選び勢' : (state.realityMode === 'wanna_custom' ? '控えめ・構想勢' : '実践中オーナー');
   const offers = [
-    { id:'car_match', label:`🚗 ${t.code}×${realLabel}向け・愛車＆中古車選びガイド`, desc:`あなたのタイプ（${t.code}）とリアル状況にフィットする車両傾向・チェックポイントをまとめた特設企画を準備中です。` },
-    { id:'namecard_print', label:'🪪 オフ会用リアル名刺＆愛車ステッカー制作', desc:'CAR-BTIのライセンスカードをオフ会で配れる名刺・防水ステッカーとして印刷できる連携サービスを計画中です。' },
-    { id:'gear_curation', label:`🧰 ${cl.name}厳選・洗車＆電装ガジェット特集`, desc:`${cl.name}の車好きから要望の多いメンテナンス道具・洗車ケミカル・車内ガジェット特集を準備中です。` }
+    { id:'car_match', label:`${t.code}×${realLabel}向け・愛車＆中古車選びガイド`, desc:`あなたのタイプ（${t.code}）とリアル状況にフィットする車両傾向・チェックポイントをまとめた特設企画を準備中です。` },
+    { id:'namecard_print', label:'オフ会用リアル名刺＆愛車ステッカー制作', desc:'CAR-BTIのライセンスカードをオフ会で配れる名刺・防水ステッカーとして印刷できる連携サービスを計画中です。' },
+    { id:'gear_curation', label:`${cl.name}厳選・洗車＆電装ガジェット特集`, desc:`${cl.name}の車好きから要望の多いメンテナンス道具・洗車ケミカル・車内ガジェット特集を準備中です。` }
   ];
   el.innerHTML = `
-    <div style="font-size:11.5px; font-weight:800; color:${cl.color}; margin-bottom:4px;">NEXT CAR-LIFE ACTION</div>
     <h3 style="margin:0 0 6px; font-size:16.5px; font-weight:900;">このタイプ（${t.code}）の次の楽しみ方</h3>
     <p style="margin:0 0 12px; font-size:13.5px; color:#cbd5e1; line-height:1.7;">${escapeHtml(t.nextTip || t.meetup)}</p>
     <div class="action-bar" style="margin-bottom:12px;">
@@ -3898,13 +3895,13 @@ function renderInviteBanner() {
   el.innerHTML = `
     <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
       <div>
-        <div style="font-size:12px; font-weight:700; color:${fcl.color}; margin-bottom:2px;">${isMate ? '🎯 フォロワー相性チェックから到着！' : '🤝 友達から相性診断の招待が届いています'}</div>
+        <div style="font-size:12px; font-weight:700; color:${fcl.color}; margin-bottom:2px;">${isMate ? 'フォロワー相性チェックから到着！' : '友達から相性診断の招待が届いています'}</div>
         <div style="font-size:15px; font-weight:900;">${isMate
           ? `<span class="mono" style="color:${fcl.color};">${ft.code}</span> さんが相棒【${comp.best}】と真逆【${comp.enemy}】を探索中！あなたの相性は？`
           : `相手は <span class="mono" style="color:${fcl.color};">${ft.code}</span>（${escapeHtml(ft.name)}）！2人の相性をチェックしよう`}</div>
       </div>
       <div class="action-bar">
-        ${hasMine ? `<button class="btn btn-primary btn-sm" onclick="instantCompatWith('${ft.code}')">⚡ 前回の結果（${mineCode}）で即相性を見る</button>` : ''}
+        ${hasMine ? `<button class="btn btn-primary btn-sm" onclick="instantCompatWith('${ft.code}')">前回の結果（${mineCode}）で即相性を見る</button>` : ''}
         <button class="btn ${hasMine ? 'btn-secondary' : 'btn-primary'} btn-sm" onclick="startNewQuiz()">${hasMine ? '新しく診断して相性を見る' : '診断して相性を見る（28問）'}</button>
       </div>
     </div>
@@ -3920,7 +3917,7 @@ function renderCompatVsCard() {
   const mt = TYPES[mine], ft = TYPES[from];
   el.style.display = 'block';
   el.innerHTML = `
-    <div style="font-size:12px; font-weight:700; color:#7dd3fc; margin-bottom:6px;">🤝 友達との相性診断結果</div>
+    <div style="font-size:12px; font-weight:700; color:#7dd3fc; margin-bottom:6px;">友達との相性診断結果</div>
     <div style="font-size:18px; font-weight:900; margin-bottom:6px;">あなた（${mt.code}） × 友達（${ft.code}）｜相性度 <span class="mono" style="color:#34d399;">${info.score}%</span>（${escapeHtml(info.label)}）</div>
     <p style="margin:0 0 10px; font-size:13.5px; color:#cbd5e1; line-height:1.7;">${escapeHtml(info.text)}</p>
     <div style="font-size:12px; color:var(--muted); margin-bottom:12px;">私：${escapeHtml(mt.name)} ／ 友達：${escapeHtml(ft.name)}</div>
@@ -4192,8 +4189,8 @@ async function renderMateCardDataUrl() {
   ctx.restore();
 
   const slots = [
-    { y: 108, accent: '#34d399', bg: 'rgba(52,211,153,0.1)', label: '🤝 相性98%・最高の相棒', code: bt.code, name: bt.name, cl: bcl, img: bestImg, note: '補い合える最強バディ' },
-    { y: 322, accent: '#fb7185', bg: 'rgba(244,63,94,0.1)', label: '🌶 相性40%・真逆の異文化ペア', code: et.code, name: et.name, cl: ecl, img: enemyImg, note: '視点が真逆で会話が弾む！' }
+    { y: 108, accent: '#34d399', bg: 'rgba(52,211,153,0.1)', label: '相性98%・最高の相棒', code: bt.code, name: bt.name, cl: bcl, img: bestImg, note: '補い合える最強バディ' },
+    { y: 322, accent: '#fb7185', bg: 'rgba(244,63,94,0.1)', label: '相性40%・真逆の異文化ペア', code: et.code, name: et.name, cl: ecl, img: enemyImg, note: '視点が真逆で会話が弾む！' }
   ];
   slots.forEach(s => {
     ctx.fillStyle = 'rgba(255,255,255,0.04)'; roundRect(ctx, 720, s.y, 416, 196, 16); ctx.fill();
@@ -4245,7 +4242,7 @@ async function openMateCardModal() {
   trackEvent('mate_card_open', { type: t.code, default_tone: defTone });
 
   openModal(`
-    <span class="pill" style="margin-bottom:8px;">🎯 相棒＆真逆 実在チェッカー</span>
+    <span class="pill" style="margin-bottom:8px;">相棒＆真逆 実在チェッカー</span>
     <h3 style="margin:0 0 6px; font-size:18px; font-weight:900;">フォロワーさんと答え合わせしよう！</h3>
     <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">相棒(98%)と真逆(40%)を同時に見せることで、気楽にリプや引用が返りやすい16:9スペックカードです。</p>
     <div id="mate-preview-box" style="min-height:140px; display:grid; place-items:center; background:rgba(255,255,255,0.04); border-radius:14px; border:1px solid var(--border); margin-bottom:10px; font-size:13px; color:var(--muted);">画像を生成中…</div>
@@ -4258,7 +4255,7 @@ async function openMateCardModal() {
     <textarea id="mate-post-preview" readonly rows="5" class="text-input" style="font-size:12.5px; line-height:1.55; margin-bottom:12px; resize:none;"></textarea>
 
     <div style="padding:12px; border-radius:14px; background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.32); margin-bottom:10px;">
-      <div style="font-size:12px; font-weight:900; color:#7dd3fc; margin-bottom:8px;">📸 画像で伸ばす派（タイムライン表示に最適・リンクなし本文）</div>
+      <div style="font-size:12px; font-weight:900; color:#7dd3fc; margin-bottom:8px;">画像で伸ばす派（タイムライン表示に最適・リンクなし本文）</div>
       <div id="mate-lane-a" class="action-bar">
         <button id="mate-save-btn" type="button" class="btn btn-primary btn-sm" onclick="saveMateCardImg()">① 16:9画像を保存</button>
         <button type="button" class="btn btn-secondary btn-sm" onclick="shareMateOnXImg()">② Xを開いて画像を貼る</button>
@@ -4271,7 +4268,7 @@ async function openMateCardModal() {
 
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding-top:4px;">
       <span style="font-size:11.5px; color:var(--muted);">画像保存なしでサッと投稿したい方はこちら：</span>
-      <button type="button" class="btn btn-invite btn-sm" onclick="shareMateOnXOgp()">⚡ 画像なしで1タップX投稿（専用カード付）</button>
+      <button type="button" class="btn btn-invite btn-sm" onclick="shareMateOnXOgp()">画像なしで1タップX投稿（専用カード付）</button>
     </div>
   `);
   updateMateModalText();
@@ -4289,7 +4286,7 @@ async function openMateCardModal() {
       const wsBtn = document.createElement('button');
       wsBtn.type = 'button';
       wsBtn.className = 'btn btn-invite btn-sm';
-      wsBtn.textContent = '📤 画像つきで共有';
+      wsBtn.textContent = '画像つきで共有';
       wsBtn.onclick = shareMateViaFiles;
       laneA.appendChild(wsBtn);
     }
@@ -4320,7 +4317,7 @@ function saveMateCardImg() {
   a.click();
   state.mateImgSaved = true;
   const btn = document.getElementById('mate-save-btn');
-  if (btn) btn.textContent = '✅ 保存済み！②へ';
+  if (btn) btn.textContent = '✓ 保存済み！②へ';
   trackEvent('mate_card_export', { type: t.code, mode: 'save_img', tone: state.mateTone });
   showToast('16:9画像を保存しました（出ない時は上の画像を長押し保存）');
 }
@@ -4526,40 +4523,40 @@ function analyzeGroup(members) {
   }
   const avgScore = pairCount ? Math.round(sum / pairCount) : 100;
   const n = list.length;
-  let title = '🚗 あと1人で編成診断が解放！', titlePlain = '愛車グループ編成', comment = 'LINEやURLで仲間をあと1人呼ぶと、チーム称号とベスト相棒ペアが判定されます！';
+  let title = 'あと1人で編成診断が解放！', titlePlain = '愛車グループ編成', comment = 'LINEやURLで仲間をあと1人呼ぶと、チーム称号とベスト相棒ペアが判定されます！';
   if (n >= 2) {
     if (counts.FC > 0 && counts.FO > 0 && counts.AC > 0 && counts.AO > 0) {
-      title = '🏆 オールスター夢の愛車軍団'; titlePlain = 'オールスター夢の愛車軍団';
+      title = 'オールスター夢の愛車軍団'; titlePlain = 'オールスター夢の愛車軍団';
       comment = '4タイプ全揃いの理想編成！走りも美学も純正愛も全部楽しめる無敵チームです。';
     } else if (counts.FC > n / 2) {
-      title = '🔧 深夜のガレージ＆走り探求隊'; titlePlain = '深夜のガレージ＆走り探求隊';
+      title = '深夜のガレージ＆走り探求隊'; titlePlain = '深夜のガレージ＆走り探求隊';
       comment = '足回り・セッティング・パーツ談義が始まると永遠に解散できないメカ熱量グループ！';
     } else if (counts.FO > n / 2) {
-      title = '🗻 絶景＆道の駅で2時間溶かす旅団'; titlePlain = '絶景＆道の駅で2時間溶かす旅団';
+      title = '絶景＆道の駅で2時間溶かす旅団'; titlePlain = '絶景＆道の駅で2時間溶かす旅団';
       comment = '走る楽しさと景色・ご当地グルメを全力で満喫する、平和でタフなドライブ軍団！';
     } else if (counts.AC > n / 2) {
-      title = '📸 映えアングル＆美学クリエイター集団'; titlePlain = '映えアングル＆美学クリエイター集団';
+      title = '映えアングル＆美学クリエイター集団'; titlePlain = '映えアングル＆美学クリエイター集団';
       comment = '並べる角度と写真クオリティへのこだわりが異次元！どこに停めても即撮影会に。';
     } else if (counts.AO > n / 2) {
-      title = '☕ 愛車愛で＆カフェ巡り同盟'; titlePlain = '愛車愛で＆カフェ巡り同盟';
+      title = '愛車愛で＆カフェ巡り同盟'; titlePlain = '愛車愛で＆カフェ巡り同盟';
       comment = '綺麗な純正ボディを並べ、上品にコーヒーと車愛を語り合う大人の鑑賞クラブ！';
     } else if (sCount === n) {
-      title = '📣 話題が一生尽きないワイワイ隊'; titlePlain = '話題が一生尽きないワイワイ隊';
+      title = '話題が一生尽きないワイワイ隊'; titlePlain = '話題が一生尽きないワイワイ隊';
       comment = '全員が交流・共有大好き！休憩所の滞在時間が毎回予定より伸びる明るい編成です。';
     } else if (iCount === n) {
-      title = '🎧 マイペース＆無言でも心地よい職人組'; titlePlain = 'マイペース＆無言でも心地よい職人組';
+      title = 'マイペース＆無言でも心地よい職人組'; titlePlain = 'マイペース＆無言でも心地よい職人組';
       comment = '無理に喋らなくても空気で通じ合う玄人集団！自分のペースを崩さず並走できます。';
     } else if ((counts.FC + counts.AC) > (counts.FO + counts.AO)) {
-      title = '🛠️ こだわりカスタム＆個性派連合'; titlePlain = 'こだわりカスタム＆個性派連合';
+      title = 'こだわりカスタム＆個性派連合'; titlePlain = 'こだわりカスタム＆個性派連合';
       comment = 'それぞれの推しポイントが被らず個性爆発！車を並べて「そこ変えたの？」が止まりません。';
     } else if ((counts.FO + counts.AO) > (counts.FC + counts.AC)) {
-      title = '🌿 純正味わい＆ドライブ満喫隊'; titlePlain = '純正味わい＆ドライブ満喫隊';
+      title = '純正味わい＆ドライブ満喫隊'; titlePlain = '純正味わい＆ドライブ満喫隊';
       comment = 'メーカー本来の良さと居心地を大切にする安定編成！初参加の人も安心して混ざれます。';
     } else if (avgScore >= 85) {
-      title = '🤝 阿吽の呼吸！価値観シンクロ組'; titlePlain = '阿吽の呼吸！価値観シンクロ組';
+      title = '阿吽の呼吸！価値観シンクロ組'; titlePlain = '阿吽の呼吸！価値観シンクロ組';
       comment = 'ペースもツボもほぼ一致！幹事が細かく決めなくても自然と心地よい流れになります。';
     } else {
-      title = '🌈 走る・撮る・語る！バランス最強メンツ'; titlePlain = '走る・撮る・語る！バランス最強メンツ';
+      title = '走る・撮る・語る！バランス最強メンツ'; titlePlain = '走る・撮る・語る！バランス最強メンツ';
       comment = '違う強みを持つ仲間が噛み合う好編成！互いの得意領域を任せると最高に回ります。';
     }
   }
@@ -4587,7 +4584,7 @@ function openGroupFromEncoded(rawToken, fromEntry) {
     const nextMembers = mergeGroupMembers(decoded.members, cached.members);
     if (nextMembers.length > decoded.members.length) {
       didMerge = true;
-      state.groupMergeNotice = `✨ 端末内の別ルートURLと自動合体しました（${decoded.members.length}人 → ${nextMembers.length}人）！`;
+      state.groupMergeNotice = `端末内の別ルートURLと自動合体しました（${decoded.members.length}人 → ${nextMembers.length}人）。`;
     } else {
       state.groupMergeNotice = '';
     }
@@ -4705,7 +4702,7 @@ function renderGroupReturnBanner() {
   const hasSavedHn = Boolean(h.lastResult && h.lastResult.hn);
   el.style.display = 'block';
   el.innerHTML = `
-    <div style="font-size:12px; font-weight:800; color:#6ee7b7; margin-bottom:4px;">🎉 診断完了！グループ「${escapeHtml(pg.name || '愛車グループ')}」（現在 ${pg.members.length}/8人）に合流できます</div>
+    <div style="font-size:12px; font-weight:800; color:#6ee7b7; margin-bottom:4px;">診断完了！グループ「${escapeHtml(pg.name || '愛車グループ')}」（現在 ${pg.members.length}/8人）に合流できます</div>
     <div style="font-size:14.5px; font-weight:900; margin-bottom:10px;">あなたの結果 <span class="mono" style="color:#38bdf8;">${t.code}</span>（${escapeHtml(t.name)}）で合流しますか？</div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
       <input id="grp-return-hn" type="text" maxlength="8" class="text-input" style="flex:1 1 180px;" placeholder="グループ内あだ名（空欄なら匿名）" />
@@ -4713,7 +4710,7 @@ function renderGroupReturnBanner() {
     </div>
     <div class="privacy-warn">※共有URLに含まれます。本名・ナンバー・連絡先は入力しないでください（空欄のまま匿名OK）</div>
     <div class="action-bar" style="margin-top:10px;">
-      <button type="button" class="btn btn-primary btn-sm" onclick="joinGroupFromPending()">✅ この結果でグループへ合流する</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="joinGroupFromPending()">この結果でグループへ合流する</button>
       <button type="button" class="btn btn-secondary btn-sm" onclick="dismissGroupReturnBanner()">今回は合流しない</button>
     </div>
   `;
@@ -4776,7 +4773,7 @@ function mergeUrlIntoGroup() {
   const before = state.currentGroup.members.length;
   state.currentGroup.members = mergeGroupMembers(state.currentGroup.members, inc.members);
   if (!state.currentGroup.name && inc.name) state.currentGroup.name = inc.name;
-  state.groupMergeNotice = `✨ 貼り付けURLと合体しました（${before}人 → ${state.currentGroup.members.length}人）！`;
+  state.groupMergeNotice = `貼り付けURLと合体しました（${before}人 → ${state.currentGroup.members.length}人）。`;
   saveGroupToCache(state.currentGroup);
   recordGroupTypesToCollection(state.currentGroup.members);
   trackEvent('group_join', { method: 'merge', member_count: state.currentGroup.members.length });
@@ -4908,7 +4905,7 @@ async function exportGroupCard() {
   ctx.fillStyle = 'rgba(52,211,153,0.09)'; roundRect(ctx, 44, boxY, 548, boxH, 14); ctx.fill();
   ctx.strokeStyle = 'rgba(52,211,153,0.45)'; ctx.lineWidth = 1.5; ctx.stroke();
   ctx.fillStyle = '#34d399'; ctx.font = 'bold 14px "Noto Sans JP", sans-serif';
-  ctx.fillText('🤝 チーム内ベスト相棒ペア', 60, boxY + 26);
+  ctx.fillText('チーム内ベスト相棒ペア', 60, boxY + 26);
   ctx.fillStyle = '#f1f5f9';
   if (info.bestPair) {
     const bp = info.bestPair;
@@ -4921,7 +4918,7 @@ async function exportGroupCard() {
   ctx.fillStyle = 'rgba(244,63,94,0.08)'; roundRect(ctx, 608, boxY, 548, boxH, 14); ctx.fill();
   ctx.strokeStyle = 'rgba(251,191,36,0.45)'; ctx.lineWidth = 1.5; ctx.stroke();
   ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 14px "Noto Sans JP", sans-serif';
-  ctx.fillText('🌶 化学反応＆注目コンビ', 624, boxY + 26);
+  ctx.fillText('化学反応＆注目コンビ', 624, boxY + 26);
   ctx.fillStyle = '#f1f5f9';
   if (info.diffPair) {
     const dp = info.diffPair;
@@ -4951,7 +4948,7 @@ async function exportGroupCard() {
       <p style="margin:0 0 10px; font-size:12.5px; color:var(--muted);">自動で保存されない場合は画像を長押し保存してください。</p>
       <img src="${dataUrl}" class="preview-export-img" alt="CAR-BTI Group Card" />
       <div class="action-bar">
-        ${canWs ? `<button type="button" id="grp-ws-btn" class="btn btn-primary btn-sm">📤 画像つきで共有</button>` : ''}
+        ${canWs ? `<button type="button" id="grp-ws-btn" class="btn btn-primary btn-sm">画像つきで共有</button>` : ''}
         <button type="button" class="btn btn-invite btn-sm" onclick="closeModal(); shareGroupOnX();">編成結果をXで投稿</button>
         <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">閉じる</button>
       </div>
@@ -5027,7 +5024,7 @@ function renderGroupView() {
   let html = `
     <div class="section-head" style="margin-top:0;">
       <div>
-        <h2>🚗 仲間・家族・愛車グループ診断（2〜8人）</h2>
+        <h2>仲間・家族・愛車グループ診断（2〜8人）</h2>
         <p>ツーリング仲間・オフ会・家族や夫婦の愛車メンツで相性＆役割分担をチェック！URLを回すだけで最大8人まで合流できます。</p>
       </div>
       ${g ? `<button type="button" class="btn btn-secondary btn-sm" onclick="state.groupCreateOpen=!state.groupCreateOpen; renderGroupView();">${showCreateBox ? '新規作成フォームを閉じる ▲' : '＋ 新しいグループを作る'}</button>` : ''}
@@ -5044,7 +5041,7 @@ function renderGroupView() {
   if (showCreateBox) {
     html += `
       <div class="card" id="group-create-box" style="border-color:rgba(56,189,248,0.45);">
-        <h3 style="margin:0 0 8px; font-size:16.5px; font-weight:900;">🆕 新しいグループを作成する</h3>
+        <h3 style="margin:0 0 8px; font-size:16.5px; font-weight:900;">新しいグループを作成する</h3>
         <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">参加ベース：${hasMine ? `あなたの結果 <strong class="mono" style="color:#38bdf8;">${mineCode}</strong>（${escapeHtml(TYPES[mineCode].name)}）でスタート` : `未診断の場合は仮で <strong class="mono">FCSR</strong> から作成（あとで自分の28問結果や削除もOK）`}</div>
         <div class="namecard-inputs" style="margin-bottom:8px;">
           <input id="grp-create-name" type="text" maxlength="15" class="text-input" placeholder="グループ名（任意：例 日曜ドライブ組）" />
@@ -5055,7 +5052,7 @@ function renderGroupView() {
         </div>
         <div class="privacy-warn">※共有URLに含まれます。本名・ナンバー・連絡先は入力しないでください（空欄のまま匿名OK）</div>
         <div class="action-bar" style="margin-top:12px;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="createNewGroupFromInput()">🚗 この内容でグループを作成してURLを発行</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="createNewGroupFromInput()">この内容でグループを作成してURLを発行</button>
           ${!hasMine ? `<button type="button" class="btn btn-secondary btn-sm" onclick="startNewQuiz()">先に自分で28問診断する</button>` : ''}
         </div>
       </div>
@@ -5070,12 +5067,12 @@ function renderGroupView() {
     if (state.groupJustJoined) {
       html += `
         <div class="card" style="border-color:rgba(52,211,153,0.65); background:linear-gradient(135deg, rgba(16,42,36,0.95), rgba(14,28,48,0.95));">
-          <div style="font-size:15px; font-weight:900; color:#6ee7b7; margin-bottom:6px;">✅ 合流完了（いま ${n}/8人）！</div>
-          <p style="margin:0 0 10px; font-size:13px; color:#e2e8f0;">${isFull ? '🏆 8人コンプリート！下のボタンで16:9の編成カードを保存してシェアしよう！' : '最新メンバーが入ったURLをLINEに返して、次の人へリレーしよう！（同時参加でズレても自動合体します）'}</p>
+          <div style="font-size:15px; font-weight:900; color:#6ee7b7; margin-bottom:6px;">✓ 合流完了（いま ${n}/8人）</div>
+          <p style="margin:0 0 10px; font-size:13px; color:#e2e8f0;">${isFull ? '8人コンプリート！下のボタンで16:9の編成カードを保存してシェアしよう！' : '最新メンバーが入ったURLをLINEに返して、次の人へリレーしよう！（同時参加でズレても自動合体します）'}</p>
           <div class="action-bar">
             ${isFull
-              ? `<button type="button" class="btn btn-primary btn-sm" onclick="exportGroupCard()">🏆 8人コンプリート！16:9編成画像を保存</button>`
-              : `<button type="button" class="btn btn-primary btn-sm" onclick="shareGroupOnLine()">💬 最新URLをLINEに返して次へ回す（${n}/8人）</button><button type="button" class="btn btn-secondary btn-sm" onclick="copyGroupRelayTextAndUrl()">📋 案内文＋URLをコピー</button>`}
+              ? `<button type="button" class="btn btn-primary btn-sm" onclick="exportGroupCard()">8人コンプリート！16:9編成画像を保存</button>`
+              : `<button type="button" class="btn btn-primary btn-sm" onclick="shareGroupOnLine()">最新URLをLINEに返して次へ回す（${n}/8人）</button><button type="button" class="btn btn-secondary btn-sm" onclick="copyGroupRelayTextAndUrl()">案内文＋URLをコピー</button>`}
           </div>
         </div>
       `;
@@ -5099,21 +5096,21 @@ function renderGroupView() {
 
       ${!isFull ? `
       <div class="card" style="background:linear-gradient(135deg, rgba(16,28,52,0.95), rgba(14,22,42,0.95)); border-color:rgba(56,189,248,0.48);">
-        <h3 style="margin:0 0 8px; font-size:15.5px; font-weight:900;">🙋 このグループに参加する（あと${8 - n}人まで）</h3>
+        <h3 style="margin:0 0 8px; font-size:15.5px; font-weight:900;">このグループに参加する（あと${8 - n}人まで）</h3>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:6px;">
           <input id="grp-join-hn" type="text" maxlength="8" class="text-input" style="flex:1 1 180px;" placeholder="あだ名（空欄なら「メンバー${n + 1}」で匿名参加）" />
           ${hasSavedHn ? `<button type="button" class="btn btn-secondary btn-sm" onclick="fillSavedHnTo('grp-join-hn')">保存済みあだ名を入れる</button>` : ''}
         </div>
         <div class="privacy-warn" style="margin-bottom:10px;">※共有URLに含まれます。本名・ナンバー・連絡先は入力しないでください（空欄のまま匿名OK）</div>
         <div class="action-bar">
-          ${hasMine ? `<button type="button" class="btn btn-primary btn-sm" onclick="joinGroupCurrentUser()">⚡ 前回の結果（${mineCode}）で1タップ合流</button>` : ''}
-          <button type="button" class="btn ${hasMine ? 'btn-secondary' : 'btn-primary'} btn-sm" onclick="startQuizForGroup()">🚗 28問診断して合流する（約2分）</button>
+          ${hasMine ? `<button type="button" class="btn btn-primary btn-sm" onclick="joinGroupCurrentUser()">前回の結果（${mineCode}）で1タップ合流</button>` : ''}
+          <button type="button" class="btn ${hasMine ? 'btn-secondary' : 'btn-primary'} btn-sm" onclick="startQuizForGroup()">28問診断して合流する（約2分）</button>
         </div>
       </div>` : ''}
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-          <h3 style="margin:0; font-size:16px; font-weight:900;">👥 メンバー顔ぶれ＆チーム内の役割（${n}人）</h3>
+          <h3 style="margin:0; font-size:16px; font-weight:900;">メンバー顔ぶれ＆チーム内の役割（${n}人）</h3>
           <span style="font-size:11px; color:var(--muted);">※表示名は参加者による任意入力です</span>
         </div>
         <div class="group-member-grid">
@@ -5141,30 +5138,30 @@ function renderGroupView() {
       ${info.bestPair ? `
       <div class="two-col">
         <div class="card" style="border-color:rgba(52,211,153,0.45);">
-          <div style="font-size:12px; font-weight:800; color:var(--emerald); margin-bottom:4px;">🤝 ベスト相棒ペア（相性 ${info.bestPair.score}%）</div>
+          <div style="font-size:12px; font-weight:800; color:var(--emerald); margin-bottom:4px;">ベスト相棒ペア（相性 ${info.bestPair.score}%）</div>
           <div style="font-size:15.5px; font-weight:900; margin-bottom:4px;">${escapeHtml(info.bestPair.a.n || 'メンバー' + (info.bestPair.i + 1))}（${info.bestPair.a.t}） × ${escapeHtml(info.bestPair.b.n || 'メンバー' + (info.bestPair.j + 1))}（${info.bestPair.b.t}）</div>
           <p style="margin:0; font-size:12.5px; color:#cbd5e1;">価値観とノリが近く、気づけばずっと車トークで盛り上がれる最強タッグ！</p>
         </div>
         <div class="card" style="border-color:rgba(251,191,36,0.45);">
-          <div style="font-size:12px; font-weight:800; color:var(--amber); margin-bottom:4px;">🌶 意外な化学反応コンビ（相性 ${info.diffPair.score}%）</div>
+          <div style="font-size:12px; font-weight:800; color:var(--amber); margin-bottom:4px;">意外な化学反応コンビ（相性 ${info.diffPair.score}%）</div>
           <div style="font-size:15.5px; font-weight:900; margin-bottom:4px;">${escapeHtml(info.diffPair.a.n || 'メンバー' + (info.diffPair.i + 1))}（${info.diffPair.a.t}） × ${escapeHtml(info.diffPair.b.n || 'メンバー' + (info.diffPair.j + 1))}（${info.diffPair.b.t}）</div>
           <p style="margin:0; font-size:12.5px; color:#cbd5e1;">${info.diffPair.score >= 85 ? 'メンバー全員の価値観がかなり近く安定感抜群！別タイプが1人入るとさらに化学反応が起きます。' : '着眼点が違うからこそ「そんな見方が！」と発見が生まれる好スパイスコンビ！'}</p>
         </div>
       </div>` : ''}
 
       <div class="card">
-        <h3 style="margin:0 0 8px; font-size:15.5px; font-weight:900;">📤 仲間に回す・編成カード画像を保存</h3>
+        <h3 style="margin:0 0 8px; font-size:15.5px; font-weight:900;">仲間に回す・編成カード画像を保存</h3>
         <div class="action-bar">
-          <button type="button" class="btn btn-primary btn-sm" onclick="exportGroupCard()">🖼️ 16:9編成カードを保存（X・LINE用）</button>
-          <button type="button" class="btn btn-invite btn-sm" onclick="shareGroupOnLine()">💬 LINEに送って次へ回す</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="copyGroupRelayTextAndUrl()">📋 案内文＋URLコピー</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="copyGroupRelayUrl()">🔗 URLだけコピー</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="exportGroupCard()">16:9編成カードを保存（X・LINE用）</button>
+          <button type="button" class="btn btn-invite btn-sm" onclick="shareGroupOnLine()">LINEに送って次へ回す</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="copyGroupRelayTextAndUrl()">案内文＋URLコピー</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="copyGroupRelayUrl()">URLだけコピー</button>
           <button type="button" class="btn btn-secondary btn-sm" onclick="shareGroupOnX()">編成結果をXで投稿</button>
         </div>
       </div>
 
       <div class="card">
-        <h3 style="margin:0 0 6px; font-size:15.5px; font-weight:900;">🛠️ 幹事まとめ（口頭追加＆同時アクセスURL合体）</h3>
+        <h3 style="margin:0 0 6px; font-size:15.5px; font-weight:900;">幹事まとめ（口頭追加＆同時アクセスURL合体）</h3>
         <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">「俺FCSRだった！」と教えてくれた人や、LINEで枝分かれした別URLをまとめて1つに合体できます。</p>
         ${!isFull ? `
         <div style="display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:8px; align-items:center; margin-bottom:8px;" class="checker-cols">
@@ -5176,18 +5173,18 @@ function renderGroupView() {
         <div class="privacy-warn" style="margin-bottom:12px;">※共有URLに含まれます。本名・ナンバー・連絡先は入力しないでください</div>` : ''}
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <input id="grp-merge-url" type="text" class="text-input" style="flex:1 1 240px;" placeholder="別メンバーのグループ共有URL（g/...#v1...）を貼り付け" />
-          <button type="button" class="btn btn-secondary btn-sm" onclick="mergeUrlIntoGroup()">🔗 URLを合体する</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="mergeUrlIntoGroup()">URLを合体する</button>
         </div>
       </div>
     `;
   } else {
     html += `
       <div class="card">
-        <h3 style="margin:0 0 6px; font-size:15.5px; font-weight:900;">🔗 仲間から届いたグループURLを開く</h3>
+        <h3 style="margin:0 0 6px; font-size:15.5px; font-weight:900;">仲間から届いたグループURLを開く</h3>
         <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">LINE等で送られた共有URL（g/...#v1...）をそのまま貼り付けて復元・合流することもできます。</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <input id="grp-merge-url" type="text" class="text-input" style="flex:1 1 240px;" placeholder="グループ共有URL（g/...#v1...）を貼り付け" />
-          <button type="button" class="btn btn-secondary btn-sm" onclick="mergeUrlIntoGroup()">🔗 URLを開く</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="mergeUrlIntoGroup()">URLを開く</button>
         </div>
       </div>
     `;
@@ -5197,7 +5194,7 @@ function renderGroupView() {
     html += `
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-          <h3 style="margin:0; font-size:15px; font-weight:900;">🕒 この端末の最近グループ履歴（最大8件）</h3>
+          <h3 style="margin:0; font-size:15px; font-weight:900;">この端末の最近グループ履歴（最大8件）</h3>
           <button type="button" class="footer-link" style="font-size:11.5px;" onclick="clearSavedGroups()">グループ履歴を削除</button>
         </div>
         <div style="display:grid; gap:8px;">
