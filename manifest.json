@@ -4,8 +4,8 @@
   "description": "全13車種・全派閥・車種不問まで対応。車好きタイプ（全16タイプ）×交流スタイル×リアル状況を28問で判定してライセンスカードを発行するサイト",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#070b14",
-  "theme_color": "#070b14",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
   "icons": [
     {
       "src": "./apple-touch-icon.png",

@@ -174,7 +174,7 @@ func renderJob(_ job: OGPJob) throws {
 
     case "vs":
         drawRoundedRect(CGRect(x: 60, y: 52, width: 396, height: 46), radius: 23, fill: color(14, 28, 48, 0.94), stroke: accentColor, lineWidth: 2)
-        _ = try drawText("🤝  CAR-BTI 友達と相性診断の招待", at: CGPoint(x: 80, y: 63), maxWidth: 360, maxHeight: 30, fontName: jpBold, startSize: 19, minSize: 16, color: accentColor)
+        _ = try drawText("CAR-BTI | 友達と相性診断の招待", at: CGPoint(x: 80, y: 63), maxWidth: 360, maxHeight: 30, fontName: jpBold, startSize: 19, minSize: 16, color: accentColor)
 
         _ = try drawText("相手のタイプ：\(job.code)", at: CGPoint(x: 60, y: 120), maxWidth: 640, maxHeight: 58, fontName: jpBold, startSize: 40, minSize: 30, color: accentColor)
         let tH = try drawText(job.title, at: CGPoint(x: 60, y: 184), maxWidth: 660, maxHeight: 130, fontName: jpBold, startSize: 42, minSize: 26, color: .white, lineHeightMult: 1.24)

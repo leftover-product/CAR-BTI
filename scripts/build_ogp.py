@@ -162,7 +162,7 @@ def build_share_html(code, jp_name, site_url, suffix=""):
   location.replace('../#result?type={code}&from=share&vs={code}' + qs);
 </script>
 </head>
-<body style="background:#070b14;color:#f1f5f9;font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;">
+<body style="background:#09090b;color:#f4f4f5;font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;">
   <p>診断結果ページへ移動しています… <a id="fb-link" href="../#result?type={code}&from=share&vs={code}" style="color:#38bdf8;">こちらをクリック</a></p>
   <script>document.getElementById('fb-link').href = '../#result?type={code}&from=share&vs={code}' + (location.search ? location.search.replace(/^\\?/, '&') : '');</script>
 </body>
@@ -180,9 +180,9 @@ def build_vs_html(code, jp_name, site_url, ga_snippet):
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, follow" />
-<title>🤝 友達から相性診断の招待｜相手は【{code}：{esc_name}】｜CAR-BTI</title>
+<title>友達から相性診断の招待｜相手は【{code}：{esc_name}】｜CAR-BTI</title>
 <meta name="description" content="CAR-BTI（車好き16タイプ診断）の友達相性診断！相手は【{code}：{esc_name}】。あなたも28問に答えて2人の相性％をチェックしよう！" />
-<meta property="og:title" content="🤝 相性診断の招待｜相手は【{code}：{esc_name}】" />
+<meta property="og:title" content="相性診断の招待｜相手は【{code}：{esc_name}】" />
 <meta property="og:description" content="28問の車好き16タイプ診断に答えると、{code}との相性％と相性コメントがすぐわかります！" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="CAR-BTI｜車好き16タイプ診断" />
@@ -191,14 +191,14 @@ def build_vs_html(code, jp_name, site_url, ga_snippet):
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="🤝 相性診断の招待｜相手は【{code}：{esc_name}】" />
+<meta name="twitter:title" content="相性診断の招待｜相手は【{code}：{esc_name}】" />
 <meta name="twitter:description" content="28問の車好き16タイプ診断に答えて、{code}との相性％をチェック！" />
 <meta name="twitter:image" content="{og_img}" />
 <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
 {ga_snippet}
 <script>location.replace('../?vs={code}');</script>
 </head>
-<body style="background:#070b14;color:#f1f5f9;font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;">
+<body style="background:#09090b;color:#f4f4f5;font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;">
   <p>相性診断ページへ移動しています… <a href="../?vs={code}" style="color:#38bdf8;">こちらをクリック</a></p>
 </body>
 </html>
@@ -239,7 +239,7 @@ def build_mate_html(code, t_obj, all_types, site_url, ga_snippet):
 {ga_snippet}
 <script>location.replace('../?vs={code}&src=mate');</script>
 </head>
-<body style="background:#070b14;color:#f1f5f9;font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;">
+<body style="background:#09090b;color:#f4f4f5;font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;">
   <p>相性チェックページへ移動しています… <a href="../?vs={code}&src=mate" style="color:#38bdf8;">こちらをクリック</a></p>
 </body>
 </html>
@@ -250,10 +250,10 @@ def build_group_relay_html(n, site_url):
     og_img = f"{site_url}/ogp/group_{n}.jpg?v={OGP_VER}"
     g_url = f"{site_url}/g/{n}.html"
     if n >= 8:
-        og_title = "🏆 CAR-BTI グループ診断【8人コンプリート！】愛車メンツの編成結果をチェック"
+        og_title = "CAR-BTI グループ診断【8人コンプリート！】愛車メンツの編成結果をチェック"
         og_desc = "8人の役割分担・平均相性％・ベスト相棒ペア・異文化コンビが揃いました！グループ診断の編成結果をチェックしよう。"
     else:
-        og_title = f"🚗 CAR-BTI グループ診断【現在{n}/8人参加】あと{8 - n}人合流OK！"
+        og_title = f"CAR-BTI グループ診断【現在{n}/8人参加】あと{8 - n}人合流OK！"
         og_desc = f"仲間・家族・愛車メンツの車好きグループ診断（現在{n}人参加）。タップして今の編成＆チーム称号を確認し、1タップまたは28問診断で合流しよう！"
     return f"""<!DOCTYPE html>
 <html lang="ja">
@@ -282,7 +282,7 @@ def build_group_relay_html(n, site_url):
   location.replace(target);
 </script>
 </head>
-<body style="background:#070b14;color:#f1f5f9;font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;">
+<body style="background:#09090b;color:#f4f4f5;font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;">
   <p>グループ診断ページへ移動しています… <a id="fb-link" href="../#group?src=group" style="color:#38bdf8;">こちらをクリック</a></p>
   <script>
     (function(){{
@@ -309,33 +309,35 @@ def build_type_seo_html(code, t_obj, cl_obj, all_types, accent_rgb, site_url, ga
 
     long_html = "\n        ".join(f"<p>{htmllib.escape(p)}</p>" for p in t_obj["longDesc"])
     wc_html = "\n        ".join(
-        f'<span style="display:inline-block;padding:5px 11px;margin:4px;border-radius:999px;background:rgba(255,255,255,0.05);border:1px solid rgba(148,163,184,0.22);color:{accent_hex};font-weight:800;font-size:{"16px" if w == 3 else ("13.5px" if w == 2 else "12px")};">{htmllib.escape(word)}</span>'
+        f'<span style="display:inline-block;padding:5px 11px;margin:4px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:{accent_hex};font-weight:700;font-size:{"15px" if w == 3 else ("13px" if w == 2 else "12px")};">{htmllib.escape(word)}</span>'
         for word, w in t_obj["wordcloud"]
     )
     letters_html = "\n        ".join(
-        f'<div style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(148,163,184,0.2);">'
+        f'<div style="padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">'
         f'<strong style="color:{accent_hex};font-size:14px;">{ch}｜{htmllib.escape(LETTER_MEANINGS[ch][0])}</strong>'
-        f'<div style="font-size:12.5px;color:#cbd5e1;margin-top:2px;">{htmllib.escape(LETTER_MEANINGS[ch][1])}</div></div>'
+        f'<div style="font-size:12.5px;color:#d4d4d8;margin-top:4px;">{htmllib.escape(LETTER_MEANINGS[ch][1])}</div></div>'
         for ch in code
     )
 
     comp = get_compat(code)
+    rl_pair = "直感（R）と理論（L）" if code[3] == "R" else "理論（L）と直感（R）"
+    fa_focus = "走りや機能（F）と造形美（A）" if code[0] == "F" else "世界観や造形（A）と走りや実用（F）"
     compat_cards = [
-        ("最高の相棒", "#34d399", comp["best"][0], comp["best"][1], "価値観と距離感が一致し、感性×論理で補い合えるパートナー。"),
-        ("刺激的ライバル", "#fbbf24", comp["rival"][0], comp["rival"][1], "楽しむ場の温度感は近く、見る視点の違いが刺激になる好敵手。"),
-        ("異文化ペア", "#f43f5e", comp["enemy"][0], comp["enemy"][1], "価値観が真逆のペア。違いを面白がり尊重する距離感が鍵。"),
+        ("最高の相棒", "#34d399", comp["best"][0], comp["best"][1], f"価値観と距離感が一致し、{rl_pair}で死角を補い合えるパートナー。"),
+        ("刺激的ライバル", "#fbbf24", comp["rival"][0], comp["rival"][1], f"楽しむ場の温度感は近く、{fa_focus}という視点の違いが刺激になる好敵手。"),
+        ("異文化ペア", "#f43f5e", comp["enemy"][0], comp["enemy"][1], "4軸すべてが真逆のペア。違いを面白がり尊重する距離感が鍵。"),
     ]
     compat_html = "\n        ".join(
-        f'<a href="./{c_code}.html" style="display:block;padding:14px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(148,163,184,0.22);text-decoration:none;color:#f1f5f9;">'
-        f'<div style="font-size:11.5px;font-weight:800;color:{c_col};">{lbl}（相性 {pct}%）</div>'
+        f'<a href="./{c_code}.html" style="display:block;padding:14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);text-decoration:none;color:#f4f4f5;">'
+        f'<div style="font-size:11.5px;font-weight:700;color:{c_col};">{lbl}（相性 {pct}%）</div>'
         f'<div style="font-size:20px;font-weight:900;margin:2px 0;">{c_code}</div>'
         f'<div style="font-size:13px;font-weight:800;margin-bottom:4px;">{htmllib.escape(all_types[c_code]["name"])}</div>'
-        f'<div style="font-size:12px;color:#94a3b8;line-height:1.5;">{desc}</div></a>'
+        f'<div style="font-size:12px;color:#a1a1aa;line-height:1.5;">{desc}</div></a>'
         for lbl, c_col, c_code, pct, desc in compat_cards
     )
 
     other_links = "".join(
-        f'<a href="./{c}.html" style="display:inline-block;padding:6px 12px;margin:4px;border-radius:10px;background:#10182b;border:1px solid rgba(148,163,184,0.25);color:#e2e8f0;text-decoration:none;font-size:13px;">{c}：{htmllib.escape(meta["name"])}</a>'
+        f'<a href="./{c}.html" style="display:inline-block;padding:6px 12px;margin:4px;border-radius:8px;background:#111116;border:1px solid rgba(255,255,255,0.1);color:#e4e4e7;text-decoration:none;font-size:13px;">{c}：{htmllib.escape(meta["name"])}</a>'
         for c, meta in all_types.items() if c != code
     )
 
@@ -389,51 +391,51 @@ def build_type_seo_html(code, t_obj, cl_obj, all_types, accent_rgb, site_url, ga
 <script type="application/ld+json">{ld_faq}</script>
 {ga_snippet}
 </head>
-<body style="margin:0;background:#070b14;color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif;line-height:1.8;">
+<body style="margin:0;background:#09090b;color:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif;line-height:1.8;">
   <main style="max-width:800px;margin:0 auto;padding:24px 18px 60px;">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-      <a href="../" style="color:#38bdf8;text-decoration:none;font-size:13.5px;font-weight:800;">← CAR-BTI トップへ戻る</a>
-      <a href="../#result?type={code}&from=share&vs={code}" style="color:#cbd5e1;text-decoration:none;font-size:12.5px;">結果カード画面で開く →</a>
+      <a href="../" style="color:#38bdf8;text-decoration:none;font-size:13.5px;font-weight:700;">← CAR-BTI トップへ戻る</a>
+      <a href="../#dex?type={code}" style="color:#d4d4d8;text-decoration:none;font-size:12.5px;">16タイプ図鑑で開く →</a>
     </div>
 
-    <article style="border-radius:18px;overflow:hidden;border:1px solid rgba(148,163,184,0.25);background:#0d1324;">
+    <article style="border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);background:#111116;">
       <img src="{hero_car_img}" alt="{code} {esc_name} イメージ車両" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" />
       <div style="padding:24px;">
-        <span style="display:inline-block;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;color:{accent_hex};border:1px solid {accent_hex};">{htmllib.escape(cl_label)}</span>
+        <span style="display:inline-block;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;color:{accent_hex};border:1px solid {accent_hex};">{htmllib.escape(cl_label)}</span>
         <h1 style="margin:10px 0 6px;font-size:clamp(22px,4vw,28px);font-weight:900;line-height:1.3;">{code}：{esc_name}</h1>
-        <p style="margin:0 0 18px;color:#cbd5e1;font-size:15px;font-weight:700;">{esc_catch}</p>
+        <p style="margin:0 0 18px;color:#d4d4d8;font-size:15px;font-weight:700;">{esc_catch}</p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;">
-          <a href="../" style="display:inline-block;padding:12px 20px;border-radius:12px;background:{accent_hex};color:#070b14;font-weight:900;text-decoration:none;">自分の車好きタイプを診断する（28問・無料）</a>
-          <a href="../?vs={code}" style="display:inline-block;padding:12px 20px;border-radius:12px;background:#1e293b;color:#f1f5f9;font-weight:700;text-decoration:none;border:1px solid rgba(148,163,184,0.35);">{code}との相性を診断する</a>
+          <a href="../" style="display:inline-block;padding:12px 20px;border-radius:8px;background:{accent_hex};color:#09090b;font-weight:900;text-decoration:none;">自分の車好きタイプを診断する（28問・無料）</a>
+          <a href="../?vs={code}" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#18181f;color:#f4f4f5;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,0.16);">{code}との相性を診断する</a>
         </div>
 
-        <h2 style="font-size:18px;font-weight:900;margin:22px 0 10px;border-left:4px solid {accent_hex};padding-left:10px;">4文字アルファベット（{code}）の意味</h2>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:22px;">
+        <h2 style="font-size:18px;font-weight:900;margin:24px 0 12px;">4文字アルファベット（{code}）の意味</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:24px;">
         {letters_html}
         </div>
 
-        <h2 style="font-size:18px;font-weight:900;margin:24px 0 10px;border-left:4px solid {accent_hex};padding-left:10px;">このタイプの本質・どんな車好き？</h2>
-        <div style="color:#e2e8f0;font-size:14.5px;">
+        <h2 style="font-size:18px;font-weight:900;margin:24px 0 12px;">このタイプの本質・どんな車好き？</h2>
+        <div style="color:#e4e4e7;font-size:14.5px;">
         {long_html}
         </div>
 
-        <h2 style="font-size:18px;font-weight:900;margin:26px 0 10px;border-left:4px solid {accent_hex};padding-left:10px;">あるある・生態ワード</h2>
-        <div style="padding:14px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.2);">
+        <h2 style="font-size:18px;font-weight:900;margin:24px 0 12px;">あるある・生態ワード</h2>
+        <div style="padding:4px 0;">
         {wc_html}
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:24px;">
-          <div style="padding:16px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(148,163,184,0.22);">
+          <div style="padding:16px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
             <h3 style="margin:0 0 6px;font-size:15px;font-weight:900;color:#7dd3fc;">イベント・オフ会・SNSでの立ち回り</h3>
-            <p style="margin:0;font-size:13.5px;color:#cbd5e1;">{htmllib.escape(t_obj["meetup"])}</p>
+            <p style="margin:0;font-size:13.5px;color:#d4d4d8;">{htmllib.escape(t_obj["meetup"])}</p>
           </div>
-          <div style="padding:16px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(148,163,184,0.22);">
+          <div style="padding:16px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
             <h3 style="margin:0 0 6px;font-size:15px;font-weight:900;color:#fda4af;">沼りポイント＆苦手なこと（地雷）</h3>
-            <p style="margin:0;font-size:13.5px;color:#cbd5e1;">{htmllib.escape(t_obj["pitfall"])}</p>
+            <p style="margin:0;font-size:13.5px;color:#d4d4d8;">{htmllib.escape(t_obj["pitfall"])}</p>
           </div>
         </div>
 
-        <h2 style="font-size:18px;font-weight:900;margin:26px 0 12px;border-left:4px solid {accent_hex};padding-left:10px;">{code} と他タイプの相性</h2>
+        <h2 style="font-size:18px;font-weight:900;margin:24px 0 12px;">{code} と他タイプの相性</h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
         {compat_html}
         </div>
@@ -445,7 +447,7 @@ def build_type_seo_html(code, t_obj, cl_obj, all_types, accent_rgb, site_url, ga
       <div>{other_links}</div>
     </section>
 
-    <footer style="margin-top:34px;padding-top:16px;border-top:1px solid rgba(148,163,184,0.2);font-size:12px;color:#94a3b8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">
+    <footer style="margin-top:34px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#a1a1aa;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">
       <span>※CAR-BTI（車好き16タイプ診断）は個人の趣味・傾向を楽しむ非公式の娯楽診断コンテンツです。</span>
       <span><a href="../privacy.html" style="color:#38bdf8;">プライバシーポリシー</a> ／ <a href="../terms.html" style="color:#38bdf8;">利用規約・免責事項</a></span>
     </footer>
@@ -516,13 +518,13 @@ def build_legal_page(kind, site_url, ga_snippet):
 <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 {ga_snippet}
 </head>
-<body style="margin:0;background:#070b14;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif;line-height:1.85;">
+<body style="margin:0;background:#09090b;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif;line-height:1.85;">
   <main style="max-width:780px;margin:0 auto;padding:28px 18px 60px;">
     <div style="margin-bottom:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-      <a href="./" style="color:#38bdf8;text-decoration:none;font-weight:800;font-size:14px;">← CAR-BTI トップへ戻る</a>
-      <span style="font-size:13px;"><a href="./privacy.html" style="color:#94a3b8;">プライバシーポリシー</a> ／ <a href="./terms.html" style="color:#94a3b8;">利用規約・免責事項</a></span>
+      <a href="./" style="color:#38bdf8;text-decoration:none;font-weight:700;font-size:14px;">← CAR-BTI トップへ戻る</a>
+      <span style="font-size:13px;"><a href="./privacy.html" style="color:#a1a1aa;">プライバシーポリシー</a> ／ <a href="./terms.html" style="color:#a1a1aa;">利用規約・免責事項</a></span>
     </div>
-    <article style="background:#0d1324;border:1px solid rgba(148,163,184,0.22);border-radius:18px;padding:26px;">
+    <article style="background:#111116;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:26px;">
       {body}
     </article>
   </main>

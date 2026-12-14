@@ -84,7 +84,10 @@ header {
   padding: 0 24px;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
-.brand { display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0; }
+.brand {
+  display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0;
+  background: transparent; border: none; padding: 0; color: inherit; font: inherit;
+}
 .brand-mark {
   width: 28px; height: 28px; border-radius: 7px;
   display: grid; place-items: center;
@@ -120,8 +123,17 @@ nav { display: flex; align-items: center; gap: 20px; }
   transition: filter 0.15s, transform 0.15s, box-shadow 0.15s;
 }
 .nav-cta:hover { filter: brightness(1.08); color: #04101c; }
-.nav-cta.active { color: #04101c; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.32); }
-.nav-cta.active::after { display: none; }
+.btn:focus-visible, .nav-btn:focus-visible, .nav-cta:focus-visible, .brand:focus-visible,
+.scene-tab:focus-visible, .filter-tab:focus-visible, .sub-seg-btn:focus-visible,
+.sel-chip:focus-visible, .car-opt:focus-visible, .car-mini:focus-visible,
+.dex-card:focus-visible, .matrix-cell:focus-visible, .compat-mini:focus-visible,
+.customizer-toggle-bar:focus-visible, .likert-btn:focus-visible, .choice-btn:focus-visible,
+.btn-util:focus-visible, .footer-link:focus-visible, .hero-text-link:focus-visible,
+.cluster-type-chip:focus-visible, .group-remove-btn:focus-visible, .mate-tone-tab:focus-visible,
+.modal-close:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
 
 main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 32px 24px 64px; flex: 1; }
 .view { display: none; animation: fadeIn 0.22s ease; }
@@ -136,6 +148,7 @@ main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 32px 24px 64px; 
   font-family: inherit; text-decoration: none; line-height: 1.25;
 }
 .btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.38; cursor: not-allowed; pointer-events: none; }
 .btn-primary {
   background: var(--cyan);
   color: #04101c;
@@ -187,12 +200,6 @@ main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 32px 24px 64px; 
   font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
   color: #7dd3fc; margin-bottom: 16px;
   font-variant-numeric: tabular-nums;
-}
-.eyebrow-dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--cyan);
-  box-shadow: 0 0 8px var(--cyan);
-  flex-shrink: 0;
 }
 .hero h1 {
   margin: 0 0 16px;
@@ -286,6 +293,7 @@ main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 32px 24px 64px; 
 .car-mini {
   border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
   background: var(--panel-solid); cursor: pointer; transition: transform 0.15s, border-color 0.2s;
+  padding: 0; text-align: left; color: inherit; font: inherit; width: 100%; display: block;
 }
 .car-mini:hover { transform: translateY(-2px); border-color: var(--border-strong); }
 .car-mini.active { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(56,189,248,0.45); }
@@ -299,6 +307,7 @@ main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 32px 24px 64px; 
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   background: rgba(56,189,248,0.06); border: 1px solid rgba(56,189,248,0.28);
   border-radius: 12px; padding: 14px 16px; cursor: pointer; transition: border-color 0.15s;
+  width: 100%; text-align: left; color: inherit; font: inherit;
 }
 .customizer-toggle-bar:hover { border-color: rgba(56,189,248,0.48); }
 .customizer-panel { display: none; margin-top: 12px; }
@@ -357,7 +366,7 @@ main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 32px 24px 64px; 
 .quiz-wrap { max-width: 720px; margin: 0 auto; }
 .progress-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 8px; font-variant-numeric: tabular-nums; }
 .progress-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-bottom: 20px; }
-.progress-fill { height: 100%; background: linear-gradient(90deg, var(--fc), var(--fo)); width: 0%; transition: width 0.25s; }
+.progress-fill { height: 100%; background: var(--cyan); width: 0%; transition: width 0.25s; }
 .quiz-card { padding: 28px 24px; }
 .quiz-axis-tag {
   display: inline-block; font-size: 11.5px; font-weight: 700; color: #7dd3fc;
@@ -453,30 +462,34 @@ main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 32px 24px 64px; 
   border-radius: 10px; padding: 12px 14px; margin-bottom: 12px;
 }
 .social-banner-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-.social-pill { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
-.social-pill.scope { background: rgba(251,191,36,0.12); color: #fde68a; border: 1px solid rgba(251,191,36,0.34); }
+.social-pill {
+  font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px;
+  background: rgba(255,255,255,0.05); color: var(--text-2); border: 1px solid var(--border);
+}
 .social-banner-text { margin: 0; font-size: 12.5px; color: var(--text-2); line-height: 1.6; }
 
 .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 2px; }
 .tag-chip {
   font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 6px;
-  background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text-2);
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text-2);
 }
-.tag-chip.accent { background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.32); color: #7dd3fc; }
-.tag-chip.warm { background: rgba(251,191,36,0.12); border-color: rgba(251,191,36,0.32); color: #fde68a; }
+.tag-chip.accent { background: rgba(56,189,248,0.1); border-color: rgba(56,189,248,0.28); color: #7dd3fc; }
+.tag-chip.warm { background: rgba(255,255,255,0.06); border-color: var(--border-strong); color: var(--text); }
 
 .action-bar { display: flex; gap: 8px; flex-wrap: wrap; }
 
 /* Alphabet Legend Card (4 indicators) */
-.legend-grid { display: grid; gap: 12px; margin-top: 12px; }
+.legend-grid { display: grid; gap: 0; margin-top: 8px; }
 .legend-row {
-  background: rgba(255,255,255,0.025); border: 1px solid var(--border);
-  border-radius: 12px; padding: 14px 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
 }
+.legend-row:last-child { border-bottom: none; padding-bottom: 4px; }
 .legend-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12.5px; font-weight: 700; gap: 8px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
 .legend-poles { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin-bottom: 10px; }
-.legend-pole { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,0.025); }
-.legend-pole.active { background: rgba(255,255,255,0.07); outline: 1.5px solid var(--pole-color, var(--cyan)); }
+.legend-pole { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; border: 1px solid transparent; }
+.legend-pole.active { background: rgba(255,255,255,0.05); border-color: var(--pole-color, var(--cyan)); }
+.legend-vs { text-align: center; color: var(--muted); font-weight: 900; }
 .legend-letter {
   width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
   display: grid; place-items: center; font-weight: 900; font-size: 15px; color: #050811;
@@ -486,17 +499,15 @@ main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 32px 24px 64px; 
 .axis-track { position: relative; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
 .axis-track::after {
   content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
-  background: rgba(255,255,255,0.32); transform: translateX(-1px);
+  background: rgba(255,255,255,0.38); transform: translateX(-1px);
 }
-.axis-fill { height: 100%; border-radius: 999px; }
+.axis-fill { height: 100%; border-radius: 999px; min-width: 3px; }
 
 /* Rich Prose & Word Cloud Chips */
 .prose-body p { margin: 0 0 14px; font-size: 14.5px; color: var(--text-2); line-height: 1.8; }
 .prose-body p:last-child { margin-bottom: 0; }
 .wordcloud {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-  gap: 8px; padding: 16px 12px; border-radius: 12px;
-  background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 0 0;
 }
 .wc-item { font-weight: 700; line-height: 1.3; border-radius: 8px; display: inline-block; }
 .wc-3 {
@@ -517,6 +528,7 @@ main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 32px 24px 64px; 
 .compat-mini {
   background: rgba(255,255,255,0.03); border: 1px solid var(--border);
   border-radius: 10px; padding: 14px; cursor: pointer; transition: border-color 0.15s;
+  width: 100%; text-align: left; color: inherit; font: inherit; display: block;
 }
 .compat-mini:hover { border-color: var(--cyan); }
 .compat-mini .label { font-size: 11px; font-weight: 700; display: block; }
@@ -537,6 +549,7 @@ main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 32px 24px 64px; 
 .dex-card {
   border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
   background: var(--panel); cursor: pointer; transition: transform 0.15s, border-color 0.2s;
+  padding: 0; width: 100%; text-align: left; color: inherit; font: inherit; display: block;
 }
 .dex-card:hover { transform: translateY(-2px); border-color: var(--c-accent, var(--cyan)); }
 .dex-thumb { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--border); }
@@ -556,32 +569,31 @@ main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 32px 24px 64px; 
 .matrix-cell {
   background: rgba(255,255,255,0.03); border: 1px solid var(--border);
   border-radius: 10px; padding: 12px 10px; text-align: center; cursor: pointer; transition: border-color 0.15s;
+  width: 100%; color: inherit; font: inherit; display: block;
 }
 .matrix-cell:hover { border-color: var(--border-strong); }
 .matrix-cell.active { border-color: var(--cyan); background: rgba(56,189,248,0.12); }
 .matrix-cell .code { font-size: 18px; font-weight: 800; display: block; }
 .matrix-cell .name { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
 .checker-cols { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: center; }
+.group-add-cols { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 8px; align-items: center; margin-bottom: 8px; }
 select {
   width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border-strong);
   border-radius: 8px; padding: 10px 12px; font-size: 13.5px; font-family: inherit;
 }
 
-/* SEO Links & Footer */
-.seo-strip {
-  max-width: 1120px; width: 100%; margin: 0 auto 16px; padding: 0 24px;
-}
-.seo-strip-box {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-  padding: 12px 16px; border-radius: 12px; background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+/* Footer Type Links */
+.footer-types {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+  padding-top: 8px; border-top: 1px solid var(--border);
   font-size: 12px; color: var(--muted);
 }
-.seo-type-pill {
-  color: var(--text-2); text-decoration: none; padding: 3px 8px; border-radius: 6px;
-  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
-  font-family: 'Rajdhani', sans-serif; font-weight: 700; transition: all 0.15s;
+.footer-type-link {
+  color: var(--text-2); text-decoration: none;
+  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 13px;
+  letter-spacing: 0.04em; transition: color 0.15s;
 }
-.seo-type-pill:hover { color: var(--cyan); border-color: rgba(56,189,248,0.4); background: rgba(56,189,248,0.1); }
+.footer-type-link:hover { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
 
 footer {
   border-top: 1px solid var(--border);
@@ -680,7 +692,7 @@ footer {
   .hero { grid-template-columns: 1fr; gap: 24px; padding-top: 4px; }
   .cluster-grid { grid-template-columns: repeat(2, 1fr); }
   .car-select-grid { grid-template-columns: repeat(3, 1fr); }
-  .two-col, .compat-mini-grid, .checker-cols, .namecard-inputs { grid-template-columns: 1fr; }
+  .two-col, .compat-mini-grid, .checker-cols, .group-add-cols, .namecard-inputs { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   header { height: 54px; }
@@ -695,7 +707,6 @@ footer {
   .nav-cta { height: 32px; padding: 0 11px; font-size: 12px; }
   .sticky-mini-preview { top: 64px; }
   main { padding: 20px 16px 48px; }
-  .seo-strip { padding: 0 16px; }
   footer { padding: 20px 16px 28px; }
   .hero { gap: 20px; margin-bottom: 24px; }
   .hero-eyebrow { font-size: 11.5px; margin-bottom: 12px; }
@@ -713,9 +724,10 @@ footer {
   .likert-dot.g1, .likert-dot.p1 { width: 26px; height: 26px; }
   .likert-dot.n0 { width: 22px; height: 22px; }
   .legend-poles { grid-template-columns: 1fr; }
+  .legend-vs { display: none; }
   /* 375x812 Result FV optimization */
   .result-wrap { gap: 12px; }
-  .license-visual { aspect-ratio: auto; height: 158px; }
+  .license-visual { aspect-ratio: 16 / 9; max-height: 200px; }
   .license-top-bar { top: 8px; left: 10px; right: 10px; }
   .license-badge { font-size: 10.5px; padding: 3px 9px; }
   .license-body { padding: 0 14px 12px; margin-top: -22px; }
@@ -730,13 +742,16 @@ footer {
   .btn-util { font-size: 11px; height: 34px; padding: 0 4px; }
   .group-member-grid { grid-template-columns: 1fr; }
 }
+@media (max-width: 380px) {
+  .hero h1 { font-size: 23px; }
+}
 </style>
 </head>
 <body>
 
 <header>
   <div class="header-inner">
-    <div class="brand" onclick="switchView('top')">
+    <button type="button" class="brand" onclick="switchView('top')" aria-label="CAR-BTI トップへ">
       <div class="brand-mark" aria-hidden="true">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
           <path d="M2.5 11.5L6.5 4.5H13.5L9.5 11.5H2.5Z" stroke="#38bdf8" stroke-width="1.6" stroke-linejoin="round"/>
@@ -744,14 +759,14 @@ footer {
         </svg>
       </div>
       <span class="brand-title mono">CAR-BTI</span>
-    </div>
+    </button>
     <div class="header-right">
       <nav aria-label="メインナビゲーション">
-        <button class="nav-btn active" data-view="top" onclick="switchView('top')">TOP</button>
-        <button class="nav-btn" data-view="dex" onclick="switchView('dex')"><span class="nav-label-lg">16タイプ図鑑</span><span class="nav-label-sm">図鑑</span></button>
-        <button class="nav-btn" data-view="matrix" onclick="switchView('matrix')"><span class="nav-label-lg">相性・グループ</span><span class="nav-label-sm">相性</span></button>
+        <button type="button" class="nav-btn active" data-view="top" onclick="switchView('top')">TOP</button>
+        <button type="button" class="nav-btn" data-view="dex" onclick="switchView('dex')"><span class="nav-label-lg">16タイプ図鑑</span><span class="nav-label-sm">図鑑</span></button>
+        <button type="button" class="nav-btn" data-view="matrix" onclick="switchView('matrix')"><span class="nav-label-lg">相性・グループ</span><span class="nav-label-sm">相性</span></button>
       </nav>
-      <button class="nav-cta nav-btn" data-view="quiz" onclick="startNewQuiz()">診断する</button>
+      <button type="button" class="nav-cta" onclick="startNewQuiz()">診断する</button>
     </div>
   </div>
 </header>
@@ -763,7 +778,7 @@ footer {
     <div id="resume-banner" style="display:none; margin-bottom:20px; padding:12px 16px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid var(--border);"></div>
     <div class="hero">
       <div class="hero-copy">
-        <div class="hero-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>4グループ色分け · 16タイプ · 本音×リアル28問</div>
+        <div class="hero-eyebrow">全16タイプ · 車種不問 · 28問（約2分）</div>
         <h1>あなたの<span class="nowrap"><span class="accent">車好きタイプ</span>と</span><br><span class="nowrap"><span class="accent">仲間との距離感</span>を</span>診断する。</h1>
         <p class="hero-desc">
           「走り派・鑑賞派・DIY派・純正派」から軽自動車・旧車・EV・ファミリー・これから勢まで対応。28問に答えるだけで、SNSで見た瞬間「あ、この人と気が合いそう！」がわかるライセンスカードを発行します。
@@ -780,11 +795,11 @@ footer {
       </div>
       <div class="hero-stage">
         <div class="hero-media">
-          <img id="hero-img" src="./images/coupe_highway.jpg" alt="CAR-BTI Original Vehicle" />
+          <img id="hero-img" src="./images/coupe_highway.jpg" alt="CAR-BTI 車両イメージ" />
         </div>
         <div class="hero-stage-bar">
           <span id="hero-car-label" class="hero-stage-car">スポーツクーペ / GT</span>
-          <span id="hero-scene-label" class="hero-stage-scene mono">夜のハイウェイ</span>
+          <span id="hero-scene-label" class="hero-stage-scene">夜のハイウェイ</span>
         </div>
       </div>
     </div>
@@ -837,9 +852,9 @@ footer {
 
       <div id="license-card" class="license-frame">
         <div class="license-visual">
-          <img id="res-car-img" src="./images/coupe_highway.jpg" alt="Your CAR-BTI Vehicle" />
+          <img id="res-car-img" src="./images/coupe_highway.jpg" alt="あなたのCAR-BTIライセンス車両" />
           <div class="license-top-bar">
-            <span class="license-badge mono" id="res-cluster-badge">FC｜探求・カスタム系</span>
+            <span class="license-badge" id="res-cluster-badge">FC｜探求・カスタム系</span>
             <span class="license-badge" id="res-bg-badge">夜の都市高速・ハイウェイ</span>
           </div>
         </div>
@@ -856,9 +871,9 @@ footer {
 
           <div class="social-banner">
             <div class="social-banner-badges">
-              <span id="res-comm-pill" class="social-pill" style="background:rgba(167,139,250,0.18); color:#d8b4fe; border:1px solid rgba(167,139,250,0.45);">人見知り・交流希望</span>
-              <span id="res-scope-pill" class="social-pill scope">オールジャンル歓迎</span>
-              <span id="res-real-pill" class="social-pill" style="background:rgba(244,63,94,0.16); color:#fda4af; border:1px solid rgba(244,63,94,0.4);">理想どおり実践中</span>
+              <span id="res-comm-pill" class="social-pill">人見知り・交流希望</span>
+              <span id="res-scope-pill" class="social-pill">オールジャンル歓迎</span>
+              <span id="res-real-pill" class="social-pill">理想どおり実践中</span>
             </div>
             <p id="res-social-guide" class="social-banner-text"></p>
           </div>
@@ -872,7 +887,7 @@ footer {
           <button class="btn btn-primary btn-sm" onclick="shareOnX()">Xで結果をシェア</button>
           <button class="btn btn-invite btn-sm" onclick="openMateCardModal()">相棒＆真逆カード</button>
           <button class="btn btn-secondary btn-sm" onclick="startGroupFromResult()">グループ診断(2〜8人)</button>
-          <button class="btn btn-secondary btn-sm" onclick="exportLicenseCard()">ライセンス画像保存</button>
+          <button type="button" id="res-export-btn" class="btn btn-secondary btn-sm" onclick="exportLicenseCard()">ライセンス画像保存</button>
         </div>
         <div class="res-util-row">
           <button class="btn-util" onclick="copyCompatInviteUrl()">1対1相性</button>
@@ -884,23 +899,23 @@ footer {
 
       <!-- Post-Quiz Optional Customizer -->
       <div id="customizer-wrapper">
-        <div id="result-customizer-toggle" class="customizer-toggle-bar" onclick="toggleResultCustomizer()">
+        <button type="button" id="result-customizer-toggle" class="customizer-toggle-bar" aria-expanded="false" onclick="toggleResultCustomizer()">
           <div>
             <div style="font-size:13px; font-weight:900; color:#7dd3fc;">愛車・HN・背景・タグをカスタム（現在：<span id="customizer-car-summary">既定車両</span>）</div>
             <div style="font-size:11.5px; color:var(--muted);">タップで車種・背景・ニックネーム・タグを設定してSNS名刺を完成（タイプ判定は変わりません）</div>
           </div>
           <span id="customizer-arrow" class="pill" style="font-size:11px;">開く ▼</span>
-        </div>
+        </button>
         <div id="result-customizer" class="customizer-panel">
           <div id="sticky-mini-preview" class="sticky-mini-preview">
             <div class="sticky-mini-left">
-              <img id="sticky-car-img" src="./images/coupe_highway.jpg" alt="Preview" />
+              <img id="sticky-car-img" src="./images/coupe_highway.jpg" alt="カスタムプレビュー車両" />
               <div style="min-width:0;">
                 <div id="sticky-preview-title" style="font-size:12.5px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">FCSR｜スポーツクーペ</div>
                 <div style="font-size:11px; color:var(--muted);">変更は上のライセンスカードへ即反映中</div>
               </div>
             </div>
-            <button class="btn btn-secondary btn-sm" style="padding:6px 10px; font-size:11.5px;" onclick="toggleResultCustomizer(false)">閉じる ▲</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="padding:6px 10px; font-size:11.5px;" onclick="toggleResultCustomizer(false)">閉じる ▲</button>
           </div>
 
           <div class="card step-box">
@@ -908,8 +923,8 @@ footer {
               <span><span class="step-num">名刺</span>ニックネーム（HN）＆愛車名・推し車名（任意）</span>
             </h3>
             <div class="namecard-inputs">
-              <input id="prof-hn-input" type="text" maxlength="18" class="text-input" placeholder="SNSのニックネーム（例：たか＠週末ドライブ）" oninput="profUpdateNamecard()" />
-              <input id="prof-carname-input" type="text" maxlength="24" class="text-input" placeholder="愛車・推し車名（例：愛車の2ドアMTクーペ）" oninput="profUpdateNamecard()" />
+              <input id="prof-hn-input" type="text" maxlength="18" class="text-input" aria-label="SNSのニックネーム" placeholder="SNSのニックネーム（例：たか＠週末ドライブ）" oninput="profUpdateNamecard()" />
+              <input id="prof-carname-input" type="text" maxlength="24" class="text-input" aria-label="愛車・推し車名" placeholder="愛車・推し車名（例：愛車の2ドアMTクーペ）" oninput="profUpdateNamecard()" />
             </div>
             <div style="font-size:11px; color:var(--muted); margin-top:6px;">※端末内と保存画像にのみ表示され、外部URLには送信されません。</div>
           </div>
@@ -950,7 +965,7 @@ footer {
       <!-- あるあるワードクラウド -->
       <div class="card">
         <h3 style="margin:0 0 4px; font-size:17px; font-weight:900;">このタイプのあるある・生態ワード</h3>
-        <p style="margin:0 0 12px; font-size:12.5px; color:var(--muted);">SNSで「わかりすぎる！」と共感されやすい、このタイプ特有のリアルな生態です。</p>
+        <p style="margin:0 0 12px; font-size:12.5px; color:var(--muted);">日常やドライブでつい出てしまう、このタイプならではのこだわりと口癖です。</p>
         <div id="res-wordcloud" class="wordcloud"></div>
       </div>
 
@@ -995,11 +1010,8 @@ footer {
 
       <!-- Bottom Share CTA -->
       <div id="res-bottom-actions" class="action-bar" style="justify-content:center; padding-top:4px;">
-        <button class="btn btn-primary btn-sm" onclick="shareOnX()">Xで結果をシェア</button>
-        <button class="btn btn-invite btn-sm" onclick="openMateCardModal()">相棒＆真逆カード</button>
-        <button class="btn btn-secondary btn-sm" onclick="startGroupFromResult()">グループ診断（2〜8人）</button>
-        <button class="btn btn-secondary btn-sm" onclick="inviteCompatOnLine()">LINEで相性診断に誘う</button>
-        <button class="btn btn-secondary btn-sm" onclick="startNewQuiz()">最初から診断し直す</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="inviteCompatOnLine()">LINEで相性診断に誘う</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="startNewQuiz(true)">最初から診断し直す</button>
       </div>
     </div>
   </section>
@@ -1033,9 +1045,9 @@ footer {
     <div class="card">
       <h3 style="margin:0 0 12px; font-size:16px; font-weight:900;">2つのタイプの相性をチェック</h3>
       <div class="checker-cols">
-        <select id="chk-a"></select>
-        <select id="chk-b"></select>
-        <button class="btn btn-primary btn-sm" onclick="runPairCheck()">相性を見る</button>
+        <select id="chk-a" aria-label="1人目のタイプ"></select>
+        <select id="chk-b" aria-label="2人目のタイプ"></select>
+        <button type="button" class="btn btn-primary btn-sm" onclick="runPairCheck()">相性を見る</button>
       </div>
       <div id="chk-result" style="margin-top:14px;"></div>
     </div>
@@ -1051,28 +1063,6 @@ footer {
   </section>
 </main>
 
-<div class="seo-strip">
-  <div class="seo-strip-box">
-    <span style="font-weight:800;">全16タイプ解説ページ：</span>
-    <a href="./types/FCSR.html" class="seo-type-pill" title="FCSR：「走ってナンボ！」の体感カスタム番長">FCSR</a>
-        <a href="./types/FCSL.html" class="seo-type-pill" title="FCSL：整備手帳を読み漁る快適化マイスター">FCSL</a>
-        <a href="./types/FCIR.html" class="seo-type-pill" title="FCIR：クセ強マシンを愛でる深夜ガレージ職人">FCIR</a>
-        <a href="./types/FCIL.html" class="seo-type-pill" title="FCIL：プラシーボを許さない数値とログの検証鬼">FCIL</a>
-        <a href="./types/FOSR.html" class="seo-type-pill" title="FOSR：水曜から天気を気にする絶景ツーリング隊長">FOSR</a>
-        <a href="./types/FOSL.html" class="seo-type-pill" title="FOSL：みんなに車選びを相談される賢者参謀">FOSL</a>
-        <a href="./types/FOIR.html" class="seo-type-pill" title="FOIR：コンビニ帰りに100km走る移動書斎ドライバー">FOIR</a>
-        <a href="./types/FOIL.html" class="seo-type-pill" title="FOIL：見た目より先に足回りと開発記事を読むソムリエ">FOIL</a>
-        <a href="./types/ACSR.html" class="seo-type-pill" title="ACSR：映える角度を0.5秒で見抜くオーラ番長">ACSR</a>
-        <a href="./types/ACSL.html" class="seo-type-pill" title="ACSL：足し算より引き算！3色ルールの美学プロデューサー">ACSL</a>
-        <a href="./types/ACIR.html" class="seo-type-pill" title="ACIR：「それ何の車？」が最高の褒め言葉な個性派表現者">ACIR</a>
-        <a href="./types/ACIL.html" class="seo-type-pill" title="ACIL：外見純正風・中身は別世界の静寂ディテール職人">ACIL</a>
-        <a href="./types/AOSR.html" class="seo-type-pill" title="AOSR：愛車に名前をつけがちな「日常が映画」系ラバー">AOSR</a>
-        <a href="./types/AOSL.html" class="seo-type-pill" title="AOSL：街の車の年式と限定車を即答する歩く自動車図鑑">AOSL</a>
-        <a href="./types/AOIR.html" class="seo-type-pill" title="AOIR：駐車後に必ず3秒振り返る撥水＆艶フェチ">AOIR</a>
-        <a href="./types/AOIL.html" class="seo-type-pill" title="AOIL：「フルノーマル・記録簿あり」しか勝たん名車保護官">AOIL</a>
-  </div>
-</div>
-
 <footer>
   <div class="footer-inner">
     <div class="footer-top">
@@ -1080,8 +1070,27 @@ footer {
       <div class="footer-links">
         <a class="footer-link" href="./privacy.html">プライバシーポリシー</a>
         <a class="footer-link" href="./terms.html">利用規約・免責事項</a>
-        <button class="footer-link" onclick="openLegalModal('contact')">運営・法人提携窓口</button>
+        <button type="button" class="footer-link" onclick="openLegalModal('contact')">運営・法人提携窓口</button>
       </div>
+    </div>
+    <div class="footer-types">
+      <span>16タイプ解説：</span>
+      <a href="./types/FCSR.html" class="footer-type-link" title="FCSR：「走ってナンボ！」の体感カスタム番長">FCSR</a>
+      <a href="./types/FCSL.html" class="footer-type-link" title="FCSL：整備手帳を読み漁る快適化マイスター">FCSL</a>
+      <a href="./types/FCIR.html" class="footer-type-link" title="FCIR：クセ強マシンを愛でる深夜ガレージ職人">FCIR</a>
+      <a href="./types/FCIL.html" class="footer-type-link" title="FCIL：プラシーボを許さない数値とログの検証鬼">FCIL</a>
+      <a href="./types/FOSR.html" class="footer-type-link" title="FOSR：水曜から天気を気にする絶景ツーリング隊長">FOSR</a>
+      <a href="./types/FOSL.html" class="footer-type-link" title="FOSL：みんなに車選びを相談される賢者参謀">FOSL</a>
+      <a href="./types/FOIR.html" class="footer-type-link" title="FOIR：コンビニ帰りに100km走る移動書斎ドライバー">FOIR</a>
+      <a href="./types/FOIL.html" class="footer-type-link" title="FOIL：見た目より先に足回りと開発記事を読むソムリエ">FOIL</a>
+      <a href="./types/ACSR.html" class="footer-type-link" title="ACSR：映える角度を0.5秒で見抜くオーラ番長">ACSR</a>
+      <a href="./types/ACSL.html" class="footer-type-link" title="ACSL：足し算より引き算！3色ルールの美学プロデューサー">ACSL</a>
+      <a href="./types/ACIR.html" class="footer-type-link" title="ACIR：「それ何の車？」が最高の褒め言葉な個性派表現者">ACIR</a>
+      <a href="./types/ACIL.html" class="footer-type-link" title="ACIL：外見純正風・中身は別世界の静寂ディテール職人">ACIL</a>
+      <a href="./types/AOSR.html" class="footer-type-link" title="AOSR：愛車に名前をつけがちな「日常が映画」系ラバー">AOSR</a>
+      <a href="./types/AOSL.html" class="footer-type-link" title="AOSL：街の車の年式と限定車を即答する歩く自動車図鑑">AOSL</a>
+      <a href="./types/AOIR.html" class="footer-type-link" title="AOIR：駐車後に必ず3秒振り返る撥水＆艶フェチ">AOIR</a>
+      <a href="./types/AOIL.html" class="footer-type-link" title="AOIL：「フルノーマル・記録簿あり」しか勝たん名車保護官">AOIL</a>
     </div>
     <div style="font-size:11.5px; line-height:1.6;">
       ※本サイトは個人の車趣味の傾向や交流スタイルを楽しむ非公式の娯楽診断コンテンツです。医学的・心理学的評価を行うものではなく、実在の自動車メーカー・各種団体・第三者の登録商標とは一切関係ありません。
@@ -1089,9 +1098,9 @@ footer {
   </div>
 </footer>
 
-<div id="modal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+<div id="modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="詳細ダイアログ" onclick="if(event.target===this) closeModal()">
   <div class="modal-box">
-    <button class="modal-close" onclick="closeModal()" aria-label="閉じる">×</button>
+    <button type="button" class="modal-close" onclick="closeModal()" aria-label="閉じる">×</button>
     <div id="modal-content"></div>
   </div>
 </div>
@@ -2913,6 +2922,8 @@ function escapeHtml(str) {
 
 const STORAGE_KEY = 'carbti_v5_history';
 const GROUP_STORAGE_KEY = 'carbti_v5_groups';
+const DRAFT_STORAGE_KEY = 'carbti_v5_quiz_draft';
+let lastFocusedEl = null;
 const GROUP_ROLES = {
   FCSR: { role: '先導＆走り隊長', desc: '先頭でテンポを作り、走りの楽しさで空気を引っ張る存在' },
   FCSL: { role: '整備＆快適化顧問', desc: 'トラブル予防や段取り・快適装備の知恵で全員を支える柱' },
@@ -3010,18 +3021,77 @@ function fallbackCopy(text, okMsg) {
     document.body.removeChild(ta);
     if (ok) { showToast(okMsg); return; }
   } catch (e) {}
-  window.prompt('下の内容をコピーしてください', text);
+  openModal(`
+    <h3 style="margin:0 0 8px; font-size:17px; font-weight:900;">テキストをコピー</h3>
+    <p style="margin:0 0 10px; font-size:12.5px; color:var(--muted);">自動コピーに対応していない環境のため、下の欄から選択してコピーしてください。</p>
+    <textarea id="manual-copy-ta" readonly rows="4" class="text-input" aria-label="コピー用テキスト" style="margin-bottom:10px;">${escapeHtml(text)}</textarea>
+    <div class="action-bar">
+      <button type="button" class="btn btn-primary btn-sm" onclick="const ta=document.getElementById('manual-copy-ta');if(ta){ta.focus();ta.select();}">全選択する</button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">閉じる</button>
+    </div>
+  `);
 }
 
-function switchView(v) {
+function loadQuizDraft() {
+  try {
+    const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+    if (!raw) return null;
+    const d = JSON.parse(raw);
+    if (!d || !Array.isArray(d.answers) || d.answers.length !== QUESTIONS.length) return null;
+    const answered = d.answers.filter(a => a !== null).length;
+    if (answered <= 0 || answered >= QUESTIONS.length) return null;
+    return d;
+  } catch (e) { return null; }
+}
+function saveQuizDraft() {
+  try {
+    const answered = state.answers.filter(a => a !== null).length;
+    if (answered <= 0) { localStorage.removeItem(DRAFT_STORAGE_KEY); return; }
+    localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({
+      qIndex: state.qIndex,
+      answers: state.answers,
+      inviteFrom: state.inviteFrom || '',
+      pendingGroupPayload: state.pendingGroupPayload || '',
+      updatedAt: Date.now()
+    }));
+  } catch (e) {}
+}
+function clearQuizDraft() {
+  try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (e) {}
+}
+function resumeQuizDraft() {
+  const d = loadQuizDraft();
+  if (!d) { startNewQuiz(true); return; }
+  state.answers = d.answers.slice();
+  const firstEmpty = state.answers.findIndex(a => a === null);
+  state.qIndex = Number.isInteger(d.qIndex) && d.qIndex >= 0 && d.qIndex < QUESTIONS.length
+    ? d.qIndex
+    : (firstEmpty >= 0 ? firstEmpty : 0);
+  state.answering = false;
+  state.viewingShared = false;
+  if (d.inviteFrom && hasOwn(TYPES, d.inviteFrom)) state.inviteFrom = d.inviteFrom;
+  if (d.pendingGroupPayload) state.pendingGroupPayload = d.pendingGroupPayload;
+  switchView('quiz');
+  renderQuestion();
+}
+
+function switchView(v, opts) {
   state.view = v;
   document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
   const target = document.getElementById('view-' + v);
   if (target) target.classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(b => {
-    const match = b.dataset.view === v || (b.dataset.view === 'quiz' && v === 'result') || (b.dataset.view === 'matrix' && v === 'group');
+    const match = b.dataset.view === v || (b.dataset.view === 'matrix' && v === 'group');
     b.classList.toggle('active', match);
   });
+  if (!opts || !opts.skipHistory) {
+    if (v === 'top' || v === 'dex' || v === 'matrix' || v === 'quiz') {
+      const targetHash = '#' + v;
+      if (location.hash !== targetHash) {
+        try { history.pushState(null, '', location.pathname + location.search + targetHash); } catch (e) {}
+      }
+    }
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (v === 'top') { renderInviteBanner(); renderResumeBanner(); }
   if (v === 'result') renderResult();
@@ -3047,20 +3117,41 @@ function renderTop() {
 function renderResumeBanner() {
   const el = document.getElementById('resume-banner');
   if (!el) return;
+  const draft = loadQuizDraft();
   const h = loadHistory();
-  if (!h.lastResult || !hasOwn(TYPES, h.lastResult.type)) { el.style.display = 'none'; return; }
-  const t = TYPES[h.lastResult.type], cl = CLUSTERS[t.cluster];
-  el.style.display = 'block';
-  el.innerHTML = `
-    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-      <div style="font-size:13px;">
-        <span style="color:var(--muted);">前回の自分の診断：</span>
-        <strong class="mono" style="color:${cl.color};">${t.code}</strong>
-        <strong>${escapeHtml(t.name)}</strong>
+  const hasLast = Boolean(h.lastResult && hasOwn(TYPES, h.lastResult.type));
+  if (!draft && !hasLast) { el.style.display = 'none'; return; }
+  const blocks = [];
+  if (draft) {
+    const answered = draft.answers.filter(a => a !== null).length;
+    blocks.push(`
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <div style="font-size:13px;">
+          <span style="color:#7dd3fc; font-weight:700;">途中の診断データ（${answered} / ${QUESTIONS.length}問）</span>
+          <span style="color:var(--muted);">が残っています</span>
+        </div>
+        <div class="action-bar">
+          <button type="button" class="btn btn-primary btn-sm" onclick="resumeQuizDraft()">続きから再開する</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="clearQuizDraft(); renderResumeBanner();">破棄</button>
+        </div>
       </div>
-      <button class="btn btn-secondary btn-sm" onclick="restoreLastResult()">自分の結果カードを見る</button>
-    </div>
-  `;
+    `);
+  }
+  if (hasLast) {
+    const t = TYPES[h.lastResult.type], cl = CLUSTERS[t.cluster];
+    blocks.push(`
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;${draft ? ' padding-top:10px; border-top:1px solid var(--border);' : ''}">
+        <div style="font-size:13px;">
+          <span style="color:var(--muted);">前回の自分の診断：</span>
+          <strong class="mono" style="color:${cl.color};">${t.code}</strong>
+          <strong>${escapeHtml(t.name)}</strong>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="restoreLastResult()">自分の結果カードを見る</button>
+      </div>
+    `);
+  }
+  el.style.display = 'block';
+  el.innerHTML = `<div style="display:grid; gap:10px;">${blocks.join('')}</div>`;
 }
 function hydrateFromSaved(r) {
   state.viewingShared = false;
@@ -3111,10 +3202,10 @@ function renderTopScenes() {
 }
 function renderTopShowcase() {
   document.getElementById('top-showcase').innerHTML = CARS.map(c => `
-    <div class="car-mini ${c.id === state.heroCarId ? 'active' : ''}" onclick="setHeroCar('${c.id}')">
+    <button type="button" class="car-mini ${c.id === state.heroCarId ? 'active' : ''}" onclick="setHeroCar('${c.id}')">
       <img src="${imgPath(c.id, state.heroBgId)}" alt="${escapeHtml(c.name)}" loading="lazy" />
       <div class="car-mini-info"><div class="car-mini-name">${escapeHtml(c.short)}</div><div class="car-mini-sub">${escapeHtml(c.sub)}</div></div>
-    </div>
+    </button>
   `).join('');
 }
 function updateHeroVisual() {
@@ -3133,7 +3224,23 @@ function trackEvent(name, params) {
   }
 }
 
-function startNewQuiz() {
+function startNewQuiz(forceFresh) {
+  if (!forceFresh) {
+    const draft = loadQuizDraft();
+    if (draft) {
+      const answered = draft.answers.filter(a => a !== null).length;
+      openModal(`
+        <h3 style="margin:0 0 8px; font-size:18px; font-weight:900;">回答途中のデータがあります</h3>
+        <p style="margin:0 0 14px; font-size:13.5px; color:var(--text-2); line-height:1.65;">現在 <strong>${answered} / ${QUESTIONS.length}問</strong> まで回答済みです。続きから再開しますか？</p>
+        <div class="action-bar">
+          <button type="button" class="btn btn-primary btn-sm" onclick="closeModal(); resumeQuizDraft();">続きから再開する</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal(); startNewQuiz(true);">最初からやり直す</button>
+        </div>
+      `);
+      return;
+    }
+  }
+  clearQuizDraft();
   state.qIndex = 0;
   state.answers = Array(QUESTIONS.length).fill(null);
   state.answering = false;
@@ -3167,8 +3274,10 @@ function toggleResultCustomizer(forceOpen) {
   if (state.viewingShared) return;
   state.customizerOpen = typeof forceOpen === 'boolean' ? forceOpen : !state.customizerOpen;
   const panel = document.getElementById('result-customizer');
+  const toggleBtn = document.getElementById('result-customizer-toggle');
   const arrow = document.getElementById('customizer-arrow');
   if (panel) panel.classList.toggle('open', state.customizerOpen);
+  if (toggleBtn) toggleBtn.setAttribute('aria-expanded', state.customizerOpen ? 'true' : 'false');
   if (arrow) arrow.textContent = state.customizerOpen ? '閉じる ▲' : '開く ▼';
   if (state.customizerOpen) renderProfileSetup();
 }
@@ -3240,11 +3349,28 @@ function profUpdateNamecard() {
   const cnEl = document.getElementById('prof-carname-input');
   state.customNickname = (hnEl ? hnEl.value : '').trim().slice(0, 18);
   state.customCarName = (cnEl ? cnEl.value : '').trim().slice(0, 24);
-  renderResult();
-  saveCurrentResultToStorage();
+  const t = TYPES[state.resultCode] || TYPES.FCSR;
+  const isAll = state.selectedCar === 'all';
+  const curCar = CARS.find(c => c.id === state.visualCar) || CARS.find(c => c.id === t.car) || CARS[0];
+  const hnBadge = document.getElementById('res-hn-badge');
+  if (hnBadge) {
+    if (!state.viewingShared && state.customNickname) {
+      hnBadge.style.display = 'inline-block';
+      hnBadge.textContent = `@${state.customNickname}`;
+    } else {
+      hnBadge.style.display = 'none';
+    }
+  }
+  const carSummary = (!state.viewingShared && state.customCarName)
+    ? state.customCarName
+    : (isAll ? `車種不問（表示：${curCar.short}）` : (state.selectedCars.length > 1 ? state.selectedCars.map(id => (CARS.find(c => c.id === id) || {}).short).filter(Boolean).join(' / ') : curCar.name));
+  const resCarEl = document.getElementById('res-car-name');
+  if (resCarEl) resCarEl.textContent = carSummary;
+  const customSumEl = document.getElementById('customizer-car-summary');
+  if (customSumEl) customSumEl.textContent = (!state.viewingShared && state.customCarName) ? state.customCarName : (isAll ? `${curCar.short}（既定）` : carSummary);
   const stTit = document.getElementById('sticky-preview-title');
-  const curCar = CARS.find(c => c.id === state.visualCar) || CARS[0];
   if (stTit) stTit.textContent = `${state.resultCode}｜${state.customCarName || curCar.short}${state.customNickname ? '（' + state.customNickname + '）' : ''}`;
+  saveCurrentResultToStorage();
 }
 function profSelectCar(id) {
   state.userPickedCar = true;
@@ -3369,6 +3495,7 @@ function answerQuestion(val, btn) {
   if (state.answering) return;
   state.answering = true;
   state.answers[state.qIndex] = val;
+  saveQuizDraft();
   if (btn) {
     btn.parentElement.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
     btn.classList.add('selected');
@@ -3379,11 +3506,11 @@ function answerQuestion(val, btn) {
   }
   setTimeout(() => {
     state.answering = false;
-    if (state.qIndex < QUESTIONS.length - 1) { state.qIndex++; renderQuestion(); }
-    else { computeResult(); saveCurrentResultToStorage(); switchView('result'); }
+    if (state.qIndex < QUESTIONS.length - 1) { state.qIndex++; saveQuizDraft(); renderQuestion(); }
+    else { clearQuizDraft(); computeResult(); saveCurrentResultToStorage(); switchView('result'); }
   }, 140);
 }
-function prevQuestion() { if (state.qIndex > 0 && !state.answering) { state.qIndex--; renderQuestion(); } }
+function prevQuestion() { if (state.qIndex > 0 && !state.answering) { state.qIndex--; saveQuizDraft(); renderQuestion(); } }
 
 function computeResult() {
   const pos = { FA: [], CO: [], SI: [], RL: [] };
@@ -3485,23 +3612,24 @@ function compatScore(a, b) {
 }
 function compatInfo(a, b, comm) {
   const score = compatScore(a, b);
-  const commTip = comm === 'true_solo' ? 'マイペースに並走やSNS共感から始めると◎'
-    : (comm === 'shy_want' ? 'まずSNSで一言褒め合うと一気に打ち解けやすい相性！'
-    : (comm === 'listener' ? '少人数カフェや1対1の愛車談義が相性抜群！'
-    : '初対面ドライブやオフ会に誘っても自然に弾む組み合わせ！'));
+  const commTip = !comm ? ''
+    : (comm === 'true_solo' ? ' マイペースに並走やSNS共感から始めると◎'
+    : (comm === 'shy_want' ? ' まずSNSで一言褒め合うと一気に打ち解けやすい相性！'
+    : (comm === 'listener' ? ' 少人数カフェや1対1の愛車談義が相性抜群！'
+    : ' 初対面ドライブやオフ会に誘っても自然に弾む組み合わせ！')));
   if (score >= 95 && a !== b) {
-    return { score, label: '最高の相棒級', text: `愛し方も距離感もピタリと一致しつつ、感性と理論で死角を補い合える最強バディ！ ${commTip}` };
+    return { score, label: '最高の相棒級', text: `愛し方も距離感もピタリと一致しつつ、感性と理論で死角を補い合える最強バディ！${commTip}` };
   }
   if (a === b) {
-    return { score, label: 'ソウルメイト', text: `価値観も距離感も完全一致のソウルメイト！説明不要で同じ話題を語り明かせます。 ${commTip}` };
+    return { score, label: 'ソウルメイト', text: `価値観も距離感も完全一致のソウルメイト！説明不要で同じ話題を語り明かせます。${commTip}` };
   }
   if (score >= 75) {
-    return { score, label: '好相性', text: `コア価値観や空気感が近く、ツーリングや雑談が自然に弾む好バランスペア！ ${commTip}` };
+    return { score, label: '好相性', text: `コア価値観や空気感が近く、ツーリングや雑談が自然に弾む好バランスペア！${commTip}` };
   }
   if (score >= 60) {
-    return { score, label: '刺激的ライバル', text: `重視する視点や判断軸が違うぶん「そんな見方が！」と新鮮な発見が生まれる関係。 ${commTip}` };
+    return { score, label: '刺激的ライバル', text: `重視する視点や判断軸が違うぶん「そんな見方が！」と新鮮な発見が生まれる関係。${commTip}` };
   }
-  return { score, label: '異文化交流ペア', text: `車に求める価値観が真逆のペア。お互いのスタイルを尊重しつつ適度な距離で楽しむと◎ ${commTip}` };
+  return { score, label: '異文化交流ペア', text: `車に求める価値観が真逆のペア。お互いのスタイルを尊重しつつ適度な距離で楽しむと◎${commTip}` };
 }
 function getCompat(code) {
   const flip = (c, i) => {
@@ -3511,10 +3639,12 @@ function getCompat(code) {
   const best = flip(code, 3);
   const rival = flip(flip(code, 0), 3);
   const enemy = flip(flip(flip(flip(code, 0), 1), 2), 3);
+  const rlPair = code[3] === 'R' ? '直感（R）と理論（L）' : '理論（L）と直感（R）';
+  const faFocus = code[0] === 'F' ? '走りや機能（F）と造形美（A）' : '世界観や造形（A）と走りや実用（F）';
   return {
-    best, bestReason: `相性度${compatScore(code, best)}%。価値観と距離感が一致し、感性×論理で補い合える最高の相棒。`,
-    rival, rivalReason: `相性度${compatScore(code, rival)}%。楽しむ場の温度感は近く、見る視点の違いが刺激になる好敵手。`,
-    enemy, enemyReason: `相性度${compatScore(code, enemy)}%。価値観が真逆の異文化ペア。違いを面白がり尊重する距離感が鍵。`
+    best, bestReason: `相性度${compatScore(code, best)}%。価値観と距離感が一致し、${rlPair}で死角を補い合える最高の相棒。`,
+    rival, rivalReason: `相性度${compatScore(code, rival)}%。楽しみ方の温度感は近く、${faFocus}という視点の違いが刺激になる好敵手。`,
+    enemy, enemyReason: `相性度${compatScore(code, enemy)}%。4軸すべてが真逆の異文化ペア。違いを面白がり尊重する距離感が鍵。`
   };
 }
 
@@ -3631,8 +3761,8 @@ function renderResult() {
     const strength = Math.abs(p - 50);
     const strengthLabel = strength <= 5 ? '<span style="color:var(--muted); font-weight:700;">（ほぼ中間・バランス型）</span>' : strength >= 30 ? '<span style="font-weight:700;">（かなりハッキリ）</span>' : '';
     const fillStyle = isL
-      ? `width:${p}%; background:${a.color};`
-      : `margin-left:${p}%; width:${100 - p}%; background:${a.color};`;
+      ? `margin-left:${100 - p}%; width:${p - 50}%; background:${a.color};`
+      : `margin-left:50%; width:${50 - p}%; background:${a.color};`;
     return `
       <div class="legend-row">
         <div class="legend-head">
@@ -3644,7 +3774,7 @@ function renderResult() {
             <div class="legend-letter mono" style="background:${a.color}">${a.l.code}</div>
             <div><strong>${a.l.name}</strong><span>${a.l.desc}</span></div>
           </div>
-          <div style="text-align:center; color:var(--muted); font-weight:900;">⇔</div>
+          <div class="legend-vs" aria-hidden="true">⇔</div>
           <div class="legend-pole ${!isL ? 'active' : ''}" style="--pole-color:${a.color}">
             <div class="legend-letter mono" style="background:${a.color}">${a.r.code}</div>
             <div><strong>${a.r.name}</strong><span>${a.r.desc}</span></div>
@@ -3669,12 +3799,12 @@ function renderResult() {
     { label:'刺激的ライバル', color:'var(--amber)', code:comp.rival, reason:comp.rivalReason },
     { label:'異文化ペア', color:'var(--crimson)', code:comp.enemy, reason:comp.enemyReason }
   ].map(item => `
-    <div class="compat-mini" onclick="openTypeModal('${item.code}')">
+    <button type="button" class="compat-mini" onclick="openTypeModal('${item.code}')">
       <span class="label" style="color:${item.color}">${item.label}</span>
       <span class="code mono">${item.code}</span>
       <span class="name">${escapeHtml(TYPES[item.code].name)}</span>
       <span class="reason">${escapeHtml(item.reason)}</span>
-    </div>
+    </button>
   `).join('');
 
   const mateStrip = document.getElementById('res-mate-cta-strip');
@@ -3732,52 +3862,18 @@ function clearCompatHistory() {
   renderCompatCollection();
 }
 
-function openCommercialIntentModal(offerId, title, desc) {
-  const t = TYPES[state.resultCode] || TYPES.FCSR;
-  const h = loadHistory();
-  const prevIntents = h.intents || [];
-  const alreadyVoted = prevIntents.includes(offerId);
-  if (!alreadyVoted) {
-    trackEvent('commercial_intent', { type: t.code, real: state.realityMode, offer: offerId });
-    h.intents = Array.from(new Set([...prevIntents, offerId]));
-    saveHistory(h);
-    renderCarlifeNextCard(t, CLUSTERS[t.cluster]);
-  }
-  openModal(`
-    <span class="pill" style="margin-bottom:10px;">先行リクエスト・需要アンケート</span>
-    <h3 style="margin:0 0 8px; font-size:19px; font-weight:900;">${escapeHtml(title)}</h3>
-    <p style="margin:0 0 14px; font-size:13.5px; color:#cbd5e1; line-height:1.7;">${escapeHtml(desc)}</p>
-    <div style="padding:12px 14px; border-radius:12px; background:rgba(52,211,153,0.12); border:1px solid rgba(52,211,153,0.4); font-size:13px; color:#6ee7b7; margin-bottom:14px;">
-      ✓ ${alreadyVoted ? 'すでに投票済みです（ご協力ありがとうございます！）' : 'リクエストを記録しました！「欲しい」の声が多い企画から優先して公開準備を進めます。'}
-    </div>
-    <button class="btn btn-primary btn-sm" onclick="closeModal()">閉じる</button>
-  `);
-}
-
 function renderCarlifeNextCard(t, cl) {
   const el = document.getElementById('carlife-next-card');
   if (!el) return;
   const comp = getCompat(t.code);
-  const h = loadHistory();
-  const voted = new Set(h.intents || []);
-  const realLabel = state.realityMode === 'aspiring' ? 'これから車選び勢' : (state.realityMode === 'wanna_custom' ? '控えめ・構想勢' : '実践中オーナー');
-  const offers = [
-    { id:'car_match', label:`${t.code}×${realLabel}向け・愛車＆中古車選びガイド`, desc:`あなたのタイプ（${t.code}）とリアル状況にフィットする車両傾向・チェックポイントをまとめた特設企画を準備中です。` },
-    { id:'namecard_print', label:'オフ会用リアル名刺＆愛車ステッカー制作', desc:'CAR-BTIのライセンスカードをオフ会で配れる名刺・防水ステッカーとして印刷できる連携サービスを計画中です。' },
-    { id:'gear_curation', label:`${cl.name}厳選・洗車＆電装ガジェット特集`, desc:`${cl.name}の車好きから要望の多いメンテナンス道具・洗車ケミカル・車内ガジェット特集を準備中です。` }
-  ];
   el.innerHTML = `
     <h3 style="margin:0 0 6px; font-size:16.5px; font-weight:900;">このタイプ（${t.code}）の次の楽しみ方</h3>
-    <p style="margin:0 0 12px; font-size:13.5px; color:#cbd5e1; line-height:1.7;">${escapeHtml(t.nextTip || t.meetup)}</p>
-    <div class="action-bar" style="margin-bottom:12px;">
-      <button class="btn btn-secondary btn-sm" onclick="trackEvent('interest_click',{type:'${t.code}',intent:'view_best_compat'}); openTypeModal('${comp.best}');">相棒候補（${comp.best}）を見る</button>
-      <button class="btn btn-secondary btn-sm" onclick="trackEvent('interest_click',{type:'${t.code}',intent:'explore_dex'}); switchView('dex');">全16タイプ図鑑で比べる</button>
-    </div>
-    <div style="padding-top:10px; border-top:1px solid rgba(148,163,184,0.2);">
-      <div style="font-size:11.5px; font-weight:800; color:var(--muted); margin-bottom:8px;">先行企画リクエスト（気になるものがあれば1タップで応援）</div>
-      <div class="action-bar">
-        ${offers.map(o => `<button class="btn btn-secondary btn-sm ${voted.has(o.id) ? 'btn-voted' : ''}" onclick="openCommercialIntentModal('${o.id}','${escapeHtml(o.label)}','${escapeHtml(o.desc)}')">${voted.has(o.id) ? '✓ 投票済み：' : ''}${escapeHtml(o.label)}</button>`).join('')}
-      </div>
+    <p style="margin:0 0 12px; font-size:13.5px; color:var(--text-2); line-height:1.7;">${escapeHtml(t.nextTip || t.meetup)}</p>
+    <div class="action-bar">
+      <a class="btn btn-secondary btn-sm" href="./types/${t.code}.html">${t.code}の詳細解説ページを見る</a>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="trackEvent('interest_click',{type:'${t.code}',intent:'view_best_compat'}); openTypeModal('${comp.best}');">相棒候補（${comp.best}）を見る</button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="trackEvent('interest_click',{type:'${t.code}',intent:'explore_dex'}); switchView('dex');">全16タイプ図鑑で比べる</button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="startGroupFromResult()">仲間とグループ診断する</button>
     </div>
   `;
 }
@@ -3794,7 +3890,12 @@ function fillTextFit(ctx, text, x, y, maxW, fontFamily, startPx, minPx, weight) 
 }
 
 async function exportLicenseCard() {
-  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+  const exportBtn = document.getElementById('res-export-btn');
+  if (exportBtn && exportBtn.disabled) return;
+  const origText = exportBtn ? exportBtn.textContent : '';
+  if (exportBtn) { exportBtn.disabled = true; exportBtn.textContent = '生成中…'; }
+  const restoreBtn = () => { if (exportBtn) { exportBtn.disabled = false; exportBtn.textContent = origText; } };
+  await waitForFonts();
   const t = TYPES[state.resultCode] || TYPES.FCSR, cl = CLUSTERS[t.cluster], isAll = state.selectedCar === 'all';
   const car = CARS.find(c => c.id === state.visualCar) || CARS.find(c => c.id === t.car) || CARS[0];
   const bg = BACKGROUNDS.find(b => b.id === state.selectedBg) || BACKGROUNDS[0];
@@ -3805,11 +3906,11 @@ async function exportLicenseCard() {
   const canvas = document.createElement('canvas'); canvas.width = 1200; canvas.height = 1000;
   const ctx = canvas.getContext('2d');
   const grad = ctx.createLinearGradient(0, 0, 1200, 1000);
-  grad.addColorStop(0, '#070b15'); grad.addColorStop(1, '#10182d');
+  grad.addColorStop(0, '#09090b'); grad.addColorStop(1, '#111116');
   ctx.fillStyle = grad; ctx.fillRect(0, 0, 1200, 1000);
 
   const img = new Image(); img.crossOrigin = 'anonymous';
-  img.onerror = () => showToast('車両画像の読み込みに失敗しました。少し待ってから再度お試しください');
+  img.onerror = () => { restoreBtn(); showToast('車両画像の読み込みに失敗しました。少し待ってから再度お試しください'); };
   img.onload = () => {
     const targetW = 1200, targetH = 510, scale = Math.max(targetW / img.width, targetH / img.height);
     const dw = img.width * scale, dh = img.height * scale, dx = (targetW - dw) / 2, dy = (targetH - dh) / 2;
@@ -3898,7 +3999,7 @@ async function exportLicenseCard() {
       tx += w + 10;
     }
 
-    ctx.fillStyle = '#64748b'; ctx.font = 'bold 18px "Rajdhani", "Noto Sans JP", sans-serif';
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 18px "Rajdhani", "Noto Sans JP", sans-serif';
     ctx.fillText('CAR-BTI｜車好き16タイプ診断  https://car-bti.epcj.info', 44, 964);
     const comp = getCompat(t.code);
     ctx.save();
@@ -3911,9 +4012,11 @@ async function exportLicenseCard() {
       const dataUrl = canvas.toDataURL('image/png');
       const a = document.createElement('a'); a.href = dataUrl; a.download = `CAR-BTI_${t.code}.png`; a.click();
       trackEvent('save_card', { type: t.code, car: car.id });
-      openModal(`<h3 style="margin:0 0 8px; font-size:17px; font-weight:900;">ライセンスカード完成！</h3><p style="margin:0 0 12px; font-size:12.5px; color:var(--muted);">自動で保存されない場合は、下の画像を長押しして保存してください。</p><img src="${dataUrl}" class="preview-export-img" alt="CAR-BTI License Card" />`);
+      openModal(`<h3 style="margin:0 0 8px; font-size:17px; font-weight:900;">ライセンスカード完成！</h3><p style="margin:0 0 12px; font-size:12.5px; color:var(--muted);">自動で保存されない場合は、下の画像を長押しして保存してください。</p><img src="${dataUrl}" class="preview-export-img" alt="CAR-BTI ライセンスカード" />`);
     } catch (err) {
       showToast('画像の書き出しに失敗しました');
+    } finally {
+      restoreBtn();
     }
   };
   img.src = imgPath(car.id, bg.id);
@@ -4047,25 +4150,25 @@ function renderCompatVsCard() {
 function renderDex() {
   const tabs = [
     { id:'ALL', label:'すべて（16）' },
-    { id:'FC', label:'FC：探求・カスタム系（青）' },
-    { id:'FO', label:'FO：本質・体験派（緑）' },
-    { id:'AC', label:'AC：美学・クリエイター系（紫）' },
-    { id:'AO', label:'AO：純正・審美眼系（黄）' }
+    { id:'FC', label:'FC：探求・カスタム系' },
+    { id:'FO', label:'FO：本質・体験派' },
+    { id:'AC', label:'AC：美学・クリエイター系' },
+    { id:'AO', label:'AO：純正・審美眼系' }
   ];
   document.getElementById('dex-filters').innerHTML = tabs.map(tb =>
-    `<button class="filter-tab ${state.dexFilter === tb.id ? 'active' : ''}" onclick="state.dexFilter='${tb.id}'; renderDex();">${tb.label}</button>`
+    `<button type="button" class="filter-tab ${state.dexFilter === tb.id ? 'active' : ''}" onclick="state.dexFilter='${tb.id}'; renderDex();">${tb.label}</button>`
   ).join('');
   const list = Object.values(TYPES).filter(t => state.dexFilter === 'ALL' || t.cluster === state.dexFilter);
   document.getElementById('dex-grid').innerHTML = list.map(t => {
     const cl = CLUSTERS[t.cluster];
     return `
-      <div class="dex-card" style="--c-accent:${cl.color};" onclick="openTypeModal('${t.code}')">
+      <button type="button" class="dex-card" style="--c-accent:${cl.color};" onclick="openTypeModal('${t.code}')">
         <div class="dex-thumb">
           <img src="${imgPath(t.car, t.bg)}" alt="${escapeHtml(t.name)}" loading="lazy" />
           <span class="dex-code-badge mono" style="color:${cl.color}">${t.code}</span>
         </div>
         <div class="dex-body"><h3>${escapeHtml(t.name)}</h3><p>${escapeHtml(t.catch)}</p></div>
-      </div>
+      </button>
     `;
   }).join('');
 }
@@ -4074,30 +4177,34 @@ function renderMatrix() {
   const list = Object.values(TYPES);
   document.getElementById('matrix-grid').innerHTML = list.map(t => {
     const cl = CLUSTERS[t.cluster];
-    return `<div class="matrix-cell ${t.code === state.matrixSelected ? 'active' : ''}" onclick="state.matrixSelected='${t.code}'; renderMatrix();">
+    return `<button type="button" class="matrix-cell ${t.code === state.matrixSelected ? 'active' : ''}" onclick="state.matrixSelected='${t.code}'; renderMatrix();">
       <span class="code mono" style="color:${cl.color}">${t.code}</span><span class="name">${escapeHtml(t.name)}</span>
-    </div>`;
+    </button>`;
   }).join('');
   const t = TYPES[state.matrixSelected] || TYPES.FCSR, comp = getCompat(t.code);
   document.getElementById('matrix-detail').innerHTML = `
     <h3 style="margin:0 0 10px; font-size:16px; font-weight:900;">${t.code}：${escapeHtml(t.name)} の相性</h3>
     <div class="compat-mini-grid">
-      <div class="compat-mini" onclick="openTypeModal('${comp.best}')"><span class="label" style="color:var(--emerald)">最高の相棒</span><span class="code mono">${comp.best}</span><span class="name">${escapeHtml(TYPES[comp.best].name)}</span><span class="reason">${escapeHtml(comp.bestReason)}</span></div>
-      <div class="compat-mini" onclick="openTypeModal('${comp.rival}')"><span class="label" style="color:var(--amber)">刺激的ライバル</span><span class="code mono">${comp.rival}</span><span class="name">${escapeHtml(TYPES[comp.rival].name)}</span><span class="reason">${escapeHtml(comp.rivalReason)}</span></div>
-      <div class="compat-mini" onclick="openTypeModal('${comp.enemy}')"><span class="label" style="color:var(--crimson)">異文化ペア</span><span class="code mono">${comp.enemy}</span><span class="name">${escapeHtml(TYPES[comp.enemy].name)}</span><span class="reason">${escapeHtml(comp.enemyReason)}</span></div>
+      <button type="button" class="compat-mini" onclick="openTypeModal('${comp.best}')"><span class="label" style="color:var(--emerald)">最高の相棒</span><span class="code mono">${comp.best}</span><span class="name">${escapeHtml(TYPES[comp.best].name)}</span><span class="reason">${escapeHtml(comp.bestReason)}</span></button>
+      <button type="button" class="compat-mini" onclick="openTypeModal('${comp.rival}')"><span class="label" style="color:var(--amber)">刺激的ライバル</span><span class="code mono">${comp.rival}</span><span class="name">${escapeHtml(TYPES[comp.rival].name)}</span><span class="reason">${escapeHtml(comp.rivalReason)}</span></button>
+      <button type="button" class="compat-mini" onclick="openTypeModal('${comp.enemy}')"><span class="label" style="color:var(--crimson)">異文化ペア</span><span class="code mono">${comp.enemy}</span><span class="name">${escapeHtml(TYPES[comp.enemy].name)}</span><span class="reason">${escapeHtml(comp.enemyReason)}</span></button>
     </div>
   `;
   const opts = list.map(x => `<option value="${x.code}">${x.code}：${escapeHtml(x.name)}</option>`).join('');
   if (!document.getElementById('chk-a').innerHTML) {
     document.getElementById('chk-a').innerHTML = opts;
     document.getElementById('chk-b').innerHTML = opts;
+    document.getElementById('chk-a').value = list[0].code;
     document.getElementById('chk-b').value = 'AOSR';
   }
+  runPairCheck();
 }
 function runPairCheck() {
-  const a = document.getElementById('chk-a').value, b = document.getElementById('chk-b').value;
+  const aEl = document.getElementById('chk-a'), bEl = document.getElementById('chk-b');
+  if (!aEl || !bEl) return;
+  const a = aEl.value, b = bEl.value;
   if (!hasOwn(TYPES, a) || !hasOwn(TYPES, b)) return;
-  const info = compatInfo(a, b, state.socialComm);
+  const info = compatInfo(a, b, '');
   document.getElementById('chk-result').innerHTML = `<div style="padding:12px 14px; border-radius:12px; background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.35); font-size:13.5px;"><strong>${a} × ${b}｜相性度 ${info.score}%（${escapeHtml(info.label)}）</strong><br>${escapeHtml(info.text)}</div>`;
 }
 
@@ -4136,8 +4243,27 @@ function openLegalModal(kind) {
     `);
   }
 }
-function openModal(html) { document.getElementById('modal-content').innerHTML = html; document.getElementById('modal').classList.add('open'); }
-function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function openModal(html) {
+  const m = document.getElementById('modal');
+  const content = document.getElementById('modal-content');
+  if (!m || !content) return;
+  if (!m.classList.contains('open')) {
+    lastFocusedEl = document.activeElement;
+  }
+  content.innerHTML = html;
+  m.classList.add('open');
+  const closeBtn = m.querySelector('.modal-close');
+  if (closeBtn && typeof closeBtn.focus === 'function') closeBtn.focus();
+}
+function closeModal() {
+  const m = document.getElementById('modal');
+  if (!m || !m.classList.contains('open')) return;
+  m.classList.remove('open');
+  if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+    try { lastFocusedEl.focus(); } catch (e) {}
+  }
+  lastFocusedEl = null;
+}
 
 /* ===== Shared Canvas & File Helpers ===== */
 async function waitForFonts() {
@@ -4360,7 +4486,7 @@ async function openMateCardModal() {
   openModal(`
     <span class="pill" style="margin-bottom:8px;">相棒＆真逆 実在チェッカー</span>
     <h3 style="margin:0 0 6px; font-size:18px; font-weight:900;">フォロワーさんと答え合わせしよう！</h3>
-    <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">相棒(98%)と真逆(40%)を同時に見せることで、気楽にリプや引用が返りやすい16:9スペックカードです。</p>
+    <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">相性98%の「相棒」と40%の「真逆ペア」を1枚にまとめた16:9スペックカードです。</p>
     <div id="mate-preview-box" style="min-height:140px; display:grid; place-items:center; background:rgba(255,255,255,0.04); border-radius:14px; border:1px solid var(--border); margin-bottom:10px; font-size:13px; color:var(--muted);">画像を生成中…</div>
     <div style="font-size:12px; font-weight:800; color:var(--muted); margin-bottom:6px;">投稿文のトーンを選ぶ（お好みで切替）</div>
     <div id="mate-tone-tabs" class="mate-tone-tabs">
@@ -4368,10 +4494,10 @@ async function openMateCardModal() {
       <button type="button" class="mate-tone-tab ${defTone === 'reverse' ? 'active' : ''}" onclick="setMateTone('reverse')">引用向け（真逆イジり）</button>
       <button type="button" class="mate-tone-tab ${defTone === 'quiet' ? 'active' : ''}" onclick="setMateTone('quiet')">控えめ（こっそり確認）</button>
     </div>
-    <textarea id="mate-post-preview" readonly rows="5" class="text-input" style="font-size:12.5px; line-height:1.55; margin-bottom:12px; resize:none;"></textarea>
+    <textarea id="mate-post-preview" readonly rows="5" class="text-input" aria-label="X投稿用テキストプレビュー" style="font-size:12.5px; line-height:1.55; margin-bottom:12px; resize:none;"></textarea>
 
     <div style="padding:12px; border-radius:14px; background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.32); margin-bottom:10px;">
-      <div style="font-size:12px; font-weight:900; color:#7dd3fc; margin-bottom:8px;">画像で伸ばす派（タイムライン表示に最適・リンクなし本文）</div>
+      <div style="font-size:12px; font-weight:900; color:#7dd3fc; margin-bottom:8px;">画像＋テキストで投稿する</div>
       <div id="mate-lane-a" class="action-bar">
         <button id="mate-save-btn" type="button" class="btn btn-primary btn-sm" onclick="saveMateCardImg()">① 16:9画像を保存</button>
         <button type="button" class="btn btn-secondary btn-sm" onclick="shareMateOnXImg()">② Xを開いて画像を貼る</button>
@@ -4442,8 +4568,10 @@ async function shareMateViaFiles() {
   const f = state.mateCardDataUrl ? dataUrlToFile(state.mateCardDataUrl, `CAR-BTI_MATE_${t.code}.png`) : null;
   if (!f || !navigator.share) return;
   const txt = buildMatePostText(t.code, state.mateTone);
-  copyToClipboard(txt, '投稿文をコピーしました！共有先の本文に貼り付けてください');
   try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).catch(() => {});
+    }
     await navigator.share({ files: [f], text: txt });
     trackEvent('mate_card_export', { type: t.code, mode: 'web_share', tone: state.mateTone });
   } catch (e) {}
@@ -4451,6 +4579,9 @@ async function shareMateViaFiles() {
 function shareMateOnXImg() {
   const t = TYPES[state.resultCode] || TYPES.FCSR;
   const txt = buildMatePostText(t.code, state.mateTone);
+  if (!state.mateImgSaved) {
+    showToast('画像を保存していない場合は、①から保存して投稿画面に添付してください');
+  }
   trackEvent('mate_card_export', { type: t.code, mode: 'share_x_img', tone: state.mateTone });
   window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(txt)}`, '_blank');
 }
@@ -4783,11 +4914,16 @@ function joinGroupCurrentUser() {
   const g = state.currentGroup;
   const h = loadHistory();
   if (!g || !h.lastResult || !hasOwn(TYPES, h.lastResult.type)) return;
+  if (state.groupJustJoined) { showToast('すでに参加済みです'); return; }
   if (g.members.length >= 8) { showToast('このグループはすでに8人満員です'); return; }
   const hnEl = document.getElementById('grp-join-hn');
   const mName = sanitizeGroupText(hnEl ? hnEl.value : '', 8);
   const tc = h.lastResult.type;
   const carId = (h.lastResult.vcar && CARS.some(c => c.id === h.lastResult.vcar)) ? h.lastResult.vcar : TYPES[tc].car;
+  if (mName && g.members.some(m => m.t === tc && m.c === carId && m.n === mName)) {
+    showToast('同じ内容のメンバーがすでに登録されています');
+    return;
+  }
   g.members.push({ t: tc, c: carId, n: mName });
   state.groupJustJoined = true;
   state.groupMergeNotice = '';
@@ -4913,13 +5049,18 @@ function removeGroupMember(idx) {
 async function exportGroupCard() {
   const g = state.currentGroup;
   if (!g || !g.members.length) return;
-  await waitForFonts();
-  const info = analyzeGroup(g.members);
-  const imgs = await Promise.all(g.members.map(m => {
-    const t = TYPES[m.t] || TYPES.FCSR;
-    const carId = CARS.some(c => c.id === m.c) ? m.c : t.car;
-    return loadImageSafe(imgPath(carId, t.bg));
-  }));
+  const exportBtn = document.getElementById('grp-export-btn');
+  if (exportBtn && exportBtn.disabled) return;
+  const origText = exportBtn ? exportBtn.textContent : '';
+  if (exportBtn) { exportBtn.disabled = true; exportBtn.textContent = '生成中…'; }
+  try {
+    await waitForFonts();
+    const info = analyzeGroup(g.members);
+    const imgs = await Promise.all(g.members.map(m => {
+      const t = TYPES[m.t] || TYPES.FCSR;
+      const carId = CARS.some(c => c.id === m.c) ? m.c : t.car;
+      return loadImageSafe(imgPath(carId, t.bg));
+    }));
 
   const W = 1200, H = 675;
   const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
@@ -5062,7 +5203,7 @@ async function exportGroupCard() {
     openModal(`
       <h3 style="margin:0 0 8px; font-size:18px; font-weight:900;">グループ編成カード完成（${n}人）！</h3>
       <p style="margin:0 0 10px; font-size:12.5px; color:var(--muted);">自動で保存されない場合は画像を長押し保存してください。</p>
-      <img src="${dataUrl}" class="preview-export-img" alt="CAR-BTI Group Card" />
+      <img src="${dataUrl}" class="preview-export-img" alt="CAR-BTI グループ編成カード" />
       <div class="action-bar">
         ${canWs ? `<button type="button" id="grp-ws-btn" class="btn btn-primary btn-sm">画像つきで共有</button>` : ''}
         <button type="button" class="btn btn-invite btn-sm" onclick="closeModal(); shareGroupOnX();">編成結果をXで投稿</button>
@@ -5080,6 +5221,9 @@ async function exportGroupCard() {
     }
   } catch (e) {
     showToast('編成画像の書き出しに失敗しました');
+  }
+  } finally {
+    if (exportBtn) { exportBtn.disabled = false; exportBtn.textContent = origText; }
   }
 }
 function buildGroupLineText(g) {
@@ -5148,7 +5292,7 @@ function renderGroupView() {
   `;
 
   if (state.groupUrlFallbackNotice) {
-    html += `<div class="card" style="border-color:rgba(251,191,36,0.5); background:rgba(251,191,36,0.08); font-size:13px; color:#fde68a;">⚠ アプリ内ブラウザの仕様でURLの末尾データが省略されました。下の「枝分かれURLを貼って合体」欄にLINE等の元URLを貼り直すか、履歴から開き直してください。</div>`;
+    html += `<div class="card" style="border-color:rgba(251,191,36,0.5); background:rgba(251,191,36,0.08); font-size:13px; color:#fde68a;">⚠ 共有URLの一部データが読み取れませんでした。元の招待URLをコピーし、下の欄に貼り付けて復元するか履歴から開き直してください。</div>`;
   }
   if (state.groupMergeNotice) {
     html += `<div class="card" style="border-color:rgba(52,211,153,0.55); background:rgba(52,211,153,0.1); font-size:13px; color:#6ee7b7; font-weight:700;">${escapeHtml(state.groupMergeNotice)}</div>`;
@@ -5160,13 +5304,13 @@ function renderGroupView() {
         <h3 style="margin:0 0 8px; font-size:16.5px; font-weight:900;">新しいグループを作成する</h3>
         <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">参加ベース：${hasMine ? `あなたの結果 <strong class="mono" style="color:#38bdf8;">${mineCode}</strong>（${escapeHtml(TYPES[mineCode].name)}）でスタート` : `未診断の場合は仮で <strong class="mono">FCSR</strong> から作成（あとで自分の28問結果や削除もOK）`}</div>
         <div class="namecard-inputs" style="margin-bottom:8px;">
-          <input id="grp-create-name" type="text" maxlength="15" class="text-input" placeholder="グループ名（任意：例 日曜ドライブ組）" />
+          <input id="grp-create-name" type="text" maxlength="15" class="text-input" aria-label="グループ名" placeholder="グループ名（任意：例 日曜ドライブ組）" />
           <div style="display:flex; gap:6px; align-items:center;">
-            <input id="grp-create-hn" type="text" maxlength="8" class="text-input" placeholder="あなたの表示名（空欄ならメンバー1）" />
+            <input id="grp-create-hn" type="text" maxlength="8" class="text-input" aria-label="あなたの表示名" placeholder="あなたの表示名（空欄ならメンバー1）" />
             ${hasSavedHn ? `<button type="button" class="btn btn-secondary btn-sm" style="white-space:nowrap;" onclick="fillSavedHnTo('grp-create-hn')">保存済みあだ名を入れる</button>` : ''}
           </div>
         </div>
-        <div class="privacy-warn">※共有URLに含まれます。本名・ナンバー・連絡先は入力しないでください（空欄のまま匿名OK）</div>
+        <div class="privacy-warn">※表示名・グループ名は共有URLに含まれます。本名・ナンバー・連絡先は入力しないでください（空欄のまま匿名OK）。</div>
         <div class="action-bar" style="margin-top:12px;">
           <button type="button" class="btn btn-primary btn-sm" onclick="createNewGroupFromInput()">この内容でグループを作成してURLを発行</button>
           ${!hasMine ? `<button type="button" class="btn btn-secondary btn-sm" onclick="startNewQuiz()">先に自分で28問診断する</button>` : ''}
@@ -5210,14 +5354,13 @@ function renderGroupView() {
         </div>
       </div>
 
-      ${!isFull ? `
+      ${!isFull && !state.groupJustJoined ? `
       <div class="card" style="background:rgba(56,189,248,0.05); border-color:rgba(56,189,248,0.38);">
         <h3 style="margin:0 0 8px; font-size:15.5px; font-weight:900;">このグループに参加する（あと${8 - n}人まで）</h3>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:6px;">
-          <input id="grp-join-hn" type="text" maxlength="8" class="text-input" style="flex:1 1 180px;" placeholder="あだ名（空欄なら「メンバー${n + 1}」で匿名参加）" />
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+          <input id="grp-join-hn" type="text" maxlength="8" class="text-input" aria-label="グループ内の表示名" style="flex:1 1 180px;" placeholder="あだ名（空欄なら「メンバー${n + 1}」で匿名参加）" />
           ${hasSavedHn ? `<button type="button" class="btn btn-secondary btn-sm" onclick="fillSavedHnTo('grp-join-hn')">保存済みあだ名を入れる</button>` : ''}
         </div>
-        <div class="privacy-warn" style="margin-bottom:10px;">※共有URLに含まれます。本名・ナンバー・連絡先は入力しないでください（空欄のまま匿名OK）</div>
         <div class="action-bar">
           ${hasMine ? `<button type="button" class="btn btn-primary btn-sm" onclick="joinGroupCurrentUser()">前回の結果（${mineCode}）で1タップ合流</button>` : ''}
           <button type="button" class="btn ${hasMine ? 'btn-secondary' : 'btn-primary'} btn-sm" onclick="startQuizForGroup()">28問診断して合流する（約2分）</button>
@@ -5227,7 +5370,7 @@ function renderGroupView() {
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
           <h3 style="margin:0; font-size:16px; font-weight:900;">メンバー顔ぶれ＆チーム内の役割（${n}人）</h3>
-          <span style="font-size:11px; color:var(--muted);">※表示名は参加者による任意入力です</span>
+          <span style="font-size:11.5px; color:var(--muted);">※表示名は共有URLに含まれます。本名・ナンバー・連絡先は入れないでください。</span>
         </div>
         <div class="group-member-grid">
           ${g.members.map((m, i) => {
@@ -5237,7 +5380,7 @@ function renderGroupView() {
             const cObj = CARS.find(c => c.id === m.c) || CARS[0];
             return `
               <div class="group-member-card" style="--gm-accent:${cl.color};">
-                <button type="button" class="group-remove-btn" title="このメンバーを外す" onclick="removeGroupMember(${i})">✕</button>
+                <button type="button" class="group-remove-btn" title="このメンバーを外す" aria-label="このメンバーを外す" onclick="removeGroupMember(${i})">✕</button>
                 <div style="display:flex; align-items:baseline; gap:8px; padding-right:26px;">
                   <span class="mono" style="font-size:22px; font-weight:900; color:${cl.color};">${m.t}</span>
                   <strong style="font-size:14.5px; word-break:break-word;">${escapeHtml(m.n || `メンバー${i + 1}`)}</strong>
@@ -5268,7 +5411,7 @@ function renderGroupView() {
       <div class="card">
         <h3 style="margin:0 0 8px; font-size:15.5px; font-weight:900;">仲間に回す・編成カード画像を保存</h3>
         <div class="action-bar">
-          <button type="button" class="btn btn-primary btn-sm" onclick="exportGroupCard()">16:9編成カードを保存（X・LINE用）</button>
+          <button type="button" id="grp-export-btn" class="btn btn-primary btn-sm" onclick="exportGroupCard()">16:9編成カードを保存（X・LINE用）</button>
           <button type="button" class="btn btn-invite btn-sm" onclick="shareGroupOnLine()">LINEに送って次へ回す</button>
           <button type="button" class="btn btn-secondary btn-sm" onclick="copyGroupRelayTextAndUrl()">案内文＋URLコピー</button>
           <button type="button" class="btn btn-secondary btn-sm" onclick="copyGroupRelayUrl()">URLだけコピー</button>
@@ -5277,18 +5420,17 @@ function renderGroupView() {
       </div>
 
       <div class="card">
-        <h3 style="margin:0 0 6px; font-size:15.5px; font-weight:900;">幹事まとめ（口頭追加＆同時アクセスURL合体）</h3>
-        <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">「俺FCSRだった！」と教えてくれた人や、LINEで枝分かれした別URLをまとめて1つに合体できます。</p>
+        <h3 style="margin:0 0 6px; font-size:15.5px; font-weight:900;">メンバーを手動で追加・別URLとまとめる</h3>
+        <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">口頭で聞いたタイプを手動で追加したり、別ルートの招待URLを貼り付けて1つに合体できます。</p>
         ${!isFull ? `
-        <div style="display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:8px; align-items:center; margin-bottom:8px;" class="checker-cols">
-          <select id="grp-add-type">${Object.values(TYPES).map(t => `<option value="${t.code}">${t.code}：${escapeHtml(t.name)}</option>`).join('')}</select>
-          <select id="grp-add-car">${CARS.map(c => `<option value="${c.id}">${escapeHtml(c.short)}</option>`).join('')}</select>
-          <input id="grp-add-hn" type="text" maxlength="8" class="text-input" placeholder="表示名（空欄OK）" />
+        <div class="group-add-cols">
+          <select id="grp-add-type" aria-label="追加するメンバーのタイプ">${Object.values(TYPES).map(t => `<option value="${t.code}">${t.code}：${escapeHtml(t.name)}</option>`).join('')}</select>
+          <select id="grp-add-car" aria-label="追加するメンバーの車種">${CARS.map(c => `<option value="${c.id}">${escapeHtml(c.short)}</option>`).join('')}</select>
+          <input id="grp-add-hn" type="text" maxlength="8" class="text-input" aria-label="追加するメンバーの表示名" placeholder="表示名（空欄OK）" />
           <button type="button" class="btn btn-secondary btn-sm" onclick="addManualGroupMember()">＋ 1人追加</button>
-        </div>
-        <div class="privacy-warn" style="margin-bottom:12px;">※共有URLに含まれます。本名・ナンバー・連絡先は入力しないでください</div>` : ''}
+        </div>` : ''}
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <input id="grp-merge-url" type="text" class="text-input" style="flex:1 1 240px;" placeholder="別メンバーのグループ共有URL（g/...#v1...）を貼り付け" />
+          <input id="grp-merge-url" type="text" class="text-input" aria-label="合体するグループ共有URL" style="flex:1 1 240px;" placeholder="別メンバーのグループ共有URL（g/...#v1...）を貼り付け" />
           <button type="button" class="btn btn-secondary btn-sm" onclick="mergeUrlIntoGroup()">URLを合体する</button>
         </div>
       </div>
@@ -5299,7 +5441,7 @@ function renderGroupView() {
         <h3 style="margin:0 0 6px; font-size:15.5px; font-weight:900;">仲間から届いたグループURLを開く</h3>
         <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">LINE等で送られた共有URL（g/...#v1...）をそのまま貼り付けて復元・合流することもできます。</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <input id="grp-merge-url" type="text" class="text-input" style="flex:1 1 240px;" placeholder="グループ共有URL（g/...#v1...）を貼り付け" />
+          <input id="grp-merge-url" type="text" class="text-input" aria-label="開くグループ共有URL" style="flex:1 1 240px;" placeholder="グループ共有URL（g/...#v1...）を貼り付け" />
           <button type="button" class="btn btn-secondary btn-sm" onclick="mergeUrlIntoGroup()">URLを開く</button>
         </div>
       </div>
@@ -5361,6 +5503,12 @@ function applyHash() {
       if (state.viewingShared) {
         state.customNickname = ''; state.customCarName = '';
         trackEvent('shared_result_view', { type: tc });
+      } else {
+        const h = loadHistory();
+        if (h.lastResult && h.lastResult.type === tc) {
+          state.customNickname = typeof h.lastResult.hn === 'string' ? h.lastResult.hn.slice(0, 18) : '';
+          state.customCarName = typeof h.lastResult.cn === 'string' ? h.lastResult.cn.slice(0, 24) : '';
+        }
       }
       const car = q.get('car'), vcar = q.get('vcar'), bg = q.get('bg'), temp = q.get('temp'), open = q.get('open'), scope = q.get('scope'), comm = q.get('comm'), real = q.get('real');
       const st = q.get('st'), rg = q.get('rg'), ex = q.get('ex');
@@ -5391,13 +5539,46 @@ function applyHash() {
         if (!isLeft && v >= 50) v = 49;
         state.axisPct[k] = v;
       });
-      switchView('result');
+      switchView('result', { skipHistory: true });
     }
+    return;
+  }
+  if (location.hash.startsWith('#dex')) {
+    switchView('dex', { skipHistory: true });
+    const dt = (hashQ.get('type') || '').toUpperCase();
+    if (dt && hasOwn(TYPES, dt)) openTypeModal(dt);
+    return;
+  }
+  if (location.hash === '#matrix') {
+    switchView('matrix', { skipHistory: true });
+    return;
+  }
+  if (location.hash === '#quiz') {
+    const draft = loadQuizDraft();
+    if (draft) { resumeQuizDraft(); return; }
+    if (state.view !== 'quiz') { startNewQuiz(true); }
+    return;
+  }
+  if (location.hash === '#top' || (!location.hash && state.view !== 'top')) {
+    switchView('top', { skipHistory: true });
   }
 }
 
 window.addEventListener('hashchange', applyHash);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); return; }
+  if (e.key === 'Tab') {
+    const m = document.getElementById('modal');
+    if (m && m.classList.contains('open')) {
+      const focusables = Array.from(m.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+      if (focusables.length) {
+        const first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    }
+  }
+});
 renderTop();
 applyHash();
 </script>
