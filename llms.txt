@@ -1,0 +1,34 @@
+# CAR-BTI（クルマ好きタイプ診断）
+
+> 質問に答えるだけで、あなたの車好きタイプを16分類（4軸：F/A・C/O・S/I・R/L）で診断し、相性の良いタイプや仲間との距離感・おすすめカーライフがわかる無料Web診断ツールです。
+
+- 公開URL: https://car-bti.epcj.info/
+- 料金: 無料（登録不要・ブラウザ完結）
+- サイトマップ: https://car-bti.epcj.info/sitemap.xml
+
+## 主な機能
+- 16タイプ車好き診断（数分で完了・SNSシェアカード自動生成）
+- 友人や仲間と相性を比べられる招待リンク機能
+- 16タイプ別・詳細解説ページ（強み・相性・あるある）
+
+## 主要ページ
+- トップ＆診断: https://car-bti.epcj.info/
+- 16タイプ一覧（例）:
+  - https://car-bti.epcj.info/types/FCSR.html
+  - https://car-bti.epcj.info/types/FCSL.html
+  - https://car-bti.epcj.info/types/FCIR.html
+  - https://car-bti.epcj.info/types/FCIL.html
+  - https://car-bti.epcj.info/types/FOSR.html
+  - https://car-bti.epcj.info/types/FOSL.html
+  - https://car-bti.epcj.info/types/FOIR.html
+  - https://car-bti.epcj.info/types/FOIL.html
+  - https://car-bti.epcj.info/types/ACSR.html
+  - https://car-bti.epcj.info/types/ACSL.html
+  - https://car-bti.epcj.info/types/ACIR.html
+  - https://car-bti.epcj.info/types/ACIL.html
+  - https://car-bti.epcj.info/types/AOSR.html
+  - https://car-bti.epcj.info/types/AOSL.html
+  - https://car-bti.epcj.info/types/AOIR.html
+  - https://car-bti.epcj.info/types/AOIL.html
+- プライバシーポリシー: https://car-bti.epcj.info/privacy.html
+- 利用規約: https://car-bti.epcj.info/terms.html
