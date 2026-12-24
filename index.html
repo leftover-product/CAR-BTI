@@ -687,6 +687,18 @@ footer {
 }
 .mate-tone-tab.active { background: rgba(56,189,248,0.14); color: #7dd3fc; border-color: rgba(56,189,248,0.55); }
 .privacy-warn { font-size: 11.5px; color: #fde68a; margin-top: 6px; line-height: 1.5; }
+.next-monetize-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 14px 0 12px; }
+.next-offer-card {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  padding: 14px; border-radius: 10px;
+  background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+}
+.next-offer-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.next-offer-cat { font-size: 11px; font-weight: 700; color: var(--emerald); letter-spacing: 0.04em; }
+.next-offer-pr { font-size: 10.5px; color: var(--muted); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; }
+.next-offer-title { font-size: 14px; font-weight: 700; color: var(--text); margin: 0; }
+.next-offer-desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin: 0; }
+.next-offer-foot { font-size: 11px; color: var(--muted); margin-top: 6px; }
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; gap: 24px; padding-top: 4px; }
@@ -3862,20 +3874,147 @@ function clearCompatHistory() {
   renderCompatCollection();
 }
 
+const DEFAULT_CARLIFE_OFFERS = [
+  {
+    id: 'smarttools-fixed-cost',
+    category: 'fixed-cost',
+    clusters: ['FC', 'FO', 'AC', 'AO'],
+    title: '維持費の元手をつくる固定費診断',
+    description: 'カスタム・遠征・保険代に回せる予算を、通信費・光回線・スマホの見直しから無料で試算します。',
+    ctaLabel: '固定費を無料で診断する',
+    isOwnService: true,
+    isPr: false,
+    status: 'active',
+    mediaVerified: true,
+    url: 'https://smarttools.epcj.info/fixed-cost/'
+  },
+  {
+    id: 'car-insurance-compare',
+    category: 'insurance',
+    clusters: ['FC', 'FO', 'AO'],
+    title: '自動車保険の見直しチェック',
+    description: '年間走行距離や車両保険の範囲を整理して、更新前に複数社で同条件比較するのが定番です。',
+    ctaLabel: '比較ポイントを見る',
+    isOwnService: false,
+    isPr: true,
+    status: 'pending_media_approval',
+    mediaVerified: false,
+    affiliateUrl: ''
+  },
+  {
+    id: 'car-care-coating',
+    category: 'care',
+    clusters: ['AC', 'AO'],
+    title: '洗車・コーティング選び',
+    description: '駐車環境（屋外／ガレージ）と洗車頻度に合わせて、撥水・親水やDIYケアを選ぶと長持ちします。',
+    ctaLabel: '選び方のコツを見る',
+    isOwnService: false,
+    isPr: true,
+    status: 'pending_media_approval',
+    mediaVerified: false,
+    affiliateUrl: ''
+  }
+];
+let carlifeOffersCache = DEFAULT_CARLIFE_OFFERS;
+let carlifeOffersLoaded = false;
+
+async function loadCarlifeOffers() {
+  if (carlifeOffersLoaded) return carlifeOffersCache;
+  carlifeOffersLoaded = true;
+  try {
+    const res = await fetch('./config/asp-offers.json', { cache: 'no-cache' });
+    if (res.ok) {
+      const json = await res.json();
+      if (json && Array.isArray(json.offers) && json.offers.length) {
+        carlifeOffersCache = json.offers;
+      }
+    }
+  } catch (e) {}
+  return carlifeOffersCache;
+}
+
+function getOfferGuideTip(category) {
+  const tips = {
+    insurance: {
+      title: '自動車保険を見直すときの確認3点',
+      items: ['年間走行距離の区分が実態（通勤・週末遠征）と合っているか', '車両保険の免責金額と特約（ロードサービス・弁護士費用）の重複有無', '同条件で複数社の見積もりを並べ、保険料と対応範囲の両方で比較']
+    },
+    sell: {
+      title: '乗り換え・愛車査定で確認したい3点',
+      items: ['純正戻しパーツや整備記録簿が手元に揃っているか', '改造・ドレスアップを評価する専門店と一般買取店の差を比較', '相場レンジを把握したうえで下取り額と並べて判断']
+    },
+    care: {
+      title: '洗車・コーティング選びの確認3点',
+      items: ['保管環境（青空駐車・カーポート・ガレージ）に合う被膜タイプか', '普段の洗車頻度とDIYでメンテナンスしやすいかどうか', '水垢・鉄粉の下地処理を含めた総額・耐久年数で比較']
+    }
+  };
+  return tips[category] || tips.insurance;
+}
+
+function openCarlifeGuideModal(category, typeCode) {
+  trackEvent('commercial_intent', { type: typeCode || state.resultCode || 'none', intent: category });
+  const tip = getOfferGuideTip(category);
+  openModal(`
+    <h3 style="margin:0 0 10px; font-size:18px; font-weight:800;">${escapeHtml(tip.title)}</h3>
+    <ul style="margin:0 0 14px; padding-left:20px; font-size:13.5px; color:var(--text-2); line-height:1.8;">
+      ${tip.items.map(x => `<li>${escapeHtml(x)}</li>`).join('')}
+    </ul>
+    <p style="font-size:12px; color:var(--muted); margin:0 0 14px;">※CAR-BTI のメディア提携審査が完了したサービスのみ、今後比較リンクとして掲載予定です。維持費の見直しは下記の無料試算ツールも利用できます。</p>
+    <div class="action-bar">
+      <a class="btn btn-primary btn-sm" href="https://smarttools.epcj.info/fixed-cost/" target="_blank" rel="noopener noreferrer" onclick="trackEvent('commercial_intent',{type:'${escapeHtml(typeCode || '')}',intent:'smarttools_fixed_cost'})">固定費を無料で診断する</a>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">閉じる</button>
+    </div>
+  `);
+}
+
 function renderCarlifeNextCard(t, cl) {
   const el = document.getElementById('carlife-next-card');
   if (!el) return;
   const comp = getCompat(t.code);
+  const clusterCode = (t.code || '').slice(0, 2);
+  const offers = carlifeOffersCache.filter(o => !o.clusters || o.clusters.includes(clusterCode)).slice(0, 2);
+  const safeUrl = (raw) => (typeof raw === 'string' && /^https:\/\//.test(raw)) ? raw : '';
+  const offerCardsHtml = offers.map(o => {
+    const approvedAff = o.status === 'approved' && o.mediaVerified === true && safeUrl(o.affiliateUrl);
+    const ownUrl = o.isOwnService && safeUrl(o.url);
+    const catLabel = o.category === 'fixed-cost' ? '維持費見直し' : (o.category === 'insurance' ? '保険・安心' : (o.category === 'sell' ? '乗り換え・相場' : 'ケア・用品'));
+    let actionHtml = '';
+    if (approvedAff) {
+      actionHtml = `<a class="btn btn-primary btn-sm" href="${escapeHtml(approvedAff)}" target="_blank" rel="sponsored noopener noreferrer" onclick="trackEvent('affiliate_click',{type:'${t.code}',offer_id:'${escapeHtml(o.id)}',category:'${escapeHtml(o.category)}'})">${escapeHtml(o.ctaLabel || '詳細を見る')}</a>`;
+    } else if (ownUrl) {
+      actionHtml = `<a class="btn btn-primary btn-sm" href="${escapeHtml(ownUrl)}" target="_blank" rel="noopener noreferrer" onclick="trackEvent('commercial_intent',{type:'${t.code}',intent:'${escapeHtml(o.id)}'})">${escapeHtml(o.ctaLabel || '試してみる')}</a>`;
+    } else {
+      actionHtml = `<button type="button" class="btn btn-secondary btn-sm" onclick="openCarlifeGuideModal('${escapeHtml(o.category)}','${t.code}')">${escapeHtml(o.ctaLabel || 'チェックポイントを見る')}</button>`;
+    }
+    return `
+      <div class="next-offer-card">
+        <div>
+          <div class="next-offer-head">
+            <span class="next-offer-cat">${catLabel}</span>
+            ${approvedAff ? '<span class="next-offer-pr">※PR</span>' : (o.isOwnService ? '<span class="next-offer-pr">無料ツール</span>' : '')}
+          </div>
+          <h4 class="next-offer-title" style="margin-top:6px;">${escapeHtml(o.title)}</h4>
+          <p class="next-offer-desc" style="margin-top:6px;">${escapeHtml(o.description)}</p>
+        </div>
+        <div>${actionHtml}</div>
+      </div>
+    `;
+  }).join('');
   el.innerHTML = `
     <h3 style="margin:0 0 6px; font-size:16.5px; font-weight:900;">このタイプ（${t.code}）の次の楽しみ方</h3>
-    <p style="margin:0 0 12px; font-size:13.5px; color:var(--text-2); line-height:1.7;">${escapeHtml(t.nextTip || t.meetup)}</p>
+    <p style="margin:0; font-size:13.5px; color:var(--text-2); line-height:1.7;">${escapeHtml(t.nextTip || t.meetup)}</p>
+    <div class="next-monetize-grid">${offerCardsHtml}</div>
     <div class="action-bar">
       <a class="btn btn-secondary btn-sm" href="./types/${t.code}.html">${t.code}の詳細解説ページを見る</a>
       <button type="button" class="btn btn-secondary btn-sm" onclick="trackEvent('interest_click',{type:'${t.code}',intent:'view_best_compat'}); openTypeModal('${comp.best}');">相棒候補（${comp.best}）を見る</button>
       <button type="button" class="btn btn-secondary btn-sm" onclick="trackEvent('interest_click',{type:'${t.code}',intent:'explore_dex'}); switchView('dex');">全16タイプ図鑑で比べる</button>
       <button type="button" class="btn btn-secondary btn-sm" onclick="startGroupFromResult()">仲間とグループ診断する</button>
     </div>
+    ${offers.some(o => o.status === 'approved' && o.mediaVerified === true && safeUrl(o.affiliateUrl)) ? '<p class="next-offer-foot">※PR表示のあるリンクにはプロモーション（アフィリエイト広告）を含みます。</p>' : ''}
   `;
+  if (!carlifeOffersLoaded) {
+    loadCarlifeOffers().then(() => { if (state.resultCode === t.code) renderCarlifeNextCard(t, cl); });
+  }
 }
 
 function fillTextFit(ctx, text, x, y, maxW, fontFamily, startPx, minPx, weight) {
@@ -4236,8 +4375,8 @@ function openLegalModal(kind) {
       <h3 style="margin:0 0 12px; font-size:19px; font-weight:900;">運営・法人提携窓口</h3>
       <div class="prose-body" style="font-size:13.5px;">
         <p><strong>運営主体：</strong>CAR-BTI 運営事務局（個人事業・代表：leftover-product）<br><strong>公開URL：</strong>https://car-bti.epcj.info/</p>
-        <p><strong>1. 不具合報告・一般のお問い合わせ</strong><br>公開リポジトリ（GitHub: <code>leftover-product/CAR-BTI</code>）の Issues よりご連絡ください。</p>
-        <p><strong>2. 法人提携・メディア掲載・権利に関するご連絡</strong><br>カーライフ領域でのタイアップ、オフ会名刺連携、広告・事業提携、および権利関係の確認につきましては、公開リポジトリ内の連絡窓口（Issue / Discussion）にて「法人・提携の件」と明記のうえご連絡ください。内容確認後、担当者より折り返しご連絡いたします。</p>
+        <p><strong>1. 不具合報告・一般のお問い合わせ</strong><br>メール（<a href="mailto:support@epcj.info?subject=%5BCAR-BTI%5D%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" style="color:var(--cyan);">support@epcj.info</a>）または公開リポジトリ（GitHub: <code>leftover-product/CAR-BTI</code>）の Issues よりご連絡ください。</p>
+        <p><strong>2. 法人提携・メディア掲載・権利に関するご連絡</strong><br>カーライフ領域でのタイアップ、オフ会名刺連携、広告・事業提携、および権利関係の確認につきましては、件名に「[CAR-BTI] 法人・提携の件」と明記のうえ上記メール窓口（または GitHub Issues）へご連絡ください。</p>
         <p style="font-size:12px; color:var(--muted);">※各種ポリシー詳細は <a href="./privacy.html" style="color:var(--cyan);">プライバシーポリシー</a> および <a href="./terms.html" style="color:var(--cyan);">利用規約・免責事項</a> をご確認ください。</p>
       </div>
     `);

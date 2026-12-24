@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "site": "car-bti",
+  "siteUrl": "https://car-bti.epcj.info",
+  "updatedAt": "2026-12-25",
+  "note": "CAR-BTI 専用アフィリエイト・収益導線設定。他サイト（アプピタ・SmartTools・PREOPEN）のASPリンク流用禁止。CAR-BTIのメディア登録・提携承認完了後に status='approved', mediaVerified=true と実URLを設定すると自動でPR表記＋sponsoredリンクが有効化されます。",
+  "offers": [
+    {
+      "id": "smarttools-fixed-cost",
+      "category": "fixed-cost",
+      "clusters": ["FC", "FO", "AC", "AO"],
+      "title": "維持費の元手をつくる固定費診断",
+      "description": "カスタム・遠征・保険代に回せる予算を、通信費・光回線・スマホの見直しから無料で試算します。",
+      "ctaLabel": "固定費を無料で診断する",
+      "isOwnService": true,
+      "isPr": false,
+      "status": "active",
+      "mediaVerified": true,
+      "url": "https://smarttools.epcj.info/fixed-cost/"
+    },
+    {
+      "id": "car-insurance-compare",
+      "category": "insurance",
+      "clusters": ["FC", "FO", "AO"],
+      "title": "自動車保険の見直しチェック",
+      "description": "年間走行距離や車両保険の範囲を整理して、更新前に複数社で同条件比較するのが定番です。",
+      "ctaLabel": "比較ポイントを見る",
+      "isOwnService": false,
+      "isPr": true,
+      "status": "pending_media_approval",
+      "mediaVerified": false,
+      "affiliateUrl": ""
+    },
+    {
+      "id": "car-sell-appraisal",
+      "category": "sell",
+      "clusters": ["AC", "FC"],
+      "title": "乗り換え・愛車相場チェック",
+      "description": "カスタムパーツの評価は業者ごとに差が出やすいため、複数社への相場確認が失敗しないコツです。",
+      "ctaLabel": "査定時の注意点を見る",
+      "isOwnService": false,
+      "isPr": true,
+      "status": "pending_media_approval",
+      "mediaVerified": false,
+      "affiliateUrl": ""
+    },
+    {
+      "id": "car-care-coating",
+      "category": "care",
+      "clusters": ["AC", "AO"],
+      "title": "洗車・コーティング選び",
+      "description": "駐車環境（屋外／ガレージ）と洗車頻度に合わせて、撥水・親水やDIYケアを選ぶと長持ちします。",
+      "ctaLabel": "選び方のコツを見る",
+      "isOwnService": false,
+      "isPr": true,
+      "status": "pending_media_approval",
+      "mediaVerified": false,
+      "affiliateUrl": ""
+    }
+  ]
+}

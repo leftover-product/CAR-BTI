@@ -74,10 +74,24 @@ if os.path.exists(os.path.join(ROOT, "ogp.jpg")) and os.path.getsize(os.path.joi
     errors.append("ルート ogp.jpg が破損しています")
 
 # Guard check on static text/build files
-for rel in ["manifest.json", "scripts/build_ogp.py", "scripts/render_ogp.swift", "privacy.html", "terms.html", "ASSETS_PROVENANCE.md"]:
+for rel in ["manifest.json", "config/asp-offers.json", "scripts/build_ogp.py", "scripts/render_ogp.swift", "privacy.html", "terms.html", "ASSETS_PROVENANCE.md"]:
     p = os.path.join(ROOT, rel)
     if os.path.exists(p):
         check_text_guards(rel, open(p, encoding="utf-8").read())
+
+# Guard check on ASP offer config (prevent unapproved cross-site ASP link reuse)
+asp_cfg_path = os.path.join(ROOT, "config", "asp-offers.json")
+if not os.path.exists(asp_cfg_path):
+    errors.append("config/asp-offers.json がありません")
+else:
+    asp_cfg = json.load(open(asp_cfg_path, encoding="utf-8"))
+    for o in asp_cfg.get("offers", []):
+        aff = (o.get("affiliateUrl") or "").strip()
+        if aff and not (o.get("status") == "approved" and o.get("mediaVerified") is True):
+            errors.append(f"config/asp-offers.json の未承認案件にアフィリエイトURLが入っています: {o.get('id')}")
+        for bad_asp in ["af.moshimo.com", "3793061", "3794099", "a26120895459"]:
+            if bad_asp in aff:
+                errors.append(f"config/asp-offers.json に他サイト用ASPIDの混入疑い: {bad_asp}")
 
 if os.path.exists(os.path.join(ROOT, "privacy.html")):
     priv = open(os.path.join(ROOT, "privacy.html"), encoding="utf-8").read()

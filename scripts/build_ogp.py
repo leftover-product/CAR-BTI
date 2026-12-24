@@ -439,6 +439,14 @@ def build_type_seo_html(code, t_obj, cl_obj, all_types, accent_rgb, site_url, ga
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
         {compat_html}
         </div>
+
+        <div style="margin-top:24px;padding:16px;border-radius:12px;background:rgba(56,189,248,0.06);border:1px solid rgba(56,189,248,0.25);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div style="min-width:220px;flex:1;">
+            <div style="font-size:11.5px;font-weight:700;color:#7dd3fc;">維持費・遠征費の見直し（無料ツール）</div>
+            <div style="font-size:14.5px;font-weight:800;margin-top:2px;">カスタムやドライブの予算を通信費・固定費から試算</div>
+          </div>
+          <a href="https://smarttools.epcj.info/fixed-cost/" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:9px 14px;border-radius:8px;background:#38bdf8;color:#09090b;font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap;">固定費を無料で診断</a>
+        </div>
       </div>
     </article>
 
@@ -479,12 +487,14 @@ def build_legal_page(kind, site_url, ga_snippet):
           <li><strong>Google Fonts／提供者：Google LLC</strong><br>
           送信される情報：フォント取得時のアクセス情報（IPアドレス、ブラウザ情報等）。<br>
           利用目的：Webフォントの配信および表示品質の維持。</li>
+          <li><strong>提携広告配信（導入時）</strong><br>
+          今後アフィリエイト広告等の提携リンクを掲載する場合、広告主・アフィリエイト事業者によりCookie等の識別情報が利用され、掲載箇所には「※PR」等の広告表記を明記します。</li>
         </ul>
         <h2>3. ブラウザ内保存（localStorage）の利用</h2>
         <p>当サイトは、再訪時の診断結果表示・友達との相性コレクション・グループ診断の同時参加自動合体用ローカル履歴（最新8件）・企画投票状態の保持のために、ブラウザの localStorage 機能を使用します。ブラウザ設定または画面上の履歴削除ボタンにより、いつでも削除できます。</p>
         <h2>4. 改定およびお問い合わせ窓口</h2>
-        <p>当事務局は必要に応じて本ポリシーを改定します。プライバシーに関するお問い合わせは公開リポジトリ（GitHub: leftover-product/CAR-BTI）の Issues 窓口よりご連絡ください。</p>
-        <p style="color:#94a3b8;font-size:13px;">制定・最終改定日：2026年11月27日｜運営主体：CAR-BTI 運営事務局（代表：leftover-product）</p>
+        <p>当事務局は必要に応じて本ポリシーを改定します。プライバシーに関するお問い合わせはメール（<a href="mailto:support@epcj.info?subject=%5BCAR-BTI%5D%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" style="color:#38bdf8;">support@epcj.info</a>）または公開リポジトリ（GitHub: leftover-product/CAR-BTI）の Issues 窓口よりご連絡ください。</p>
+        <p style="color:#94a3b8;font-size:13px;">制定・最終改定日：2026年12月25日｜運営主体：CAR-BTI 運営事務局（株式会社レフトオーバー）</p>
         """.format(site_url=site_url)
     else:
         title = "利用規約・免責事項｜CAR-BTI 車好き16タイプ診断"
@@ -504,8 +514,8 @@ def build_legal_page(kind, site_url, ga_snippet):
         <h2>4. 免責事項・サービス変更</h2>
         <p>当事務局は、当サイトの正確性・完全性・継続性について保証するものではなく、利用により生じた損害について法令上許される範囲内で責任を負いません。内容は予告なく変更・停止される場合があります。</p>
         <h2>5. 準拠法およびお問い合わせ窓口</h2>
-        <p>本規約は日本法に準拠します。一般のお問い合わせおよび法人提携・メディア掲載・権利確認に関するご連絡は、公開リポジトリ（GitHub: leftover-product/CAR-BTI）の Issues 窓口にて受け付けています。</p>
-        <p style="color:#94a3b8;font-size:13px;">制定・最終改定日：2026年11月27日｜運営主体：CAR-BTI 運営事務局（代表：leftover-product）</p>
+        <p>本規約は日本法に準拠します。一般のお問い合わせおよび法人提携・メディア掲載・権利確認に関するご連絡は、メール（<a href="mailto:support@epcj.info?subject=%5BCAR-BTI%5D%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" style="color:#38bdf8;">support@epcj.info</a>）または公開リポジトリ（GitHub: leftover-product/CAR-BTI）の Issues 窓口にて受け付けています。</p>
+        <p style="color:#94a3b8;font-size:13px;">制定・最終改定日：2026年12月25日｜運営主体：CAR-BTI 運営事務局（株式会社レフトオーバー）</p>
         """.format(site_url=site_url)
 
     return f"""<!DOCTYPE html>
@@ -636,7 +646,8 @@ def main():
             "accent": [52, 211, 153] if n == 8 else [56, 189, 248],
         })
 
-    render_all_ogp(jobs)
+    if "--skip-images" not in sys.argv:
+        render_all_ogp(jobs)
 
     # 2. Generate share/*.html, vs/*.html, mate/*.html, g/*.html, types/*.html
     for code, t_obj in types.items():
