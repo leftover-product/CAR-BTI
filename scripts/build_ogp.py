@@ -66,7 +66,7 @@ def build_ga4_snippet(ga_id):
     return (
         f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga_id}"></script>\n'
         f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}"
-        f"gtag('js',new Date());gtag('config','{ga_id}');</script>"
+        f"gtag('js',new Date());gtag('config','{ga_id}',{{page_location:location.origin+location.pathname}});</script>"
     )
 
 
@@ -135,7 +135,7 @@ def render_all_ogp(jobs):
 def build_share_html(code, jp_name, site_url, suffix=""):
     esc_name = htmllib.escape(jp_name)
     og_img = f"{site_url}/ogp/{code}{suffix}.jpg?v={OGP_VER}"
-    share_url = f"{site_url}/share/{code}{suffix}.html"
+    share_url = f"{site_url}/share/{code}{suffix}"
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -173,7 +173,7 @@ def build_share_html(code, jp_name, site_url, suffix=""):
 def build_vs_html(code, jp_name, site_url, ga_snippet):
     esc_name = htmllib.escape(jp_name)
     og_img = f"{site_url}/ogp/vs_{code}.jpg?v={OGP_VER}"
-    vs_url = f"{site_url}/vs/{code}.html"
+    vs_url = f"{site_url}/vs/{code}"
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -195,7 +195,6 @@ def build_vs_html(code, jp_name, site_url, ga_snippet):
 <meta name="twitter:description" content="28問の車好き16タイプ診断に答えて、{code}との相性％をチェック！" />
 <meta name="twitter:image" content="{og_img}" />
 <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-{ga_snippet}
 <script>location.replace('../?vs={code}');</script>
 </head>
 <body style="background:#09090b;color:#f4f4f5;font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;">
@@ -214,7 +213,7 @@ def build_mate_html(code, t_obj, all_types, site_url, ga_snippet):
     best_name = htmllib.escape(all_types[best_code]["name"])
     enemy_name = htmllib.escape(all_types[enemy_code]["name"])
     og_img = f"{site_url}/ogp/mate_{code}.jpg?v={OGP_VER}"
-    mate_url = f"{site_url}/mate/{code}.html"
+    mate_url = f"{site_url}/mate/{code}"
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -236,7 +235,6 @@ def build_mate_html(code, t_obj, all_types, site_url, ga_snippet):
 <meta name="twitter:description" content="28問の車好き16タイプ診断で、あなたと{code}の相性％をチェック！" />
 <meta name="twitter:image" content="{og_img}" />
 <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-{ga_snippet}
 <script>location.replace('../?vs={code}&src=mate');</script>
 </head>
 <body style="background:#09090b;color:#f4f4f5;font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;">
@@ -248,7 +246,7 @@ def build_mate_html(code, t_obj, all_types, site_url, ga_snippet):
 
 def build_group_relay_html(n, site_url):
     og_img = f"{site_url}/ogp/group_{n}.jpg?v={OGP_VER}"
-    g_url = f"{site_url}/g/{n}.html"
+    g_url = f"{site_url}/g/{n}"
     if n >= 8:
         og_title = "CAR-BTI グループ診断【8人コンプリート！】愛車メンツの編成結果をチェック"
         og_desc = "8人の役割分担・平均相性％・ベスト相棒ペア・異文化コンビが揃いました！グループ診断の編成結果をチェックしよう。"
@@ -304,7 +302,7 @@ def build_type_seo_html(code, t_obj, cl_obj, all_types, accent_rgb, site_url, ga
     cl_label = f"{cl_obj['code']}｜{cl_obj['name']}"
     og_img = f"{site_url}/ogp/{code}.jpg?v={OGP_VER}"
     hero_car_img = f"../images/{t_obj['car']}_{t_obj['bg']}.jpg"
-    page_url = f"{site_url}/types/{code}.html"
+    page_url = f"{site_url}/types/{code}"
     accent_hex = hex_from_rgb(accent_rgb)
 
     long_html = "\n        ".join(f"<p>{htmllib.escape(p)}</p>" for p in t_obj["longDesc"])
@@ -328,7 +326,7 @@ def build_type_seo_html(code, t_obj, cl_obj, all_types, accent_rgb, site_url, ga
         ("異文化ペア", "#f43f5e", comp["enemy"][0], comp["enemy"][1], "4軸すべてが真逆のペア。違いを面白がり尊重する距離感が鍵。"),
     ]
     compat_html = "\n        ".join(
-        f'<a href="./{c_code}.html" style="display:block;padding:14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);text-decoration:none;color:#f4f4f5;">'
+        f'<a href="./{c_code}" style="display:block;padding:14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);text-decoration:none;color:#f4f4f5;">'
         f'<div style="font-size:11.5px;font-weight:700;color:{c_col};">{lbl}（相性 {pct}%）</div>'
         f'<div style="font-size:20px;font-weight:900;margin:2px 0;">{c_code}</div>'
         f'<div style="font-size:13px;font-weight:800;margin-bottom:4px;">{htmllib.escape(all_types[c_code]["name"])}</div>'
@@ -337,7 +335,7 @@ def build_type_seo_html(code, t_obj, cl_obj, all_types, accent_rgb, site_url, ga
     )
 
     other_links = "".join(
-        f'<a href="./{c}.html" style="display:inline-block;padding:6px 12px;margin:4px;border-radius:8px;background:#111116;border:1px solid rgba(255,255,255,0.1);color:#e4e4e7;text-decoration:none;font-size:13px;">{c}：{htmllib.escape(meta["name"])}</a>'
+        f'<a href="./{c}" style="display:inline-block;padding:6px 12px;margin:4px;border-radius:8px;background:#111116;border:1px solid rgba(255,255,255,0.1);color:#e4e4e7;text-decoration:none;font-size:13px;">{c}：{htmllib.escape(meta["name"])}</a>'
         for c, meta in all_types.items() if c != code
     )
 
@@ -348,7 +346,7 @@ def build_type_seo_html(code, t_obj, cl_obj, all_types, accent_rgb, site_url, ga
         "description": catch,
         "image": og_img,
         "url": page_url,
-        "dateModified": "2026-11-27",
+        "dateModified": "2026-12-30",
         "inLanguage": "ja",
         "author": {"@type": "Organization", "name": "CAR-BTI 運営事務局"},
     }, ensure_ascii=False)
@@ -405,11 +403,11 @@ def build_type_seo_html(code, t_obj, cl_obj, all_types, accent_rgb, site_url, ga
         <h1 style="margin:10px 0 6px;font-size:clamp(22px,4vw,28px);font-weight:900;line-height:1.3;">{code}：{esc_name}</h1>
         <p style="margin:0 0 18px;color:#d4d4d8;font-size:15px;font-weight:700;">{esc_catch}</p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;">
-          <a href="../" style="display:inline-block;padding:12px 20px;border-radius:8px;background:{accent_hex};color:#09090b;font-weight:900;text-decoration:none;">自分の車好きタイプを診断する（28問・無料）</a>
-          <a href="../?vs={code}" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#18181f;color:#f4f4f5;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,0.16);">{code}との相性を診断する</a>
+          <a href="../" style="display:inline-block;padding:12px 20px;border-radius:8px;background:{accent_hex};color:#09090b;font-weight:900;text-decoration:none;font-size:14.5px;white-space:nowrap;">自分のタイプを診断（28問・無料）</a>
+          <a href="../?vs={code}" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#18181f;color:#f4f4f5;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,0.16);font-size:14.5px;white-space:nowrap;">{code}との相性を診断する</a>
         </div>
 
-        <h2 style="font-size:18px;font-weight:900;margin:24px 0 12px;">4文字アルファベット（{code}）の意味</h2>
+        <h2 style="font-size:clamp(16px,4.4vw,18px);font-weight:900;margin:24px 0 12px;">4文字（{code}）それぞれの意味</h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:24px;">
         {letters_html}
         </div>
@@ -442,8 +440,9 @@ def build_type_seo_html(code, t_obj, cl_obj, all_types, accent_rgb, site_url, ga
 
         <div style="margin-top:24px;padding:16px;border-radius:12px;background:rgba(56,189,248,0.06);border:1px solid rgba(56,189,248,0.25);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
           <div style="min-width:220px;flex:1;">
-            <div style="font-size:11.5px;font-weight:700;color:#7dd3fc;">維持費・遠征費の見直し（無料ツール）</div>
+            <div style="font-size:11.5px;font-weight:700;color:#7dd3fc;">維持費・遠征費の見直し（自社姉妹ツール）</div>
             <div style="font-size:14.5px;font-weight:800;margin-top:2px;">カスタムやドライブの予算を通信費・固定費から試算</div>
+            <div style="font-size:11px;color:#a1a1aa;margin-top:3px;">※同一運営者（株式会社レフトオーバー）の別サイトです。移動先の比較・申込先にPRを含む場合があります。</div>
           </div>
           <a href="https://smarttools.epcj.info/fixed-cost/" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:9px 14px;border-radius:8px;background:#38bdf8;color:#09090b;font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap;">固定費を無料で診断</a>
         </div>
@@ -457,7 +456,7 @@ def build_type_seo_html(code, t_obj, cl_obj, all_types, accent_rgb, site_url, ga
 
     <footer style="margin-top:34px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#a1a1aa;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">
       <span>※CAR-BTI（車好き16タイプ診断）は個人の趣味・傾向を楽しむ非公式の娯楽診断コンテンツです。</span>
-      <span><a href="../privacy.html" style="color:#38bdf8;">プライバシーポリシー</a> ／ <a href="../terms.html" style="color:#38bdf8;">利用規約・免責事項</a></span>
+      <span><a href="../privacy" style="color:#38bdf8;">プライバシーポリシー</a> ／ <a href="../terms" style="color:#38bdf8;">利用規約・免責事項</a></span>
     </footer>
   </main>
 </body>
@@ -468,8 +467,9 @@ def build_type_seo_html(code, t_obj, cl_obj, all_types, accent_rgb, site_url, ga
 def build_legal_page(kind, site_url, ga_snippet):
     if kind == "privacy":
         title = "プライバシーポリシー｜CAR-BTI 車好き16タイプ診断"
+        desc = "CAR-BTI（車好き16タイプ診断）のプライバシーポリシー。個人情報の非収集方針、ブラウザ内保存、外部送信規律（GA4・Google Fonts）についてご案内します。"
         body = """
-        <h1>プライバシーポリシー</h1>
+        <h1 style="font-size:clamp(22px,6.2vw,30px);line-height:1.3;margin:0 0 16px;">プライバシーポリシー</h1>
         <p>CAR-BTI 運営事務局（以下「当事務局」）は、CAR-BTI（車好き16タイプ診断、公開URL：{site_url}/ 以下「当サイト」）における利用者情報の取り扱いについて、以下のとおりプライバシーポリシーを定めます。</p>
         <h2>1. 個人情報の非収集および入力データの取り扱い</h2>
         <p>当サイトは氏名・メールアドレス・電話番号・住所・自動車登録番号等の個人を特定できる情報の登録を不要としています。</p>
@@ -494,14 +494,15 @@ def build_legal_page(kind, site_url, ga_snippet):
         <p>当サイトは、再訪時の診断結果表示・友達との相性コレクション・グループ診断の同時参加自動合体用ローカル履歴（最新8件）・企画投票状態の保持のために、ブラウザの localStorage 機能を使用します。ブラウザ設定または画面上の履歴削除ボタンにより、いつでも削除できます。</p>
         <h2>4. 改定およびお問い合わせ窓口</h2>
         <p>当事務局は必要に応じて本ポリシーを改定します。プライバシーに関するお問い合わせはメール（<a href="mailto:support@epcj.info?subject=%5BCAR-BTI%5D%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" style="color:#38bdf8;">support@epcj.info</a>）または公開リポジトリ（GitHub: leftover-product/CAR-BTI）の Issues 窓口よりご連絡ください。</p>
-        <p style="color:#94a3b8;font-size:13px;">制定・最終改定日：2026年12月25日｜運営主体：CAR-BTI 運営事務局（株式会社レフトオーバー）</p>
+        <p style="color:#94a3b8;font-size:13px;">制定・最終改定日：2026年12月30日｜運営主体：CAR-BTI 運営事務局（株式会社レフトオーバー）</p>
         """.format(site_url=site_url)
     else:
         title = "利用規約・免責事項｜CAR-BTI 車好き16タイプ診断"
+        desc = "CAR-BTI（車好き16タイプ診断）の利用規約・免責事項。非公式娯楽コンテンツとしての性質、著作権、禁止事項、お問い合わせ窓口をご案内します。"
         body = """
-        <h1>利用規約・免責事項</h1>
+        <h1 style="font-size:clamp(22px,6.2vw,30px);line-height:1.3;margin:0 0 16px;">利用規約・免責事項</h1>
         <p>本規約は、CAR-BTI 運営事務局（以下「当事務局」）が提供する「CAR-BTI｜車好き16タイプ診断」（公開URL：{site_url}/ 以下「当サイト」）の利用条件を定めるものです。</p>
-        <h2>1. 本サービスの性質・非公式表記</h2>
+        <h2 style="font-size:clamp(16px,4.4vw,20px);line-height:1.4;">1. 本サービスの性質・非公式表記</h2>
         <p>当サイトの診断結果、相性判定、グループ診断、解説文は、車好き同士のコミュニケーションや趣味の自己理解を楽しむための娯楽コンテンツです。心理学・医学的評価や購入・整備等の専門的助言を行うものではありません。また、当サイトは独立した非公式サービスであり、実在の自動車メーカー・部品メーカー・各種団体および第三者の登録商標とは一切関係ありません。</p>
         <h2>2. 知的財産権</h2>
         <p>当サイトに掲載されているオリジナル架空車両イラスト（全65点）、各種OGP画像（全265点）、プログラム、テキスト、デザインの著作権および関連権利は当事務局または正当な権利者に帰属します。個人のSNSシェア・グループ共有・プロフィール利用の範囲を超えた無断転載・商用再配布・改変販売を禁止します。</p>
@@ -515,7 +516,7 @@ def build_legal_page(kind, site_url, ga_snippet):
         <p>当事務局は、当サイトの正確性・完全性・継続性について保証するものではなく、利用により生じた損害について法令上許される範囲内で責任を負いません。内容は予告なく変更・停止される場合があります。</p>
         <h2>5. 準拠法およびお問い合わせ窓口</h2>
         <p>本規約は日本法に準拠します。一般のお問い合わせおよび法人提携・メディア掲載・権利確認に関するご連絡は、メール（<a href="mailto:support@epcj.info?subject=%5BCAR-BTI%5D%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" style="color:#38bdf8;">support@epcj.info</a>）または公開リポジトリ（GitHub: leftover-product/CAR-BTI）の Issues 窓口にて受け付けています。</p>
-        <p style="color:#94a3b8;font-size:13px;">制定・最終改定日：2026年12月25日｜運営主体：CAR-BTI 運営事務局（株式会社レフトオーバー）</p>
+        <p style="color:#94a3b8;font-size:13px;">制定・最終改定日：2026年12月30日｜運営主体：CAR-BTI 運営事務局（株式会社レフトオーバー）</p>
         """.format(site_url=site_url)
 
     return f"""<!DOCTYPE html>
@@ -524,7 +525,16 @@ def build_legal_page(kind, site_url, ga_snippet):
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{title}</title>
-<link rel="canonical" href="{site_url}/{kind}.html" />
+<meta name="description" content="{desc}" />
+<link rel="canonical" href="{site_url}/{kind}" />
+<meta property="og:title" content="{title}" />
+<meta property="og:description" content="{desc}" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CAR-BTI｜車好き16タイプ診断" />
+<meta property="og:url" content="{site_url}/{kind}" />
+<meta property="og:image" content="{site_url}/ogp.jpg?v={OGP_VER}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="{site_url}/ogp.jpg?v={OGP_VER}" />
 <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 {ga_snippet}
 </head>
@@ -532,7 +542,7 @@ def build_legal_page(kind, site_url, ga_snippet):
   <main style="max-width:780px;margin:0 auto;padding:28px 18px 60px;">
     <div style="margin-bottom:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
       <a href="./" style="color:#38bdf8;text-decoration:none;font-weight:700;font-size:14px;">← CAR-BTI トップへ戻る</a>
-      <span style="font-size:13px;"><a href="./privacy.html" style="color:#a1a1aa;">プライバシーポリシー</a> ／ <a href="./terms.html" style="color:#a1a1aa;">利用規約・免責事項</a></span>
+      <span style="font-size:13px;"><a href="./privacy" style="color:#a1a1aa;">プライバシーポリシー</a> ／ <a href="./terms" style="color:#a1a1aa;">利用規約・免責事項</a></span>
     </div>
     <article style="background:#111116;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:26px;">
       {body}
@@ -678,7 +688,7 @@ def main():
         with open(os.path.join(ROOT, f"{kind}.html"), "w", encoding="utf-8") as f:
             f.write(build_legal_page(kind, site_url, ga_snippet))
 
-    urls = [f"{site_url}/"] + [f"{site_url}/types/{code}.html" for code in types.keys()] + [f"{site_url}/privacy.html", f"{site_url}/terms.html"]
+    urls = [f"{site_url}/"] + [f"{site_url}/types/{code}" for code in types.keys()] + [f"{site_url}/privacy", f"{site_url}/terms"]
     sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for u in urls:
         sitemap_xml += f"  <url><loc>{u}</loc></url>\n"

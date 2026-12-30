@@ -19,7 +19,7 @@
 <link rel="manifest" href="./manifest.json" />
 <link rel="canonical" href="https://car-bti.epcj.info/" />
 <!-- GA4_INJECT_START --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CR1NRDLQC0"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CR1NRDLQC0');</script><!-- GA4_INJECT_END -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CR1NRDLQC0',{page_location:location.origin+location.pathname});</script><!-- GA4_INJECT_END -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
@@ -669,7 +669,7 @@ footer {
 .group-member-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .group-member-card {
   position: relative; border-radius: 12px; overflow: hidden;
-  border: 1px solid var(--border); border-left: 3px solid var(--gm-accent, var(--cyan));
+  border: 1px solid var(--border);
   background: var(--panel); padding: 14px;
   display: flex; flex-direction: column; gap: 4px;
 }
@@ -2976,7 +2976,16 @@ const state = {
 function loadHistory() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : { lastResult: null, vsList: [], intents: [], groupTypes: [] };
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return { lastResult: null, vsList: [], intents: [], groupTypes: [] };
+    }
+    return {
+      lastResult: (parsed.lastResult && typeof parsed.lastResult === 'object' && !Array.isArray(parsed.lastResult)) ? parsed.lastResult : null,
+      vsList: Array.isArray(parsed.vsList) ? parsed.vsList : [],
+      intents: Array.isArray(parsed.intents) ? parsed.intents : [],
+      groupTypes: Array.isArray(parsed.groupTypes) ? parsed.groupTypes : []
+    };
   } catch (e) { return { lastResult: null, vsList: [], intents: [], groupTypes: [] }; }
 }
 function saveHistory(data) {
@@ -3185,7 +3194,10 @@ function hydrateFromSaved(r) {
   state.customNickname = typeof r.hn === 'string' ? r.hn.slice(0, 18) : '';
   state.customCarName = typeof r.cn === 'string' ? r.cn.slice(0, 24) : '';
   if (Array.isArray(r.p) && r.p.length === 4) {
-    ['FA','CO','SI','RL'].forEach((k, i) => { state.axisPct[k] = r.p[i]; });
+    ['FA','CO','SI','RL'].forEach((k, i) => {
+      const n = Number(r.p[i]);
+      if (Number.isFinite(n)) state.axisPct[k] = Math.max(0, Math.min(100, Math.round(n)));
+    });
   }
 }
 function restoreLastResult() {
@@ -3525,6 +3537,7 @@ function answerQuestion(val, btn) {
 function prevQuestion() { if (state.qIndex > 0 && !state.answering) { state.qIndex--; saveQuizDraft(); renderQuestion(); } }
 
 function computeResult() {
+  if (!Array.isArray(state.answers) || state.answers.every(a => a === null || a === undefined)) return;
   const pos = { FA: [], CO: [], SI: [], RL: [] };
   const neg = { FA: [], CO: [], SI: [], RL: [] };
   const anchorSum = { FA: 0, CO: 0, SI: 0, RL: 0 };
@@ -3902,6 +3915,19 @@ const DEFAULT_CARLIFE_OFFERS = [
     affiliateUrl: ''
   },
   {
+    id: 'car-sell-appraisal',
+    category: 'sell',
+    clusters: ['AC', 'FC'],
+    title: '乗り換え・愛車相場チェック',
+    description: 'カスタムパーツの評価は業者ごとに差が出やすいため、複数社への相場確認が失敗しないコツです。',
+    ctaLabel: '査定時の注意点を見る',
+    isOwnService: false,
+    isPr: true,
+    status: 'pending_media_approval',
+    mediaVerified: false,
+    affiliateUrl: ''
+  },
+  {
     id: 'car-care-coating',
     category: 'care',
     clusters: ['AC', 'AO'],
@@ -3959,12 +3985,17 @@ function openCarlifeGuideModal(category, typeCode) {
     <ul style="margin:0 0 14px; padding-left:20px; font-size:13.5px; color:var(--text-2); line-height:1.8;">
       ${tip.items.map(x => `<li>${escapeHtml(x)}</li>`).join('')}
     </ul>
-    <p style="font-size:12px; color:var(--muted); margin:0 0 14px;">※CAR-BTI のメディア提携審査が完了したサービスのみ、今後比較リンクとして掲載予定です。維持費の見直しは下記の無料試算ツールも利用できます。</p>
+    <p style="font-size:12px; color:var(--muted); margin:0 0 14px;">※CAR-BTI のメディア提携審査が完了したサービスのみ、今後比較リンクとして掲載予定です。維持費の見直しは下記の自社姉妹サイト（移動先の比較・申込先にPRを含む場合があります）も利用できます。</p>
     <div class="action-bar">
-      <a class="btn btn-primary btn-sm" href="https://smarttools.epcj.info/fixed-cost/" target="_blank" rel="noopener noreferrer" onclick="trackEvent('commercial_intent',{type:'${escapeHtml(typeCode || '')}',intent:'smarttools_fixed_cost'})">固定費を無料で診断する</a>
+      <a class="btn btn-primary btn-sm" id="modal-own-fixed-cost" href="https://smarttools.epcj.info/fixed-cost/" target="_blank" rel="noopener noreferrer">固定費を無料で診断する</a>
       <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">閉じる</button>
     </div>
   `);
+  const ownBtn = document.getElementById('modal-own-fixed-cost');
+  if (ownBtn) {
+    const safeType = hasOwn(TYPES, typeCode) ? typeCode : (hasOwn(TYPES, state.resultCode) ? state.resultCode : 'none');
+    ownBtn.addEventListener('click', () => trackEvent('commercial_intent', { type: safeType, intent: 'smarttools-fixed-cost' }));
+  }
 }
 
 function renderCarlifeNextCard(t, cl) {
@@ -3974,24 +4005,29 @@ function renderCarlifeNextCard(t, cl) {
   const clusterCode = (t.code || '').slice(0, 2);
   const offers = carlifeOffersCache.filter(o => !o.clusters || o.clusters.includes(clusterCode)).slice(0, 2);
   const safeUrl = (raw) => (typeof raw === 'string' && /^https:\/\//.test(raw)) ? raw : '';
+  const safeId = (raw, fb) => (typeof raw === 'string' && /^[a-z0-9_-]{1,48}$/i.test(raw)) ? raw : fb;
+  const hasOwnLink = offers.some(o => o.isOwnService && safeUrl(o.url));
+  const hasApprovedAff = offers.some(o => o.status === 'approved' && o.mediaVerified === true && safeUrl(o.affiliateUrl));
   const offerCardsHtml = offers.map(o => {
     const approvedAff = o.status === 'approved' && o.mediaVerified === true && safeUrl(o.affiliateUrl);
     const ownUrl = o.isOwnService && safeUrl(o.url);
-    const catLabel = o.category === 'fixed-cost' ? '維持費見直し' : (o.category === 'insurance' ? '保険・安心' : (o.category === 'sell' ? '乗り換え・相場' : 'ケア・用品'));
+    const cat = safeId(o.category, 'insurance');
+    const oid = safeId(o.id, 'offer');
+    const catLabel = cat === 'fixed-cost' ? '維持費見直し' : (cat === 'insurance' ? '保険・安心' : (cat === 'sell' ? '乗り換え・相場' : 'ケア・用品'));
     let actionHtml = '';
     if (approvedAff) {
-      actionHtml = `<a class="btn btn-primary btn-sm" href="${escapeHtml(approvedAff)}" target="_blank" rel="sponsored noopener noreferrer" onclick="trackEvent('affiliate_click',{type:'${t.code}',offer_id:'${escapeHtml(o.id)}',category:'${escapeHtml(o.category)}'})">${escapeHtml(o.ctaLabel || '詳細を見る')}</a>`;
+      actionHtml = `<a class="btn btn-primary btn-sm" data-offer-action="aff" data-offer-id="${escapeHtml(oid)}" data-offer-cat="${escapeHtml(cat)}" href="${escapeHtml(approvedAff)}" target="_blank" rel="sponsored noopener noreferrer">${escapeHtml(o.ctaLabel || '詳細を見る')}</a>`;
     } else if (ownUrl) {
-      actionHtml = `<a class="btn btn-primary btn-sm" href="${escapeHtml(ownUrl)}" target="_blank" rel="noopener noreferrer" onclick="trackEvent('commercial_intent',{type:'${t.code}',intent:'${escapeHtml(o.id)}'})">${escapeHtml(o.ctaLabel || '試してみる')}</a>`;
+      actionHtml = `<a class="btn btn-primary btn-sm" data-offer-action="own" data-offer-id="${escapeHtml(oid)}" data-offer-cat="${escapeHtml(cat)}" href="${escapeHtml(ownUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(o.ctaLabel || '試してみる')}</a>`;
     } else {
-      actionHtml = `<button type="button" class="btn btn-secondary btn-sm" onclick="openCarlifeGuideModal('${escapeHtml(o.category)}','${t.code}')">${escapeHtml(o.ctaLabel || 'チェックポイントを見る')}</button>`;
+      actionHtml = `<button type="button" class="btn btn-secondary btn-sm" data-offer-action="guide" data-offer-cat="${escapeHtml(cat)}">${escapeHtml(o.ctaLabel || 'チェックポイントを見る')}</button>`;
     }
     return `
       <div class="next-offer-card">
         <div>
           <div class="next-offer-head">
             <span class="next-offer-cat">${catLabel}</span>
-            ${approvedAff ? '<span class="next-offer-pr">※PR</span>' : (o.isOwnService ? '<span class="next-offer-pr">無料ツール</span>' : '')}
+            ${approvedAff ? '<span class="next-offer-pr">※PR</span>' : (o.isOwnService ? '<span class="next-offer-pr">自社姉妹ツール</span>' : '')}
           </div>
           <h4 class="next-offer-title" style="margin-top:6px;">${escapeHtml(o.title)}</h4>
           <p class="next-offer-desc" style="margin-top:6px;">${escapeHtml(o.description)}</p>
@@ -4000,6 +4036,9 @@ function renderCarlifeNextCard(t, cl) {
       </div>
     `;
   }).join('');
+  const footNotes = [];
+  if (hasOwnLink) footNotes.push('※「自社姉妹ツール」は同一運営者（株式会社レフトオーバー）の別サイトです。移動先の比較・申込先には広告（PR）を含む場合があります。');
+  if (hasApprovedAff) footNotes.push('※PR表示のあるリンクにはプロモーション（アフィリエイト広告）を含みます。');
   el.innerHTML = `
     <h3 style="margin:0 0 6px; font-size:16.5px; font-weight:900;">このタイプ（${t.code}）の次の楽しみ方</h3>
     <p style="margin:0; font-size:13.5px; color:var(--text-2); line-height:1.7;">${escapeHtml(t.nextTip || t.meetup)}</p>
@@ -4010,8 +4049,20 @@ function renderCarlifeNextCard(t, cl) {
       <button type="button" class="btn btn-secondary btn-sm" onclick="trackEvent('interest_click',{type:'${t.code}',intent:'explore_dex'}); switchView('dex');">全16タイプ図鑑で比べる</button>
       <button type="button" class="btn btn-secondary btn-sm" onclick="startGroupFromResult()">仲間とグループ診断する</button>
     </div>
-    ${offers.some(o => o.status === 'approved' && o.mediaVerified === true && safeUrl(o.affiliateUrl)) ? '<p class="next-offer-foot">※PR表示のあるリンクにはプロモーション（アフィリエイト広告）を含みます。</p>' : ''}
+    ${footNotes.length ? `<p class="next-offer-foot">${footNotes.join('<br>')}</p>` : ''}
   `;
+  el.querySelectorAll('[data-offer-action]').forEach(node => {
+    const act = node.getAttribute('data-offer-action');
+    const oid = safeId(node.getAttribute('data-offer-id'), 'offer');
+    const cat = safeId(node.getAttribute('data-offer-cat'), 'insurance');
+    if (act === 'aff') {
+      node.addEventListener('click', () => trackEvent('affiliate_click', { type: t.code, offer_id: oid, category: cat }));
+    } else if (act === 'own') {
+      node.addEventListener('click', () => trackEvent('commercial_intent', { type: t.code, intent: oid }));
+    } else if (act === 'guide') {
+      node.addEventListener('click', () => openCarlifeGuideModal(cat, t.code));
+    }
+  });
   if (!carlifeOffersLoaded) {
     loadCarlifeOffers().then(() => { if (state.resultCode === t.code) renderCarlifeNextCard(t, cl); });
   }
@@ -4173,7 +4224,7 @@ function buildResultShareUrl() {
   const carShort = state.selectedCar.replace(/,/g, '.');
   const pShort = ['FA','CO','SI','RL'].map(k => state.axisPct[k]).join('.');
   const vcar = CARS.some(c => c.id === state.visualCar) ? state.visualCar : t.car;
-  return `${SITE_URL}/share/${t.code}_${vcar}.html?car=${carShort}&vcar=${vcar}&bg=${state.selectedBg}&temp=${state.socialTemp}&open=${state.socialOpen}&scope=${state.socialScope}&comm=${state.socialComm}&real=${state.realityMode}&st=${stShort}&rg=${rgIdx}&ex=${exIdx}&p=${pShort}`;
+  return `${SITE_URL}/share/${t.code}_${vcar}?car=${carShort}&vcar=${vcar}&bg=${state.selectedBg}&temp=${state.socialTemp}&open=${state.socialOpen}&scope=${state.socialScope}&comm=${state.socialComm}&real=${state.realityMode}&st=${stShort}&rg=${rgIdx}&ex=${exIdx}&p=${pShort}`;
 }
 
 function shareOnX() {
@@ -4188,14 +4239,14 @@ ${summary}
 #CARBTI #車好き診断`;
   const shareUrl = buildResultShareUrl();
   trackEvent('share_x', { type: t.code, car: state.visualCar });
-  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(shareUrl)}`, '_blank');
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
 }
 function shareOnLine() {
   const t = TYPES[state.resultCode] || TYPES.FCSR;
   const shareUrl = buildResultShareUrl();
   const text = `CAR-BTI（車好き16タイプ診断）の結果は【${t.code}：${t.name}】でした！あなたも診断して相性を見てみよう！`;
   trackEvent('share_line', { type: t.code });
-  window.open(`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(text)}`, '_blank');
+  window.open(`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
 }
 function copyProfileOneLiner() {
   const t = TYPES[state.resultCode] || TYPES.FCSR;
@@ -4208,10 +4259,10 @@ function copyProfileOneLiner() {
 }
 function inviteCompatOnLine() {
   const t = TYPES[state.resultCode] || TYPES.FCSR;
-  const inviteUrl = `${SITE_URL}/vs/${t.code}.html`;
+  const inviteUrl = `${SITE_URL}/vs/${t.code}`;
   const text = `車好き16タイプ診断で私は【${t.code}：${t.name}】でした！あなたとの相性％を見てみよう👇`;
   trackEvent('invite_compat_line', { type: t.code });
-  window.open(`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(inviteUrl)}&text=${encodeURIComponent(text)}`, '_blank');
+  window.open(`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(inviteUrl)}&text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
 }
 function shareCompatOnX() {
   const from = state.inviteFrom, mine = state.resultCode;
@@ -4221,13 +4272,13 @@ function shareCompatOnX() {
 私：${mt.name}
 友達：${ft.name}
 #CARBTI #車好き診断`;
-  const url = `${SITE_URL}/vs/${mine}.html`;
+  const url = `${SITE_URL}/vs/${mine}`;
   trackEvent('share_compat_x', { mine, from, score: info.score });
-  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank', 'noopener,noreferrer');
 }
 function copyCompatInviteUrl() {
   const t = TYPES[state.resultCode] || TYPES.FCSR;
-  const inviteUrl = `${SITE_URL}/vs/${t.code}.html`;
+  const inviteUrl = `${SITE_URL}/vs/${t.code}`;
   trackEvent('share_compat_invite', { type: t.code });
   copyToClipboard(inviteUrl, '相性診断の招待URLをコピーしました！友達に送ってみよう');
 }
@@ -4374,7 +4425,7 @@ function openLegalModal(kind) {
     openModal(`
       <h3 style="margin:0 0 12px; font-size:19px; font-weight:900;">運営・法人提携窓口</h3>
       <div class="prose-body" style="font-size:13.5px;">
-        <p><strong>運営主体：</strong>CAR-BTI 運営事務局（個人事業・代表：leftover-product）<br><strong>公開URL：</strong>https://car-bti.epcj.info/</p>
+        <p><strong>運営主体：</strong>CAR-BTI 運営事務局（株式会社レフトオーバー）<br><strong>公開URL：</strong>https://car-bti.epcj.info/</p>
         <p><strong>1. 不具合報告・一般のお問い合わせ</strong><br>メール（<a href="mailto:support@epcj.info?subject=%5BCAR-BTI%5D%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" style="color:var(--cyan);">support@epcj.info</a>）または公開リポジトリ（GitHub: <code>leftover-product/CAR-BTI</code>）の Issues よりご連絡ください。</p>
         <p><strong>2. 法人提携・メディア掲載・権利に関するご連絡</strong><br>カーライフ領域でのタイアップ、オフ会名刺連携、広告・事業提携、および権利関係の確認につきましては、件名に「[CAR-BTI] 法人・提携の件」と明記のうえ上記メール窓口（または GitHub Issues）へご連絡ください。</p>
         <p style="font-size:12px; color:var(--muted);">※各種ポリシー詳細は <a href="./privacy" style="color:var(--cyan);">プライバシーポリシー</a> および <a href="./terms" style="color:var(--cyan);">利用規約・免責事項</a> をご確認ください。</p>
@@ -4412,13 +4463,21 @@ async function waitForFonts() {
     }
   } catch (e) {}
 }
-function loadImageSafe(src) {
+function loadImageSafe(src, timeoutMs = 10000) {
   return new Promise(resolve => {
     if (typeof Image === 'undefined') { resolve(null); return; }
     const img = new Image();
+    let done = false;
+    const finish = (val) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      resolve(val);
+    };
+    const timer = setTimeout(() => finish(null), timeoutMs);
     img.crossOrigin = 'anonymous';
-    img.onload = () => resolve(img);
-    img.onerror = () => resolve(null);
+    img.onload = () => finish(img);
+    img.onerror = () => finish(null);
     img.src = src;
   });
 }
@@ -4722,14 +4781,14 @@ function shareMateOnXImg() {
     showToast('画像を保存していない場合は、①から保存して投稿画面に添付してください');
   }
   trackEvent('mate_card_export', { type: t.code, mode: 'share_x_img', tone: state.mateTone });
-  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(txt)}`, '_blank');
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(txt)}`, '_blank', 'noopener,noreferrer');
 }
 function shareMateOnXOgp() {
   const t = TYPES[state.resultCode] || TYPES.FCSR;
   const txt = buildMatePostText(t.code, state.mateTone);
-  const url = `${SITE_URL}/mate/${t.code}.html`;
+  const url = `${SITE_URL}/mate/${t.code}`;
   trackEvent('mate_card_export', { type: t.code, mode: 'share_x_ogp', tone: state.mateTone });
-  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(txt)}&url=${encodeURIComponent(url)}`, '_blank');
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(txt)}&url=${encodeURIComponent(url)}`, '_blank', 'noopener,noreferrer');
 }
 function copyMatePostText() {
   const t = TYPES[state.resultCode] || TYPES.FCSR;
@@ -4739,7 +4798,7 @@ function copyMatePostText() {
 }
 function copyMateReplyUrl() {
   const t = TYPES[state.resultCode] || TYPES.FCSR;
-  const url = `${SITE_URL}/mate/${t.code}.html`;
+  const url = `${SITE_URL}/mate/${t.code}`;
   trackEvent('mate_card_export', { type: t.code, mode: 'copy_reply_url', tone: state.mateTone });
   copyToClipboard(url, 'リプ欄用の招待リンクをコピーしました！');
 }
@@ -4822,7 +4881,7 @@ function extractGroupTokenFromUrl(str) {
 function buildGroupRelayUrl(group) {
   const token = encodeGroupPayload(group);
   const cnt = Math.max(1, Math.min(8, group.members.length));
-  return `${SITE_URL}/g/${cnt}.html#${token}`;
+  return `${SITE_URL}/g/${cnt}#${token}`;
 }
 function loadSavedGroups() {
   try {
@@ -4909,6 +4968,7 @@ function analyzeGroup(members) {
   }
   const avgScore = pairCount ? Math.round(sum / pairCount) : 100;
   const n = list.length;
+  if (n <= 2) diffPair = null;
   let title = 'あと1人で編成診断が解放！', titlePlain = '愛車グループ編成', comment = 'LINEやURLで仲間をあと1人呼ぶと、チーム称号とベスト相棒ペアが判定されます！';
   if (n >= 2) {
     if (counts.FC > 0 && counts.FO > 0 && counts.AC > 0 && counts.AO > 0) {
@@ -5380,7 +5440,7 @@ function shareGroupOnLine() {
   const relayUrl = buildGroupRelayUrl(g);
   const text = buildGroupLineText(g);
   trackEvent('group_share', { channel: 'line', member_count: g.members.length });
-  window.open(`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(relayUrl)}&text=${encodeURIComponent(text)}`, '_blank');
+  window.open(`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(relayUrl)}&text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
 }
 function copyGroupRelayTextAndUrl() {
   const g = state.currentGroup;
@@ -5407,7 +5467,7 @@ function shareGroupOnX() {
     : `【CAR-BTI グループ診断】${codes}で仲間・愛車グループ診断を作成！`;
   const text = `${head}\nメンバー：${codes}\n#CARBTI #車好き診断`;
   trackEvent('group_share', { channel: 'x', member_count: g.members.length });
-  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(SITE_URL + '/')}`, '_blank');
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(SITE_URL + '/')}`, '_blank', 'noopener,noreferrer');
 }
 function renderGroupView() {
   const root = document.getElementById('group-root');
@@ -5540,11 +5600,17 @@ function renderGroupView() {
           <div style="font-size:15.5px; font-weight:900; margin-bottom:4px;">${escapeHtml(info.bestPair.a.n || 'メンバー' + (info.bestPair.i + 1))}（${info.bestPair.a.t}） × ${escapeHtml(info.bestPair.b.n || 'メンバー' + (info.bestPair.j + 1))}（${info.bestPair.b.t}）</div>
           <p style="margin:0; font-size:12.5px; color:#cbd5e1;">価値観とノリが近く、気づけばずっと車トークで盛り上がれる最強タッグ！</p>
         </div>
+        ${info.diffPair ? `
         <div class="card" style="border-color:rgba(251,191,36,0.45);">
           <div style="font-size:12px; font-weight:800; color:var(--amber); margin-bottom:4px;">意外な化学反応コンビ（相性 ${info.diffPair.score}%）</div>
           <div style="font-size:15.5px; font-weight:900; margin-bottom:4px;">${escapeHtml(info.diffPair.a.n || 'メンバー' + (info.diffPair.i + 1))}（${info.diffPair.a.t}） × ${escapeHtml(info.diffPair.b.n || 'メンバー' + (info.diffPair.j + 1))}（${info.diffPair.b.t}）</div>
           <p style="margin:0; font-size:12.5px; color:#cbd5e1;">${info.diffPair.score >= 85 ? 'メンバー全員の価値観がかなり近く安定感抜群！別タイプが1人入るとさらに化学反応が起きます。' : '着眼点が違うからこそ「そんな見方が！」と発見が生まれる好スパイスコンビ！'}</p>
-        </div>
+        </div>` : `
+        <div class="card" style="border-color:rgba(251,191,36,0.35);">
+          <div style="font-size:12px; font-weight:800; color:var(--amber); margin-bottom:4px;">3人目から化学反応比較を解放</div>
+          <div style="font-size:14.5px; font-weight:800; margin-bottom:4px;">現在は2人編成のため上記1組のみ判定中</div>
+          <p style="margin:0; font-size:12.5px; color:#cbd5e1;">あと1人合流すると、ベスト相棒ペアと意外な化学反応コンビを並べて比較できます。</p>
+        </div>`}
       </div>` : ''}
 
       <div class="card">
@@ -5614,9 +5680,11 @@ function applyHash() {
   const hashQ = location.hash.includes('?') ? new URLSearchParams(location.hash.split('?')[1] || '') : new URLSearchParams();
   const vsParam = (sp.get('vs') || hashQ.get('vs') || '').toUpperCase();
   const fromParam = (sp.get('from') || hashQ.get('from') || '').toLowerCase();
+  const allowedSrcs = ['mate', 'vs', 'share', 'group'];
   const srcParam = (sp.get('src') || hashQ.get('src') || '').toLowerCase();
-  if (srcParam) state.entrySrc = srcParam;
+  if (allowedSrcs.includes(srcParam)) state.entrySrc = srcParam;
   else if (vsParam) state.entrySrc = fromParam === 'share' ? 'share' : 'vs';
+  else state.entrySrc = '';
   if (vsParam && hasOwn(TYPES, vsParam)) {
     state.inviteFrom = vsParam;
     renderInviteBanner();
@@ -5632,7 +5700,7 @@ function applyHash() {
   }
   if (location.hash.startsWith('#result')) {
     const q = hashQ;
-    const tc = q.get('type');
+    const tc = (q.get('type') || '').toUpperCase();
     if (tc && hasOwn(TYPES, tc)) {
       state.resultCode = tc;
       state.viewingShared = fromParam === 'share';

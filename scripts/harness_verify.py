@@ -130,6 +130,12 @@ if os.path.exists(idx_path):
         errors.append("index.html の SITE_URL が site_config.json と一致しません")
     if "Q 01 / 28" not in html or "28問" not in html:
         errors.append("index.html の質問数表記(28問)が統一されていません")
+    if "個人事業・代表：leftover-product" in html:
+        errors.append("index.html に旧運営主体表記 '個人事業・代表：leftover-product' が残っています")
+    if "page_location:location.origin+location.pathname" not in html:
+        errors.append("index.html のGA4タグでクエリ除去(page_location)が設定されていません")
+    if "自社姉妹ツール" not in html:
+        errors.append("index.html の自社サイト送客枠に誠実表記（自社姉妹ツール）がありません")
     check_text_guards("index.html", html)
 
     scripts = re.findall(r"<script>([\s\S]*?)</script>", html)
@@ -313,8 +319,12 @@ for t in TYPES:
     else:
         tp_h = open(tp_p, encoding="utf-8").read()
         text_only = re.sub(r"<[^>]+>", "", tp_h)
-        if len(text_only) < 900 or jp_name not in tp_h or f'content="{site_url}/ogp/{t}.jpg' not in tp_h or '"FAQPage"' not in tp_h or '../images/' not in tp_h or '../privacy.html' not in tp_h:
+        if len(text_only) < 900 or jp_name not in tp_h or f'content="{site_url}/ogp/{t}.jpg' not in tp_h or '"FAQPage"' not in tp_h or '../images/' not in tp_h or '../privacy"' not in tp_h:
             errors.append(f"types/{t}.html のコンテンツ・FAQPage・純粋画像・法務リンクが不足しています")
+        if "page_location:location.origin+location.pathname" not in tp_h:
+            errors.append(f"types/{t}.html のGA4クエリ除去(page_location)が未設定です")
+        if "自社姉妹ツール" not in tp_h:
+            errors.append(f"types/{t}.html の自社サイト送客枠に誠実表記がありません")
         check_text_guards(f"types/{t}.html", tp_h)
 
     for cid in cars:
